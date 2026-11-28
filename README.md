@@ -154,28 +154,36 @@ CIの詳細設定（retry / worker制御 / キャッシュ戦略等）は
 - 画面が変わって、見た目の比較のテストが落ちたとき：失敗したときの差分の画像を見て、意図した変更か、
   テストの対象のサイト（SauceDemo）の側の変更だけなら撮り直します。表示崩れのときは撮り直しません
 - Playwright の版を上げたとき
-- 年が変わったとき（年の初めの見直し）
+- 年の初め：年の文は塗りつぶしているので、年のためには撮り直さなくてかまいません。
+  年の初めに一度撮り、小さな違いが積み重なっていないかを確かめます（許容値より小さい変化は、普段のテストでは捕まらないため）
 
 ### 手順
 
 1. GitHub の Actions の画面で、Visual Baselines（[.github/workflows/visual-baselines.yml](.github/workflows/visual-baselines.yml)）を手動で動かします。
-   両版で撮り、2組が大きさと全画素まで同じかを比べます
-2. 成功したら、Artifact の visual-baselines（6枚）をダウンロードし、shared/visual/ に置きます。
-   失敗したときは、両版の画像が違います。ジョブの要約と、Artifact の visual-baselines-comparison の差分の画像で確かめます
+   「Use workflow from」で、変更を入れるブランチを選びます。
+   両版で撮り、2組が、画像の名前の組と、大きさと全画素まで同じかを比べます
+2. 成功したら、Artifact の visual-baselines をダウンロードし、shared/visual/ に置きます。
+   これは Python版のジョブで撮った画像で、両版の画像が全画素同じときだけ出ます。
+   ジョブの要約には、コミット済みの画像と比べて、どの画像が変わったかも書かれます。
+   失敗したときは、ジョブの要約と、Artifact の visual-baselines-comparison の差分の画像で確かめます
 3. プルリクエストで出し、GitHub の画像の差分の表示で、変わった所を確かめます
+4. プルリクエストの CI で、Visual Tests (TS)・Visual Tests (Python) が成功することを確かめます
 
 ### 両版の画像が合わなかったとき
 
-Artifact の visual-baselines-comparison の差分の画像（違う画素を赤で塗ったもの）と、両版の画像を見て、次のように進めます。
+ジョブの要約と、Artifact の visual-baselines-comparison の差分の画像（違う画素を赤で塗ったもの）・両版の画像を見て、次のように進めます。
 
-- 文字の縁のぼかしの違いだけなら、撮影用の実行をもう一度動かします
-- 文字の形・アイコン・配置など、縁のぼかし以外の違いがあれば、もう一度動かさずに原因を調べます
+- 要約の「差が51を超える画素」が0なら、文字の縁のぼかしの違いとして、撮影用の実行をもう一度動かします。
+  もう一度動かすのは2回までにします
+- それでも合わないときや、51を超える画素があるときは、もう一度動かさずに原因を調べます
 
-文字の縁のぼかしは、ブラウザを起動するたびに、まれに少し変わることがあるためです。
-この違いは、普段のテストの許容値の中に十分収まります。
+文字の縁のぼかしは、ブラウザを起動するたびに、ときどき少し変わることがあるためです。
+この違いは、普段のテストの許容値の中に十分収まります。51 は、両版の比べ方で、違う画素とみなす差のしきい値に当たる値です。
 
-両版とも、手元でも撮れます（TS版：`npx playwright test --project=chromium-visual --update-snapshots=all`、
-Python版：`pytest tests/visual -m visual --update-snapshots`）。ただし描画が CI と違うため、手元で撮った画像は基準画像にしません。
+両版とも、手元でも撮れます（TS版：typescript/ で `npx playwright test --project=chromium-visual --update-snapshots=all`、
+Python版：python/ で `.venv/Scripts/python -m pytest tests/visual -m visual --update-snapshots`）。
+ただし描画が CI と違うため、手元で撮った画像は基準画像にしません。
+手元で撮ると shared/visual/ のコミット済みの画像が置き換わるので、撮った後は `git restore shared/visual/` で戻します。
 詳しくは [visual_spec.md](specs/visual_spec.md) の「基準画像の作り方・作り直し方」を参照してください。
 
 ---

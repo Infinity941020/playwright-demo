@@ -358,6 +358,8 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
 - 決定日: 2026-10-07
 - 追記（2026-11-28）: playwright を 1.65.2、pytest-playwright を 0.10.0 に上げた。
   pytest-playwright 0.10.0 で必要なものから外れた pytest-base-url は、入れない（requirements.txt にも足さない）
+  TS版の @playwright/test も、^ を付けずに 1.65.1 に固定した（typescript/package.json）。
+  Playwright の版を上げるときは、TS版・Python版・CI のイメージを一緒に上げる（両版で共通の基準画像を、同じブラウザで撮るため）
 
 ## 論点15: Cart画面テストの前提状態の作り方
 
@@ -676,7 +678,7 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
     utils/visual_assertions/screenshot_assertions.py で指す。typescript/tests/visual/__snapshots__/ と python/tests/visual/__snapshots__/ は消した。
     理由：2組を別々に持つと、片方だけ撮り直したときに中身がずれる（実際に、Cart・Complete の画面の下の帯のアイコンが、
     TS版は古い鳥の絵、Python版は今の X の絵のままずれていた）。1組にすれば、撮り直しも確かめも1回で済む
-  ・画面の下の帯の著作権の文（data-test="footer-copy"）を、両版とも mask で塗りつぶして撮る（色は初期値のピンク #FF00FF で両版同じ）。
+  ・画面の下の帯の著作権の文（data-test="footer-copy"）を、両版とも mask で塗りつぶして撮る（色はピンク（#FF00FF）で、両版とも同じ色を指定する）。
     理由：年はブラウザの時計（new Date().getFullYear()）で決まり、年が変わると画像が変わるため。年だけの要素はないため、文の全体を隠す。
     この文が撮る範囲に入るのは Cart と Complete だけ（ほかの画面では何も塗られない）
   ・撮影用の実行（.github/workflows/visual-baselines.yml、手動で動かす）を足した。普段の Visual のジョブと同じ環境で両版が撮り、
@@ -686,6 +688,11 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   ・TS版は、CI では updateSnapshots を 'none' にした（普段の CI で基準画像を書き換えないため）。手元では初期値（'default'。ないときだけ書いて失敗する）
   上の判断の 2.「自動で作り直す仕組み（--update-snapshots など）は用意しない」は、普段の CI では今も同じ（基準画像は書き換えない）。
   撮るための仕組みは、撮影用の実行と手元に限って用意した
+  ・許容値より小さい部品の変化（小さなアイコンの変化など）は、普段のテストでは捕まらないため、年の初めに撮り直して、
+    小さな違いが積み重なっていないかを確かめる
+  ・影響範囲（追加）：shared/visual/、.github/workflows/visual-baselines.yml、.github/scripts/compare_visual_baselines.py、
+    typescript/playwright.config.ts、python/conftest.py、両版の見た目の比較の部品
+    （typescript/utils/visualAssertions/screenshotAssertions.ts、python/utils/visual_assertions/screenshot_assertions.py）
 
 ## 論点22: CI の OS を固定する
 
