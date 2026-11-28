@@ -1,5 +1,6 @@
 // Checkout Step One画面の入力チェックのテスト。
-// 入力が足りないときは、エラーの文言の全体と、Checkout Step One画面のままであることを確かめる
+// 入力が足りないときは、エラーの文言の全体と、Checkout Step One画面のままであることを、この順に確かめる
+// （画面のままであることは押す前から成り立つため、先にエラーの文言で、押した結果が出たことを確かめる）
 import { test } from '../../../fixtures/loginFixture';
 import { CheckoutFlow } from '../../../flows/CheckoutFlow';
 import {

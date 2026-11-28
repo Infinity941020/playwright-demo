@@ -26,9 +26,10 @@ RESULT_DIR = _PYTHON_ROOT / "test-results" / "visual"
 # 撮る画面の大きさ（基準画像は、この大きさで撮ったもの）
 _VIEWPORT = {"width": 1280, "height": 720}
 
-# 画面の下の帯の著作権の文（「© 2026 Sauce Labs. …」）を、塗りつぶして撮る。
+# 画面の下の帯の著作権の文（「© 〈年〉 Sauce Labs. …」）を、ピンク（#FF00FF）で塗りつぶして撮る。
 # 年はブラウザの時計で決まり、年が変わると画像が変わるため。年だけの要素はないので、文の全体を隠す
 _FOOTER_COPY_SELECTOR = '[data-test="footer-copy"]'
+_MASK_COLOR = "#FF00FF"
 
 _update_snapshots = False
 
@@ -99,7 +100,10 @@ def _take_screenshot(page: Page) -> Image.Image:
     page.wait_for_function("() => Array.from(document.images).every((image) => image.complete)")
 
     screenshot = page.screenshot(
-        animations="disabled", caret="hide", mask=[page.locator(_FOOTER_COPY_SELECTOR)]
+        animations="disabled",
+        caret="hide",
+        mask=[page.locator(_FOOTER_COPY_SELECTOR)],
+        mask_color=_MASK_COLOR,
     )
     return Image.open(io.BytesIO(screenshot)).convert("RGB")
 
