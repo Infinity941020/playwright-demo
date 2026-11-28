@@ -4,12 +4,14 @@
 - 片方の版だけにある画像や、コミット済みの名前にあるのに撮れなかった画像があれば、名前を書いて失敗にする
 - コミット済みにない新しい名前の画像は、失敗にせず「新しい画像」として書く（画面を足したときのため）
 - 違う画像があれば、ファイルごとの違いを書き、違う所に色を付けた差分の画像を作って、失敗にする
-- 両版が同じときは、コミット済みの画像と比べた結果も書く（撮り直しで変わった画像を、コミットの前に分かるようにするため）
+- 両版が同じときは、コミット済みの画像と比べた結果も、同じ形で書き、違う画像には差分の画像を作る。
+  撮り直しで変わった画像を、コミットの前に分かるようにするため
 - 結果は標準出力と、GitHub Actions のジョブの要約（GITHUB_STEP_SUMMARY）に書く
 両版を対等に比べるため、どちらの版のテストのコードも使わない。
 
 使い方：python compare_visual_baselines.py
-  <TS版の画像のフォルダ> <Python版の画像のフォルダ> <コミット済みの画像のフォルダ> <差分の画像の出力先>
+  <TS版の画像のフォルダ> <Python版の画像のフォルダ> <コミット済みの画像のフォルダ>
+  <両版の差分の画像の出力先> <コミット済みとの差分の画像の出力先>
 """
 
 import os
@@ -19,8 +21,13 @@ from pathlib import Path
 
 from PIL import Image, ImageChops
 
-# 両版の比べ方のしきい値に当たる値。赤・緑・青の差の最大値がこれを超えた画素の数を書く
+# Python版の比べ方で、違う画素とみなす差のしきい値（TS版の比べ方の threshold 0.2 に合わせた値）。
+# 赤・緑・青の差の最大値がこれを超えた画素の数と割合を書く
 _PIXEL_THRESHOLD = 51
+
+# しきい値を超えた画素の割合が、これ以下なら、文字の縁のぼかしの違いとみなして、もう一度動かす
+# （手順は README.md の「基準画像の撮り直し」）。普段のテストの許容値（1%）よりずっと小さい値として決めた
+_BLUR_RATIO_LIMIT = 0.0001
 
 # 差分の画像で、違う画素を塗る色（赤）
 _DIFF_COLOR = (255, 0, 0)
@@ -28,10 +35,9 @@ _DIFF_COLOR = (255, 0, 0)
 
 @dataclass(frozen=True)
 class _Difference:
-    """2枚の違い。大きさが違うときは、説明だけを持つ。"""
+    """2枚の違いの説明。"""
 
     summary: str
-    changed_pixels: int | None = None
 
 
 def _load(path: Path) -> Image.Image:
@@ -43,13 +49,15 @@ def _size_text(image: Image.Image) -> str:
     return f"{image.size[0]}×{image.size[1]}"
 
 
-def _compare(first_path: Path, second_path: Path, diff_path: Path | None) -> _Difference | None:
-    """2枚が同じなら None を、違えば違いを返す。出力先があれば、違うときに差分の画像を作る。"""
+def _compare(first_path: Path, second_path: Path, labels: tuple[str, str], diff_path: Path) -> _Difference | None:
+    """2枚が同じなら None を、違えば違いを返し、差分の画像を作る。名前は、大きさが違うときの説明に使う。"""
     first = _load(first_path)
     second = _load(second_path)
 
     if first.size != second.size:
-        return _Difference(f"大きさが違う（{_size_text(first)} と {_size_text(second)}）")
+        return _Difference(
+            f"大きさが違う（{labels[0]} {_size_text(first)}、{labels[1]} {_size_text(second)}）"
+        )
 
     difference = ImageChops.difference(first, second)
     box = difference.getbbox()
@@ -60,22 +68,26 @@ def _compare(first_path: Path, second_path: Path, diff_path: Path | None) -> _Di
     max_channel_diff = ImageChops.lighter(ImageChops.lighter(red, green), blue)
     changed = max_channel_diff.point(lambda value: 255 if value > 0 else 0)
     changed_pixels = changed.histogram()[255]
-    over_threshold = max_channel_diff.histogram()[_PIXEL_THRESHOLD + 1:]
+    over_threshold = sum(max_channel_diff.histogram()[_PIXEL_THRESHOLD + 1:])
+    over_ratio = over_threshold / (first.size[0] * first.size[1])
+    limit_text = "以下" if over_ratio <= _BLUR_RATIO_LIMIT else "を超える"
 
-    if diff_path is not None:
-        white = Image.new("RGB", first.size, (255, 255, 255))
-        background = Image.blend(first.convert("L").convert("RGB"), white, 0.7)
-        diff_path.parent.mkdir(parents=True, exist_ok=True)
-        Image.composite(Image.new("RGB", first.size, _DIFF_COLOR), background, changed).save(diff_path)
+    white = Image.new("RGB", first.size, (255, 255, 255))
+    background = Image.blend(first.convert("L").convert("RGB"), white, 0.7)
+    diff_path.parent.mkdir(parents=True, exist_ok=True)
+    Image.composite(Image.new("RGB", first.size, _DIFF_COLOR), background, changed).save(diff_path)
 
     left, top, right, bottom = box
     red_max, green_max, blue_max = (channel.getextrema()[1] for channel in (red, green, blue))
     return _Difference(
         f"違う画素 {changed_pixels}、範囲 x={left}〜{right - 1}・y={top}〜{bottom - 1}、"
         f"差の最大値 赤 {red_max}・緑 {green_max}・青 {blue_max}、"
-        f"差が{_PIXEL_THRESHOLD}を超える画素 {sum(over_threshold)}",
-        changed_pixels,
+        f"差が{_PIXEL_THRESHOLD}を超える画素 {over_threshold}（{over_ratio:.4%}。{_BLUR_RATIO_LIMIT:.2%}{limit_text}）"
     )
+
+
+def _diff_path(folder: Path, name: str) -> Path:
+    return folder / f"{Path(name).stem}-diff.png"
 
 
 def _png_names(folder: Path) -> set[str]:
@@ -87,11 +99,11 @@ def _join(names: set[str]) -> str:
 
 
 def main() -> int:
-    if len(sys.argv) != 5:
+    if len(sys.argv) != 6:
         print(__doc__)
         return 2
 
-    ts_dir, py_dir, committed_dir, diff_dir = (Path(arg) for arg in sys.argv[1:])
+    ts_dir, py_dir, committed_dir, diff_dir, committed_diff_dir = (Path(arg) for arg in sys.argv[1:])
     ts_names, py_names, committed_names = _png_names(ts_dir), _png_names(py_dir), _png_names(committed_dir)
 
     lines = ["## 両版の画像の比較", ""]
@@ -118,7 +130,7 @@ def main() -> int:
     both_names = sorted(ts_names & py_names)
     rows = []
     for name in both_names:
-        difference = _compare(ts_dir / name, py_dir / name, diff_dir / f"{Path(name).stem}-diff.png")
+        difference = _compare(ts_dir / name, py_dir / name, ("TS版", "Python版"), _diff_path(diff_dir, name))
         rows.append((name, difference))
     mismatched = [(name, difference) for name, difference in rows if difference is not None]
 
@@ -131,16 +143,12 @@ def main() -> int:
 
     failed = bool(problems or mismatched)
     if not failed:
-        lines += ["", "### コミット済みの画像との比較", "", "| ファイル | 結果 |", "|---|---|"]
+        lines += ["", "### コミット済みの画像との比較", "", "| ファイル | 結果（コミット済みと今回） |", "|---|---|"]
         for name in sorted(committed_names):
-            difference = _compare(committed_dir / name, py_dir / name, None)
-            if difference is None:
-                result = "同じ"
-            elif difference.changed_pixels is None:
-                result = f"変わった（{difference.summary}）"
-            else:
-                result = f"変わった（違う画素 {difference.changed_pixels}）"
-            lines.append(f"| {name} | {result} |")
+            difference = _compare(
+                committed_dir / name, py_dir / name, ("コミット済み", "今回"), _diff_path(committed_diff_dir, name)
+            )
+            lines.append(f"| {name} | {'同じ' if difference is None else '変わった：' + difference.summary} |")
 
     report = "\n".join(lines) + "\n"
     print(report)

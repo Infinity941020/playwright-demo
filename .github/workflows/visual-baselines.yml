@@ -38,6 +38,7 @@ jobs:
       # どのブラウザで撮ったかを、結果の画面で分かるようにする
       - name: Show browser version (TS)
         continue-on-error: true
+        shell: bash
         working-directory: typescript
         run: |
           node -e "
@@ -49,7 +50,7 @@ jobs:
             })();
           " | tee -a "$GITHUB_STEP_SUMMARY"
 
-      # コミット済みの画像の上に撮らないよう、消してから撮る
+      # 撮れなかった画像が、コミット済みのまま残って撮れたように見えないよう、消してから撮る
       - name: Capture baselines (TS)
         working-directory: typescript
         run: |
@@ -99,6 +100,7 @@ jobs:
       # どのブラウザで撮ったかを、結果の画面で分かるようにする
       - name: Show browser version (Python)
         continue-on-error: true
+        shell: bash
         working-directory: python
         run: |
           .venv/bin/python -c "
@@ -116,7 +118,7 @@ jobs:
           mkdir -p visual-compare/committed
           git ls-files -z 'shared/visual/*.png' | xargs -0 -r cp -t visual-compare/committed/
 
-      # コミット済みの画像の上に撮らないよう、消してから撮る
+      # 撮れなかった画像が、コミット済みのまま残って撮れたように見えないよう、消してから撮る
       - name: Capture baselines (Python)
         id: capture
         working-directory: python
@@ -144,7 +146,8 @@ jobs:
           mkdir -p visual-compare/python
           cp shared/visual/*.png visual-compare/python/
           python/.venv/bin/python .github/scripts/compare_visual_baselines.py \
-            visual-compare/ts visual-compare/python visual-compare/committed visual-compare/diff
+            visual-compare/ts visual-compare/python visual-compare/committed \
+            visual-compare/diff visual-compare/diff-committed
 
       # 両版の撮影が終わった後は、成功でも失敗でも、両版の画像・コミット済みの画像・あれば差分の画像を出す
       - name: Upload comparison
