@@ -2,7 +2,8 @@
 
 使い方：python count_flaky_junit.py <結果のファイル>
 同じテストの記録が2つ以上あり、最後の記録が成功のものを flaky として数える。
-結果のファイルを読めなかったとき・テストが1件も入っていないときは、件数を unknown とする（0件と区別するため）。
+結果のファイルを読めなかったとき・動いたテストが1件もないときは、件数を unknown とする（0件と区別するため）。
+動いたテストは、最後の記録が成功か失敗（failure）のもの（エラーとスキップだけのときは、動いていないとみなす）。
 """
 
 import os
@@ -11,7 +12,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 _UNKNOWN = "unknown"
-_NOT_PASSED_TAGS = ("failure", "error", "skipped")
+_NOT_RUN_TAGS = ("error", "skipped")
 
 
 class UnknownCountError(Exception):
@@ -28,19 +29,24 @@ def find_flaky(path: Path) -> list[str]:
     for case in root.iter("testcase"):
         name = f"{case.get('classname')}::{case.get('name')}"
         records.setdefault(name, []).append(case)
-    if not records:
-        raise UnknownCountError(f"結果のファイル（{path}）に、テストが1件も入っていない")
-    return [name for name, cases in records.items() if len(cases) > 1 and _passed(cases[-1])]
+    last_records = {name: cases[-1] for name, cases in records.items()}
+    if not any(_ran(case) for case in last_records.values()):
+        raise UnknownCountError(f"結果のファイル（{path}）に、動いたテストが1件もない")
+    return [
+        name
+        for name, cases in records.items()
+        if len(cases) > 1 and _ran(cases[-1]) and cases[-1].find("failure") is None
+    ]
 
 
-def _passed(case: ET.Element) -> bool:
-    return all(case.find(tag) is None for tag in _NOT_PASSED_TAGS)
+def _ran(case: ET.Element) -> bool:
+    return all(case.find(tag) is None for tag in _NOT_RUN_TAGS)
 
 
 def _summary(names: list[str] | None, reason: str) -> str:
     lines = ["### 再実行で成功したテスト（flaky）", ""]
     if names is None:
-        lines.append(f"{reason}ため、件数は不明")
+        lines.append(f"件数は不明（理由：{reason}）")
     elif not names:
         lines.append("なし")
     else:
