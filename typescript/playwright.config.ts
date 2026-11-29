@@ -52,10 +52,12 @@ export default defineConfig({
   },
 
 
+  // CI では、再実行で成功したテスト（flaky）を数えるため、結果を JSON でも残す
   reporter: isCI
     ? [
         ['github'],
         ['html', { open: 'never' }],
+        ['json', { outputFile: 'test-results/results.json' }],
       ]
     : [
         ['html', { open: 'on-failure' }],

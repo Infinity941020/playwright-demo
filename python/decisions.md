@@ -643,6 +643,14 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   python-api-tests の追加、concurrency、Slack Notification の needs・失敗の判定・Results）
 - TS逆輸入候補: なし（TS版と共通のファイルで、すでに両方に効くため）
 - 決定日: 2026-11-16
+- 追記（2026-11-29）: 失敗したテストの CI での再実行の回数を、両版の揺れやすさで決めた。
+  TS版は今のまま、最大2回（3つのブラウザを動かし、Firefox・WebKit の準備の長さや、相手のサイトの揺れを受けやすいため）。
+  Python版は最大1回（Chromium だけを動かすため）。pytest-rerunfailures を requirements.txt に版を固定して入れ、
+  CI の命令にだけ --reruns 1 を付ける（pytest.ini には書かない。手元では再実行しないため）。
+  あわせて、再実行で成功したテスト（flaky）を、両版とも見えるようにした。
+  Slack の通知に、テストのジョブ（UI・API・Visual）ごとの件数を出す（読めなかったときは、0件と区別して「flaky 不明」）。
+  各ジョブの要約には、名前の一覧を出す（0件のときは「なし」）。
+  数えるのは .github/scripts/ のスクリプトで、TS版は Playwright の JSON の結果、Python版は JUnit XML の結果から数える。
 
 ## 論点21: Visual Regression の方式
 

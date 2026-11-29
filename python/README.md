@@ -182,7 +182,8 @@ TS版への横展開（TS版を Python版に揃える作業）で、TS版にも�
 ## 動作環境
 
 - Python 3.14 以上（動作確認環境：Python 3.14.4 / Windows。Lint の対象の版も 3.14）
-- テストを動かすための依存：pillow 13.0.0、playwright 1.65.2、pytest 9.1.1、pytest-playwright 0.10.0
+- テストを動かすための依存：pillow 13.0.0、playwright 1.65.2、pytest 9.1.1、pytest-playwright 0.10.0、
+  pytest-rerunfailures 16.7
   （[requirements.txt](requirements.txt)）
 - 開発の道具：ruff 0.17.6（[requirements-dev.txt](requirements-dev.txt)）
 - どちらもバージョンを固定しています
@@ -275,6 +276,9 @@ main へのプルリクエストと push のたびに、GitHub Actions（[.githu
 - Python版のジョブは UI Tests (Python)・API Tests (Python)・Visual Tests (Python)・Lint (Python) の4つです
   （Python 3.14。画面と見た目の比較のテストは Chromium）
 - Lint (Python) は、ruff check と ruff format --check を動かします
+- 失敗したテストは、CI で最大1回まで再実行します（--reruns 1。Chromium だけを動かすため）。手元では再実行しません
+- 再実行で成功したテスト（flaky）は、Slack の通知にジョブごとの件数を、各ジョブの要約に名前の一覧を出します
+  （件数を読めなかったときは、0 ではなく「flaky 不明」と出します）
 - 失敗時は、画面のテストのトレースとスクリーンショット、見た目の比較テストの基準画像・今の画像・差分の画像を Artifact（7日間）で確認できます
 - 結果は Slack に通知されます
 - 基準画像の撮り方・撮り直しは、リポジトリ直下の [README.md](../README.md#基準画像の撮り直し) の
