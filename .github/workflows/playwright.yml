@@ -389,17 +389,26 @@ jobs:
             DURATION=$(format_duration $(( $(date +%s) - START_EPOCH )))
           fi
 
-          # ジョブごと：この実行（今回の試行）のジョブの開始・終了の時刻から求める
-          JOBS_JSON=$(gh api "${RUN_API}/attempts/${{ github.run_attempt }}/jobs?per_page=100" 2>/dev/null || true)
+          # ジョブごと：この実行（今回の試行）のジョブの開始・終了の時刻から求める。
+          # 時刻は CI 全体と同じく gh api の --jq で読み、差は date で求める（求め方を1つにそろえるため）。
+          # 1行に「名前<TAB>開始<TAB>終了」を並べる
+          JOB_TIMES=$(gh api "${RUN_API}/attempts/${{ github.run_attempt }}/jobs?per_page=100" \
+            --jq '.jobs[] | select(.started_at != null and .completed_at != null)
+              | [.name, .started_at, .completed_at] | @tsv' 2>/dev/null || true)
 
           job_duration() {
-            local seconds
-            seconds=$(jq -r --arg name "$1" \
-              '.jobs[] | select(.name == $name and .started_at != null and .completed_at != null)
-                | (.completed_at | fromdateiso8601) - (.started_at | fromdateiso8601)' \
-              <<< "${JOBS_JSON}" 2>/dev/null | head -n 1 || true)
-            if [[ "${seconds}" =~ ^[0-9]+$ ]]; then
-              format_duration "${seconds}"
+            local started="" completed="" start_epoch end_epoch
+            IFS=$'\t' read -r _ started completed \
+              < <(awk -F '\t' -v name="$1" '$1 == name' <<< "${JOB_TIMES}" | head -n 1) || true
+            # 時刻を読めなかったときは、date に渡さずに unknown にする
+            if [[ -z "${started}" || -z "${completed}" ]]; then
+              echo "unknown"
+              return
+            fi
+            start_epoch=$(date -d "${started}" +%s 2>/dev/null || true)
+            end_epoch=$(date -d "${completed}" +%s 2>/dev/null || true)
+            if [[ "${start_epoch}" =~ ^[0-9]+$ && "${end_epoch}" =~ ^[0-9]+$ ]]; then
+              format_duration $(( end_epoch - start_epoch ))
             else
               echo "unknown"
             fi
