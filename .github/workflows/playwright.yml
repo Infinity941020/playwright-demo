@@ -256,6 +256,7 @@ jobs:
         uses: astral-sh/setup-uv@v10.3.3
 
       - name: Install dependencies
+        id: install
         working-directory: python
         run: |
           uv venv --python 3.14 .venv
@@ -267,9 +268,9 @@ jobs:
         working-directory: python
         run: .venv/bin/python -m ruff check --output-format=github . ../.github/scripts
 
-      # Lint の指摘があっても、整形の確かめは動かす
+      # Lint の指摘があっても、整形の確かめは動かす（依存を入れられなかったときは動かさない）
       - name: Check Format
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         working-directory: python
         run: .venv/bin/python -m ruff format --check . ../.github/scripts
 

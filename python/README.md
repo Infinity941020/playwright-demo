@@ -80,6 +80,8 @@ python/
 ├── conftest.py              # fixtureモジュールの登録、APIの確認関数の assert の書き換えの登録
 ├── pytest.ini               # pytest設定（testpaths = tests）
 ├── requirements.txt         # 依存パッケージ（バージョン固定）
+├── requirements-dev.txt     # 開発の道具（ruff）の依存（バージョン固定）
+├── ruff.toml                # Lint と整形の決まり
 ├── data/                    # users.py〜messages.py は shared/data/ の JSON を読み込んで渡す
 │   ├── shared_data.py       # shared/data/ の JSON の読み込み（1か所にまとめる）
 │   ├── users.py             # ログインユーザー情報
@@ -275,7 +277,8 @@ main へのプルリクエストと push のたびに、GitHub Actions（[.githu
 - Lint (Python) は、ruff check と ruff format --check を動かします
 - 失敗時は、画面のテストのトレースとスクリーンショット、見た目の比較テストの基準画像・今の画像・差分の画像を Artifact（7日間）で確認できます
 - 結果は Slack に通知されます
-- 基準画像の作り方・作り直し方は [visual_spec.md](../specs/visual_spec.md) の「基準画像の作り方・作り直し方」を参照してください
+- 基準画像の撮り方・撮り直しは、リポジトリ直下の [README.md](../README.md#基準画像の撮り直し) の
+  「基準画像の撮り直し」を参照してください
 
 詳細は [論点20](decisions.md#論点20-ci-の構成)・[論点21](decisions.md#論点21-visual-regression-の方式) を参照してください。
 
