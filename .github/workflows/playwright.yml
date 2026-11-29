@@ -40,10 +40,12 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/ui
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す
+      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
+      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
+        continue-on-error: true
         working-directory: typescript
         run: node ../.github/scripts/count_flaky_playwright.mjs test-results/results.json
 
@@ -85,10 +87,12 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/api
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す
+      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
+      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
+        continue-on-error: true
         working-directory: typescript
         run: node ../.github/scripts/count_flaky_playwright.mjs test-results/results.json
 
@@ -130,10 +134,12 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/visual
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す
+      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
+      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
+        continue-on-error: true
         working-directory: typescript
         run: node ../.github/scripts/count_flaky_playwright.mjs test-results/results.json
 
@@ -196,12 +202,14 @@ jobs:
         working-directory: python
         run: >-
           .venv/bin/python -m pytest tests/ui --tracing retain-on-failure --screenshot only-on-failure
-          --reruns 1 --junitxml=test-results/junit.xml
+          --reruns 2 --junitxml=test-results/junit.xml
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す
+      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
+      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
+        continue-on-error: true
         working-directory: python
         run: .venv/bin/python ../.github/scripts/count_flaky_junit.py test-results/junit.xml
 
@@ -238,12 +246,14 @@ jobs:
 
       - name: Run API Tests
         working-directory: python
-        run: .venv/bin/python -m pytest tests/api --reruns 1 --junitxml=test-results/junit.xml
+        run: .venv/bin/python -m pytest tests/api --reruns 2 --junitxml=test-results/junit.xml
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す
+      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
+      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
+        continue-on-error: true
         working-directory: python
         run: .venv/bin/python ../.github/scripts/count_flaky_junit.py test-results/junit.xml
 
@@ -280,12 +290,14 @@ jobs:
 
       - name: Run Visual Tests
         working-directory: python
-        run: .venv/bin/python -m pytest tests/visual -m visual --reruns 1 --junitxml=test-results/junit.xml
+        run: .venv/bin/python -m pytest tests/visual -m visual --reruns 2 --junitxml=test-results/junit.xml
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す
+      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
+      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
+        continue-on-error: true
         working-directory: python
         run: .venv/bin/python ../.github/scripts/count_flaky_junit.py test-results/junit.xml
 
@@ -354,6 +366,12 @@ jobs:
       - name: Send Slack Notification
         env:
           GH_TOKEN: ${{ github.token }}
+          UI_TS_FLAKY_RAW: ${{ needs.ui-tests.outputs.flaky }}
+          API_TS_FLAKY_RAW: ${{ needs.api-tests.outputs.flaky }}
+          VISUAL_TS_FLAKY_RAW: ${{ needs.visual-tests.outputs.flaky }}
+          UI_PY_FLAKY_RAW: ${{ needs.python-ui-tests.outputs.flaky }}
+          API_PY_FLAKY_RAW: ${{ needs.python-api-tests.outputs.flaky }}
+          VISUAL_PY_FLAKY_RAW: ${{ needs.python-visual-tests.outputs.flaky }}
         run: |
           if [[ "${{ needs.ui-tests.result }}" == "failure" || \
                 "${{ needs.api-tests.result }}" == "failure" || \
@@ -394,7 +412,11 @@ jobs:
           # 1行に「名前<TAB>開始<TAB>終了」を並べる
           JOB_TIMES=$(gh api "${RUN_API}/attempts/${{ github.run_attempt }}/jobs?per_page=100" \
             --jq '.jobs[] | select(.started_at != null and .completed_at != null)
-              | [.name, .started_at, .completed_at] | @tsv' 2>/dev/null || true)
+              | [.name, .started_at, .completed_at] | @tsv' || true)
+          # 読めなかったときは、次に原因を追えるよう、ログに警告を出す（gh api のエラーは上で標準エラーに出る）
+          if [[ -z "${JOB_TIMES}" ]]; then
+            echo "::warning::ジョブの一覧を読めなかったため、Slack の通知のジョブごとの時間は unknown になる"
+          fi
 
           job_duration() {
             local started="" completed="" start_epoch end_epoch
@@ -433,12 +455,12 @@ jobs:
             fi
           }
 
-          UI_TS_FLAKY=$(flaky_text "${{ needs.ui-tests.outputs.flaky }}")
-          API_TS_FLAKY=$(flaky_text "${{ needs.api-tests.outputs.flaky }}")
-          VISUAL_TS_FLAKY=$(flaky_text "${{ needs.visual-tests.outputs.flaky }}")
-          UI_PY_FLAKY=$(flaky_text "${{ needs.python-ui-tests.outputs.flaky }}")
-          API_PY_FLAKY=$(flaky_text "${{ needs.python-api-tests.outputs.flaky }}")
-          VISUAL_PY_FLAKY=$(flaky_text "${{ needs.python-visual-tests.outputs.flaky }}")
+          UI_TS_FLAKY=$(flaky_text "${UI_TS_FLAKY_RAW}")
+          API_TS_FLAKY=$(flaky_text "${API_TS_FLAKY_RAW}")
+          VISUAL_TS_FLAKY=$(flaky_text "${VISUAL_TS_FLAKY_RAW}")
+          UI_PY_FLAKY=$(flaky_text "${UI_PY_FLAKY_RAW}")
+          API_PY_FLAKY=$(flaky_text "${API_PY_FLAKY_RAW}")
+          VISUAL_PY_FLAKY=$(flaky_text "${VISUAL_PY_FLAKY_RAW}")
 
           cat > payload.json <<EOF
           {

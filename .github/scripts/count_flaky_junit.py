@@ -2,7 +2,7 @@
 
 使い方：python count_flaky_junit.py <結果のファイル>
 同じテストの記録が2つ以上あり、最後の記録が成功のものを flaky として数える。
-結果のファイルを読めなかったときは、件数を unknown とする（0件と区別するため）。
+結果のファイルを読めなかったとき・テストが1件も入っていないときは、件数を unknown とする（0件と区別するため）。
 """
 
 import os
@@ -14,16 +14,22 @@ _UNKNOWN = "unknown"
 _NOT_PASSED_TAGS = ("failure", "error", "skipped")
 
 
-def find_flaky(path: Path) -> list[str] | None:
-    """flaky のテストの名前を返す。結果のファイルを読めなければ None を返す。"""
+class UnknownCountError(Exception):
+    """件数を決められないこと。メッセージに理由を持つ。"""
+
+
+def find_flaky(path: Path) -> list[str]:
+    """flaky のテストの名前を返す。件数を決められなければ UnknownCountError を出す。"""
     try:
         root = ET.parse(path).getroot()
-    except OSError, ET.ParseError:
-        return None
+    except (OSError, ET.ParseError) as error:
+        raise UnknownCountError(f"結果のファイル（{path}）を読めなかった") from error
     records: dict[str, list[ET.Element]] = {}
     for case in root.iter("testcase"):
         name = f"{case.get('classname')}::{case.get('name')}"
         records.setdefault(name, []).append(case)
+    if not records:
+        raise UnknownCountError(f"結果のファイル（{path}）に、テストが1件も入っていない")
     return [name for name, cases in records.items() if len(cases) > 1 and _passed(cases[-1])]
 
 
@@ -31,16 +37,16 @@ def _passed(case: ET.Element) -> bool:
     return all(case.find(tag) is None for tag in _NOT_PASSED_TAGS)
 
 
-def _summary(names: list[str] | None, path: Path) -> str:
+def _summary(names: list[str] | None, reason: str) -> str:
     lines = ["### 再実行で成功したテスト（flaky）", ""]
     if names is None:
-        lines.append(f"結果のファイル（{path}）を読めなかったため、件数は不明")
+        lines.append(f"{reason}ため、件数は不明")
     elif not names:
         lines.append("なし")
     else:
         lines.append(f"{len(names)}件")
         lines.append("")
-        lines.extend(f"- {name}" for name in names)
+        lines.extend(f"- `{name}`" for name in names)
     return "\n".join(lines)
 
 
@@ -53,9 +59,14 @@ def _append(env_name: str, text: str) -> None:
 
 def main() -> None:
     path = Path(sys.argv[1])
-    names = find_flaky(path)
+    names: list[str] | None
+    reason = ""
+    try:
+        names = find_flaky(path)
+    except UnknownCountError as error:
+        names, reason = None, str(error)
     count = _UNKNOWN if names is None else str(len(names))
-    summary = _summary(names, path)
+    summary = _summary(names, reason)
     print(summary)
     _append("GITHUB_OUTPUT", f"flaky={count}\n")
     _append("GITHUB_STEP_SUMMARY", summary + "\n")

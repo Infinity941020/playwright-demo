@@ -643,15 +643,23 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   python-api-tests の追加、concurrency、Slack Notification の needs・失敗の判定・Results）
 - TS逆輸入候補: なし（TS版と共通のファイルで、すでに両方に効くため）
 - 決定日: 2026-11-16
-- 追記（2026-11-29）: 失敗したテストの CI での再実行の回数を、両版の揺れやすさで決めた。
-  TS版は今のまま、最大2回（3つのブラウザを動かし、Firefox・WebKit の準備の長さや、相手のサイトの揺れを受けやすいため）。
-  Python版は最大1回（Chromium だけを動かすため）。pytest-rerunfailures を requirements.txt に版を固定して入れ、
-  CI の命令にだけ --reruns 1 を付ける（pytest.ini には書かない。手元では再実行しないため）。
-  あわせて、再実行で成功したテスト（flaky）を、両版とも見えるようにした
-  （再実行で成功したテストに、ログを開かずに気づけるようにするため。再実行で揺れが隠れないようにするため）。
-  Slack の通知に、テストのジョブ（UI・API・Visual）ごとの件数を出す（読めなかったときは、0件と区別して「flaky 不明」）。
-  各ジョブの要約には、名前の一覧を出す（0件のときは「なし」）。
-  数えるのは .github/scripts/ のスクリプトで、TS版は Playwright の JSON の結果、Python版は JUnit XML の結果から数える。
+- 追記（2026-11-29）: 失敗したテストの CI での再実行の回数を、両版とも最大2回にそろえた（手元では再実行しない）。
+  TS版は今のまま。Python版は pytest-rerunfailures を requirements.txt に版を固定して入れ、
+  CI の命令にだけ --reruns 2 を付ける（pytest.ini には書かない。手元では再実行しないため）。
+  理由：今の TS版の設定（最大2回）に、両版をそろえる。揺れやすさを測る仕組み（下の flaky の件数）を入れたばかりなので、
+  件数がたまったら回数を見直す。見直すときは、ブラウザごとに回数を分ける形（Firefox・WebKit と Chromium で分ける）を
+  第一の候補にする。
+  あわせて、再実行で成功したテスト（flaky）を、両版とも見えるようにした。
+  Slack の通知にテストのジョブ（UI・API・Visual）ごとの件数を、各ジョブの要約に名前の一覧（0件のときは「なし」）を出す。
+  理由：再実行で成功したテストに、ログを開かずに気づけるようにするため（再実行で揺れが隠れないようにするため）。
+  flaky とするもの：TS版は、Playwright の結果（JSON）で状態が flaky のテスト。
+  Python版は、結果（JUnit XML）で同じテストの記録が2つ以上あり、最後の記録が成功のもの。
+  結果を読めなかったとき・テストが1件もないときは、0件と区別して「不明」とする（Slack では「flaky 不明」）。
+  数えるのは .github/scripts/ のスクリプト（count_flaky_playwright.mjs・count_flaky_junit.py）。
+  あわせて、Slack の通知のジョブごとの時間の求め方を、CI 全体の時間と同じ形
+  （gh api の --jq で時刻を読み、date で差を求める）にそろえた。
+  影響範囲（追記）：.github/workflows/playwright.yml、.github/scripts/count_flaky_playwright.mjs・count_flaky_junit.py、
+  python/requirements.txt、typescript/playwright.config.ts、README.md、python/README.md
 
 ## 論点21: Visual Regression の方式
 
