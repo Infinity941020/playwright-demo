@@ -7,10 +7,6 @@ name: Visual Baselines
 # 基準画像のコミットは、人がプルリクエストで行う（この実行はリポジトリに書き込まない）
 on:
   workflow_dispatch:
-  # マージの前に外す一時的な設定：作業中のブランチで、撮影用の実行を試すため
-  push:
-    branches:
-      - chore/playwright-1.65-shared-visual
 
 permissions:
   contents: read
