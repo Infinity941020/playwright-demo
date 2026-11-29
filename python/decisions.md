@@ -356,6 +356,10 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
 - 影響範囲: python/requirements.txt
 - TS逆輸入候補: なし
 - 決定日: 2026-10-07
+- 追記（2026-11-28）: playwright を 1.65.2、pytest-playwright を 0.10.0 に上げた。
+  pytest-playwright 0.10.0 で必要なものから外れた pytest-base-url は、入れない（requirements.txt にも足さない）
+  TS版の @playwright/test も、^ を付けずに 1.65.1 に固定した（typescript/package.json）。
+  Playwright の版を上げるときは、TS版・Python版・CI のイメージを一緒に上げる（両版で共通の基準画像を、同じブラウザで撮るため）
 
 ## 論点15: Cart画面テストの前提状態の作り方
 
@@ -668,6 +672,41 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
     （Python版は手元では除外したまま）。環境によって失敗する場合は、Python版と同じく除外を検討する
   基準画像は変えていない。手元で、書き直す前と後のテストが撮った画像を Python版の比べ方で比べ、6枚とも違う画素が0であることを確かめた。
   基準画像の撮り直しと両版の共通化は、横展開4-3 で Playwright の版を両版でそろえるときに行う
+- 追記（2026-11-28）: 両版の Playwright の版をそろえ（TS版 1.65.1、Python版 1.65.2。中のブラウザは同じ Chromium 159.0.8154.6）、
+  基準画像を両版で共通の1組にした。
+  ・置き場所：リポジトリ直下の shared/visual/（6枚。ファイル名は今までと同じ）。TS版は snapshotPathTemplate、Python版は
+    utils/visual_assertions/screenshot_assertions.py で指す。typescript/tests/visual/__snapshots__/ と python/tests/visual/__snapshots__/ は消した。
+    理由：2組を別々に持つと、片方だけ撮り直したときに中身がずれる（実際に、Cart・Complete の画面の下の帯のアイコンが、
+    TS版は古い鳥の絵、Python版は今の X の絵のままずれていた）。1組にすれば、撮り直しも確かめも1回で済む
+  ・画面の下の帯の著作権の文（data-test="footer-copy"）を、両版とも mask で塗りつぶして撮る（色はピンク（#FF00FF）で、両版とも同じ色を指定する）。
+    理由：年はブラウザの時計（new Date().getFullYear()）で決まり、年が変わると画像が変わるため。年だけの要素はないため、文の全体を隠す。
+    この文が撮る範囲に入るのは Cart と Complete だけ（ほかの画面では何も塗られない）
+  ・撮影用の実行（.github/workflows/visual-baselines.yml、手動で動かす）を足した。
+    普段の Visual のジョブと同じ環境で両版が撮る。
+    両ジョブとも、撮る前に shared/visual/ の画像を消す
+    （撮れなかった画像が、コミット済みのまま残って撮れたように見えないようにするため）。
+    比べる処理（.github/scripts/compare_visual_baselines.py）は、両版の画像の名前の組が同じことと、
+    コミット済みの名前の画像が両版とも撮れたことを確かめ、両版の画像が大きさと全画素まで完全に同じときだけ成功にする
+    （理由：両版が同じ画像で比べていることを、撮るたびに保証するため）。成功したときは、コミット済みの画像とも比べ、
+    変わった画像を要約と差分の画像で示し、コミットに使う画像を Artifact に出す。コミットは人がプルリクエストで行う。
+    比べる処理は、両版を対等に比べるため、どちらの版のテストのコードも使わない。
+    両版の画像が合わなかったときは、差が51を超える画素が全体の 0.01% 以下なら、文字の縁のぼかしの違いとして、
+    もう一度動かす（2回まで）。それ以外は原因を調べる。
+    51 は、Python版の比べ方で違う画素とみなす差のしきい値（TS版の比べ方の threshold 0.2 に合わせた値）。
+    0.01% は、普段のテストの許容値（1%）よりずっと小さい値として決めた
+  ・Python版に、撮るためのオプション（pytest の --update-snapshots）を足した。付けたときは比べずに撮り、shared/visual/ に書いて成功にする
+  ・TS版は、CI では updateSnapshots を 'none' にした（普段の CI で基準画像を書き換えないため）。手元では初期値（'default'。ないときだけ書いて失敗する）
+  上の判断の 2.「自動で作り直す仕組み（--update-snapshots など）は用意しない」は、普段の CI では今も同じ（基準画像は書き換えない）。
+  撮るための仕組みは、撮影用の実行と手元に限って用意した
+  ・年の初めの確かめ：許容値より小さい部品の変化（小さなアイコンの変化など）は、普段のテストでは捕まらないため、
+    年の初めに撮影用の実行を動かし、要約の「コミット済みの画像との比較」を見る。
+    Cart と Checkout Complete の塗りつぶしの端だけが変わったとき（年の数字の幅で、文の長さがわずかに変わるため）は、
+    その画像に置き換えてプルリクエストでコミットする
+    （コミット済みとの比較を「同じ」に戻し、次の撮り直しで本当の変化だけが出るようにするため）。
+    それ以外に変わった画像があれば、差分を見て、意図した変化か表示崩れかを判断してから入れる
+  ・影響範囲（追加）：shared/visual/、.github/workflows/visual-baselines.yml、.github/scripts/compare_visual_baselines.py、
+    typescript/playwright.config.ts、python/conftest.py、両版の見た目の比較の部品
+    （typescript/utils/visualAssertions/screenshotAssertions.ts、python/utils/visual_assertions/screenshot_assertions.py）
 
 ## 論点22: CI の OS を固定する
 
