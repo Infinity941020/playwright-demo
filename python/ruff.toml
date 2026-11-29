@@ -1,5 +1,6 @@
-# Ruff（Lint と整形）の設定。python/ の下で ruff check と ruff format を動かすと、この設定が使われる
+# Ruff（Lint と整形）の決まり。Python版と、基準画像を撮るときに使うスクリプト（.github/scripts/）で使う
 target-version = "py314"
+# 1行は画面での幅で120まで（全角は2）。説明文の1行の決まりとそろえる
 line-length = 120
 
 [lint]

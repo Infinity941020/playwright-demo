@@ -38,6 +38,7 @@ Playwright + TypeScript によるECサイト向けE2E自動テストポートフ
 - テストごとに 127.0.0.1 に立てる小さなモックのサーバー（APIテスト用）
 - Lint：Python版は Ruff（[python/README.md](python/README.md#lint-と整形)）。
   TS版は、typescript-eslint が TypeScript 7 に対応してから入れる
+  （[判断の記録](python/decisions.md#論点7-lintformatツールが一切導入されていない)）
 
 ---
 

@@ -259,14 +259,17 @@ jobs:
         working-directory: python
         run: |
           uv venv --python 3.14 .venv
-          uv pip install --python .venv/bin/python -r requirements.txt
+          uv pip install --python .venv/bin/python -r requirements-dev.txt
 
-      # 撮影用の実行で使うスクリプト（.github/scripts/）も、Python版の環境で動かすため一緒に確かめる
+      # 基準画像を撮るときに使うスクリプト（.github/scripts/）も、Python版の環境で動かすため一緒に確かめる。
+      # 指摘は、プルリクエストの差分の画面にも出す
       - name: Run Lint
         working-directory: python
-        run: .venv/bin/python -m ruff check . ../.github/scripts
+        run: .venv/bin/python -m ruff check --output-format=github . ../.github/scripts
 
+      # Lint の指摘があっても、整形の確かめは動かす
       - name: Check Format
+        if: ${{ !cancelled() }}
         working-directory: python
         run: .venv/bin/python -m ruff format --check . ../.github/scripts
 

@@ -1,2 +1,2 @@
-# このフォルダのスクリプトは python/.venv で動かすため、Python版と同じ設定を使う
+# 基準画像を撮るときに使うスクリプトは python/.venv で動かすため、Python版と同じ決まりを使う
 extend = "../../python/ruff.toml"
