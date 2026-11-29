@@ -15,6 +15,8 @@ jobs:
   ui-tests:
     name: UI Tests (TS)
     runs-on: ubuntu-24.04
+    outputs:
+      flaky: ${{ steps.flaky.outputs.flaky }}
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
       options: --user 1001
@@ -38,6 +40,15 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/ui
 
+      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
+      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      - name: Count Flaky Tests
+        id: flaky
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: typescript
+        run: node ../.github/scripts/count_flaky_playwright.mjs test-results/results.json
+
       - name: Upload UI Artifacts
         if: always()
         uses: actions/upload-artifact@v7
@@ -51,6 +62,8 @@ jobs:
   api-tests:
     name: API Tests (TS)
     runs-on: ubuntu-24.04
+    outputs:
+      flaky: ${{ steps.flaky.outputs.flaky }}
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
       options: --user 1001
@@ -74,6 +87,15 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/api
 
+      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
+      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      - name: Count Flaky Tests
+        id: flaky
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: typescript
+        run: node ../.github/scripts/count_flaky_playwright.mjs test-results/results.json
+
       - name: Upload API Artifacts
         if: always()
         uses: actions/upload-artifact@v7
@@ -87,6 +109,8 @@ jobs:
   visual-tests:
     name: Visual Tests (TS)
     runs-on: ubuntu-24.04
+    outputs:
+      flaky: ${{ steps.flaky.outputs.flaky }}
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
       options: --user 1001
@@ -109,6 +133,15 @@ jobs:
       - name: Run Visual Tests
         working-directory: typescript
         run: npx playwright test tests/visual
+
+      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
+      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      - name: Count Flaky Tests
+        id: flaky
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: typescript
+        run: node ../.github/scripts/count_flaky_playwright.mjs test-results/results.json
 
       - name: Upload Visual Artifacts
         if: always()
@@ -146,6 +179,8 @@ jobs:
   python-ui-tests:
     name: UI Tests (Python)
     runs-on: ubuntu-24.04
+    outputs:
+      flaky: ${{ steps.flaky.outputs.flaky }}
     container:
       image: mcr.microsoft.com/playwright/python:v1.65.2-noble
 
@@ -165,7 +200,18 @@ jobs:
 
       - name: Run UI Tests
         working-directory: python
-        run: .venv/bin/python -m pytest tests/ui --tracing retain-on-failure --screenshot only-on-failure
+        run: >-
+          .venv/bin/python -m pytest tests/ui --tracing retain-on-failure --screenshot only-on-failure
+          --reruns 2 --junitxml=test-results/junit.xml
+
+      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
+      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      - name: Count Flaky Tests
+        id: flaky
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: python
+        run: .venv/bin/python ../.github/scripts/count_flaky_junit.py test-results/junit.xml
 
       - name: Upload UI Artifacts
         if: always()
@@ -179,6 +225,8 @@ jobs:
   python-api-tests:
     name: API Tests (Python)
     runs-on: ubuntu-24.04
+    outputs:
+      flaky: ${{ steps.flaky.outputs.flaky }}
     container:
       image: mcr.microsoft.com/playwright/python:v1.65.2-noble
 
@@ -198,7 +246,16 @@ jobs:
 
       - name: Run API Tests
         working-directory: python
-        run: .venv/bin/python -m pytest tests/api
+        run: .venv/bin/python -m pytest tests/api --reruns 2 --junitxml=test-results/junit.xml
+
+      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
+      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      - name: Count Flaky Tests
+        id: flaky
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: python
+        run: .venv/bin/python ../.github/scripts/count_flaky_junit.py test-results/junit.xml
 
       - name: Upload API Artifacts
         if: always()
@@ -212,6 +269,8 @@ jobs:
   python-visual-tests:
     name: Visual Tests (Python)
     runs-on: ubuntu-24.04
+    outputs:
+      flaky: ${{ steps.flaky.outputs.flaky }}
     container:
       image: mcr.microsoft.com/playwright/python:v1.65.2-noble
 
@@ -231,7 +290,16 @@ jobs:
 
       - name: Run Visual Tests
         working-directory: python
-        run: .venv/bin/python -m pytest tests/visual -m visual
+        run: .venv/bin/python -m pytest tests/visual -m visual --reruns 2 --junitxml=test-results/junit.xml
+
+      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
+      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      - name: Count Flaky Tests
+        id: flaky
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: python
+        run: .venv/bin/python ../.github/scripts/count_flaky_junit.py test-results/junit.xml
 
       - name: Upload Visual Artifacts
         if: always()
@@ -298,6 +366,12 @@ jobs:
       - name: Send Slack Notification
         env:
           GH_TOKEN: ${{ github.token }}
+          UI_TS_FLAKY_RAW: ${{ needs.ui-tests.outputs.flaky }}
+          API_TS_FLAKY_RAW: ${{ needs.api-tests.outputs.flaky }}
+          VISUAL_TS_FLAKY_RAW: ${{ needs.visual-tests.outputs.flaky }}
+          UI_PY_FLAKY_RAW: ${{ needs.python-ui-tests.outputs.flaky }}
+          API_PY_FLAKY_RAW: ${{ needs.python-api-tests.outputs.flaky }}
+          VISUAL_PY_FLAKY_RAW: ${{ needs.python-visual-tests.outputs.flaky }}
         run: |
           if [[ "${{ needs.ui-tests.result }}" == "failure" || \
                 "${{ needs.api-tests.result }}" == "failure" || \
@@ -333,17 +407,30 @@ jobs:
             DURATION=$(format_duration $(( $(date +%s) - START_EPOCH )))
           fi
 
-          # ジョブごと：この実行（今回の試行）のジョブの開始・終了の時刻から求める
-          JOBS_JSON=$(gh api "${RUN_API}/attempts/${{ github.run_attempt }}/jobs?per_page=100" 2>/dev/null || true)
+          # ジョブごと：この実行（今回の試行）のジョブの開始・終了の時刻から求める。
+          # 時刻は CI 全体と同じく gh api の --jq で読み、差は date で求める（求め方を1つにそろえるため）。
+          # 1行に「名前<TAB>開始<TAB>終了」を並べる
+          JOB_TIMES=$(gh api "${RUN_API}/attempts/${{ github.run_attempt }}/jobs?per_page=100" \
+            --jq '.jobs[] | select(.started_at != null and .completed_at != null)
+              | [.name, .started_at, .completed_at] | @tsv' || true)
+          # 読めなかったときは、次に原因を追えるよう、ログに警告を出す（gh api のエラーは上で標準エラーに出る）
+          if [[ -z "${JOB_TIMES}" ]]; then
+            echo "::warning::ジョブの一覧を読めなかったため、Slack の通知のジョブごとの時間は unknown になる"
+          fi
 
           job_duration() {
-            local seconds
-            seconds=$(jq -r --arg name "$1" \
-              '.jobs[] | select(.name == $name and .started_at != null and .completed_at != null)
-                | (.completed_at | fromdateiso8601) - (.started_at | fromdateiso8601)' \
-              <<< "${JOBS_JSON}" 2>/dev/null | head -n 1 || true)
-            if [[ "${seconds}" =~ ^[0-9]+$ ]]; then
-              format_duration "${seconds}"
+            local started="" completed="" start_epoch end_epoch
+            IFS=$'\t' read -r _ started completed \
+              < <(awk -F '\t' -v name="$1" '$1 == name' <<< "${JOB_TIMES}" | head -n 1) || true
+            # 時刻を読めなかったときは、date に渡さずに unknown にする
+            if [[ -z "${started}" || -z "${completed}" ]]; then
+              echo "unknown"
+              return
+            fi
+            start_epoch=$(date -d "${started}" +%s 2>/dev/null || true)
+            end_epoch=$(date -d "${completed}" +%s 2>/dev/null || true)
+            if [[ "${start_epoch}" =~ ^[0-9]+$ && "${end_epoch}" =~ ^[0-9]+$ ]]; then
+              format_duration $(( end_epoch - start_epoch ))
             else
               echo "unknown"
             fi
@@ -358,9 +445,26 @@ jobs:
           VISUAL_PY_TIME=$(job_duration "Visual Tests (Python)")
           LINT_PY_TIME=$(job_duration "Lint (Python)")
 
+          # テストのジョブの flaky の件数。
+          # 読めなかったとき（ジョブが途中で止まったときなど）は、0 ではなく「不明」と出す
+          flaky_text() {
+            if [[ "$1" =~ ^[0-9]+$ ]]; then
+              echo "flaky $1"
+            else
+              echo "flaky 不明"
+            fi
+          }
+
+          UI_TS_FLAKY=$(flaky_text "${UI_TS_FLAKY_RAW}")
+          API_TS_FLAKY=$(flaky_text "${API_TS_FLAKY_RAW}")
+          VISUAL_TS_FLAKY=$(flaky_text "${VISUAL_TS_FLAKY_RAW}")
+          UI_PY_FLAKY=$(flaky_text "${UI_PY_FLAKY_RAW}")
+          API_PY_FLAKY=$(flaky_text "${API_PY_FLAKY_RAW}")
+          VISUAL_PY_FLAKY=$(flaky_text "${VISUAL_PY_FLAKY_RAW}")
+
           cat > payload.json <<EOF
           {
-            "text": "${STATUS}\n\nRepository: ${{ github.repository }}\n\nBranch: ${{ github.head_ref || github.ref_name }}\n\nTriggered By: ${{ github.actor }}\n\nDuration: ${DURATION}\n\nResults:\nUI Tests (TS): ${{ needs.ui-tests.result }} (${UI_TS_TIME})\nAPI Tests (TS): ${{ needs.api-tests.result }} (${API_TS_TIME})\nVisual Tests (TS): ${{ needs.visual-tests.result }} (${VISUAL_TS_TIME})\nType Check (TS): ${{ needs.ts-typecheck.result }} (${TYPECHECK_TS_TIME})\nUI Tests (Python): ${{ needs.python-ui-tests.result }} (${UI_PY_TIME})\nAPI Tests (Python): ${{ needs.python-api-tests.result }} (${API_PY_TIME})\nVisual Tests (Python): ${{ needs.python-visual-tests.result }} (${VISUAL_PY_TIME})\nLint (Python): ${{ needs.python-lint.result }} (${LINT_PY_TIME})\n\nWorkflow:\n${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            "text": "${STATUS}\n\nRepository: ${{ github.repository }}\n\nBranch: ${{ github.head_ref || github.ref_name }}\n\nTriggered By: ${{ github.actor }}\n\nDuration: ${DURATION}\n\nResults:\nUI Tests (TS): ${{ needs.ui-tests.result }} (${UI_TS_TIME}, ${UI_TS_FLAKY})\nAPI Tests (TS): ${{ needs.api-tests.result }} (${API_TS_TIME}, ${API_TS_FLAKY})\nVisual Tests (TS): ${{ needs.visual-tests.result }} (${VISUAL_TS_TIME}, ${VISUAL_TS_FLAKY})\nType Check (TS): ${{ needs.ts-typecheck.result }} (${TYPECHECK_TS_TIME})\nUI Tests (Python): ${{ needs.python-ui-tests.result }} (${UI_PY_TIME}, ${UI_PY_FLAKY})\nAPI Tests (Python): ${{ needs.python-api-tests.result }} (${API_PY_TIME}, ${API_PY_FLAKY})\nVisual Tests (Python): ${{ needs.python-visual-tests.result }} (${VISUAL_PY_TIME}, ${VISUAL_PY_FLAKY})\nLint (Python): ${{ needs.python-lint.result }} (${LINT_PY_TIME})\n\nWorkflow:\n${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           }
           EOF
 
