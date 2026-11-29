@@ -9,12 +9,12 @@ from playwright.sync_api import Page
 from data.products import PRODUCTS
 from flows.cart_flow import CartFlow
 from flows.inventory_flow import InventoryFlow
-from utils.ui_assertions.inventory_assertions import expect_on_cart_page
 from utils.ui_assertions.cart_assertions import (
     expect_badge_count,
     expect_cart_item_count,
     expect_in_cart,
 )
+from utils.ui_assertions.inventory_assertions import expect_on_cart_page
 
 
 class TestCartPersistence:

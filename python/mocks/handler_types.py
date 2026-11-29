@@ -1,8 +1,9 @@
 """モックのリクエスト・レスポンス・ハンドラーの形。ハンドラー（handlers/）とサーバー（server.py）が共通で使う。"""
 
 import json
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
 
 @dataclass

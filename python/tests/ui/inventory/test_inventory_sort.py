@@ -1,6 +1,6 @@
 """Products画面のソートのテスト"""
 
-from typing import Callable
+from collections.abc import Callable
 
 import pytest
 from playwright.sync_api import Page

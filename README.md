@@ -36,6 +36,9 @@ Playwright + TypeScript によるECサイト向けE2E自動テストポートフ
 - Fixture / storageState
 - Data-driven testing
 - テストごとに 127.0.0.1 に立てる小さなモックのサーバー（APIテスト用）
+- Lint：Python版は Ruff（[python/README.md](python/README.md#lint-と整形)）。
+  TS版は、typescript-eslint が TypeScript 7 に対応してから入れる
+  （[判断の記録](python/decisions.md#論点7-lintformatツールが一切導入されていない)）
 
 ---
 
@@ -131,9 +134,9 @@ npx playwright test tests/ui/checkout/checkout-complete-display.spec.ts --report
 ## CI（GitHub Actions）
 
 mainブランチへのpush / Pull Request時に、TS版の4ジョブ（UI / API / Visual Regression / 型の確認）と
-Python版の3ジョブ（UI / API / Visual Regression）の計7ジョブを自動実行し、継続的な品質確認を行っています。
+Python版の4ジョブ（UI / API / Visual Regression / Lint）の計8ジョブを自動実行し、継続的な品質確認を行っています。
 
-実行結果はSlackへ自動通知されます（通知も1つのジョブとして動きます）。
+実行結果はSlackへ自動通知されます（通知も1つのジョブとして動くため、プルリクエストのチェックは9つです）。
 
 Python版の CI の詳細は [python/README.md の「CI」](python/README.md#ci) を参照してください。
 

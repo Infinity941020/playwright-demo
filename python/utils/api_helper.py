@@ -34,9 +34,7 @@ def execute_checkout_api(request: APIRequestContext, payload: dict | None) -> AP
     return request.post(f"{_BASE_PATH}/checkout", data=payload)
 
 
-def execute_logout_api(
-    request: APIRequestContext, body: dict | None = None, token: str | None = None
-) -> APIResponse:
+def execute_logout_api(request: APIRequestContext, body: dict | None = None, token: str | None = None) -> APIResponse:
     """トークンを渡すと Authorization ヘッダーに付け、本文を渡さなければ本文なしで送る。"""
     return request.post(
         f"{_BASE_PATH}/logout",

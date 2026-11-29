@@ -87,9 +87,7 @@ class CheckoutFlow:
         購入者情報は、data/checkout_data.py の値を渡す。
         """
         self.open_step_one_with(products)
-        self.fill_checkout_info(
-            checkout_info["first_name"], checkout_info["last_name"], checkout_info["postal_code"]
-        )
+        self.fill_checkout_info(checkout_info["first_name"], checkout_info["last_name"], checkout_info["postal_code"])
         self.proceed_to_overview_step()
         self._step_two_page.expect_on_page()
 

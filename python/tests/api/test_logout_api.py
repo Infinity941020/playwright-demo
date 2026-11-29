@@ -30,8 +30,6 @@ class TestLogoutApi:
 
     def test_logout_with_body(self, api_request_context: APIRequestContext) -> None:
         """TC-API-LOGOUT-003: 本文が空でないと、400 とエラーが返ること。"""
-        response = execute_logout_api(
-            api_request_context, body={"invalid": "data"}, token=_TOKEN
-        )
+        response = execute_logout_api(api_request_context, body={"invalid": "data"}, token=_TOKEN)
 
         expect_logout_bad_request(response, "invalid request")

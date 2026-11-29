@@ -33,12 +33,7 @@ def create_checkout_handlers() -> list[Handler]:
             return MockResponse(400, {"error": _CHECKOUT["invalid_payload_error"]})
 
         # 0 も指定なしとみなす（specs/api_spec.md の「モックにある、意図された仕様か判断できない挙動」）
-        if (
-            not isinstance(body, dict)
-            or not body.get("cartId")
-            or not body.get("userId")
-            or not body.get("totalPrice")
-        ):
+        if not isinstance(body, dict) or not body.get("cartId") or not body.get("userId") or not body.get("totalPrice"):
             return MockResponse(400, {"error": _CHECKOUT["invalid_payload_error"]})
 
         return MockResponse(

@@ -30,9 +30,7 @@ class CartPage:
     def _item(self, product_name: str) -> Locator:
         """商品名が完全に一致するカートの行。"""
         name_pattern = re.compile(rf"^{re.escape(product_name)}$")
-        return self.cart_items.filter(
-            has=self.page.locator('[data-test="inventory-item-name"]', has_text=name_pattern)
-        )
+        return self.cart_items.filter(has=self.page.locator('[data-test="inventory-item-name"]', has_text=name_pattern))
 
     def _remove_button(self, product_name: str) -> Locator:
         return self._item(product_name).get_by_role("button", name="Remove", exact=True)
@@ -95,9 +93,7 @@ class CartPage:
             expect(item.get_by_role("button", name="Remove", exact=True)).to_be_visible()
 
     def expect_item_price(self, product_name: str, price: str) -> None:
-        expect(self._item(product_name).locator('[data-test="inventory-item-price"]')).to_have_text(
-            price
-        )
+        expect(self._item(product_name).locator('[data-test="inventory-item-price"]')).to_have_text(price)
 
     def expect_item_names(self, product_names: list[str]) -> None:
         """商品名が、渡した順に並んでいることを確かめる。"""

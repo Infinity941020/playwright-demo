@@ -238,6 +238,23 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
 - 影響範囲: プロジェクト全体のツール設定（ruff/black等の導入可否）
 - TS逆輸入候補: 未定
 - 決定日: -
+- 追記（2026-11-29）: 判断：Python版は Ruff を入れる。TS版は、typescript-eslint が TypeScript 7 に対応するまで入れない。
+  Python版：Ruff を、開発の道具の依存（python/requirements-dev.txt）に版を固定して入れた。設定は python/ruff.toml。
+  テストを動かすための依存（requirements.txt）とは分けた（テストを動かすだけなら Ruff は要らないため）。
+  決まりは E・W（書き方）、F（誤り）、I（読み込みの並び）、B（誤りになりやすい書き方）、UP（古い書き方）、
+  SIM（簡単にできる書き方）を選び、1行は画面での幅で120まで（全角は2）。整形（ruff format）も入れた。
+  今のコードは全部直し、指摘0件の状態で入れた。行ごとの除外（# noqa）は使っていない。
+  基準画像を撮るときに使うスクリプト（.github/scripts/）も、Python版の環境で動かすため、同じ決まりで確かめる
+  （.github/scripts/ruff.toml は python/ruff.toml を引き継ぐだけで、決まりは python/ruff.toml の1か所に置く）。
+  CI に Lint (Python) のジョブを足した（ruff check と ruff format --check。プルリクエストのチェックは 8 → 9）。
+  TS版：typescript-eslint が TypeScript 7 に対応していないため、今回は入れない
+  （https://github.com/typescript-eslint/typescript-eslint/issues/10940）。
+  TypeScript の開発の側が案内する回避策（TypeScript 6 を並べて入れる）は使わない。
+  型の確認（npm run typecheck）で、どちらの版の tsc が使われるかが分かりにくくなるため。
+  TS版に入れるときの案：ESLint の基本の決まり（@eslint/js と typescript-eslint の recommended）を使い、
+  使わない名前のうち _ で始まるものと、空の {} は対象外にする。
+  型の情報を使う決まり（await の付け忘れなど）は、TS版に入れるときに判断する。
+  Prettier（TS版の整形の道具）は入れない（今の書き方の、{ の直後の空行と両立しないため）。
 
 ## 論点8: tsconfig.json の設定不整合
 

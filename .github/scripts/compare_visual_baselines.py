@@ -55,9 +55,7 @@ def _compare(first_path: Path, second_path: Path, labels: tuple[str, str], diff_
     second = _load(second_path)
 
     if first.size != second.size:
-        return _Difference(
-            f"大きさが違う（{labels[0]} {_size_text(first)}、{labels[1]} {_size_text(second)}）"
-        )
+        return _Difference(f"大きさが違う（{labels[0]} {_size_text(first)}、{labels[1]} {_size_text(second)}）")
 
     difference = ImageChops.difference(first, second)
     box = difference.getbbox()
@@ -68,7 +66,7 @@ def _compare(first_path: Path, second_path: Path, labels: tuple[str, str], diff_
     max_channel_diff = ImageChops.lighter(ImageChops.lighter(red, green), blue)
     changed = max_channel_diff.point(lambda value: 255 if value > 0 else 0)
     changed_pixels = changed.histogram()[255]
-    over_threshold = sum(max_channel_diff.histogram()[_PIXEL_THRESHOLD + 1:])
+    over_threshold = sum(max_channel_diff.histogram()[_PIXEL_THRESHOLD + 1 :])
     over_ratio = over_threshold / (first.size[0] * first.size[1])
     limit_text = "以下" if over_ratio <= _BLUR_RATIO_LIMIT else "を超える"
 

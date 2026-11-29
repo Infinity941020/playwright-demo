@@ -105,9 +105,7 @@ class CheckoutStepTwoPage:
     def _item(self, product_name: str) -> Locator:
         """商品名が完全に一致する商品の行。"""
         name_pattern = re.compile(rf"^{re.escape(product_name)}$")
-        return self.items.filter(
-            has=self.page.locator('[data-test="inventory-item-name"]', has_text=name_pattern)
-        )
+        return self.items.filter(has=self.page.locator('[data-test="inventory-item-name"]', has_text=name_pattern))
 
     def goto(self) -> None:
         self.page.goto(URLS["checkout_step_two"])
@@ -156,9 +154,7 @@ class CheckoutStepTwoPage:
             expect(item.locator('[data-test="inventory-item-price"]')).to_be_visible()
 
     def expect_item_price(self, product_name: str, price: str) -> None:
-        expect(self._item(product_name).locator('[data-test="inventory-item-price"]')).to_have_text(
-            price
-        )
+        expect(self._item(product_name).locator('[data-test="inventory-item-price"]')).to_have_text(price)
 
     def expect_item_names(self, product_names: list[str]) -> None:
         """商品名が、渡した順に並んでいることを確かめる。"""
@@ -206,8 +202,7 @@ class CheckoutCompletePage:
         expect(self.title).to_have_text("Checkout: Complete!")
         expect(self.header).to_have_text("Thank you for your order!")
         expect(self.text).to_have_text(
-            "Your order has been dispatched, "
-            "and will arrive just as fast as the pony can get there!"
+            "Your order has been dispatched, and will arrive just as fast as the pony can get there!"
         )
         expect(self.image).to_be_visible()
         expect(self.image).to_have_attribute("alt", "Pony Express")

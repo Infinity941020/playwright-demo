@@ -41,9 +41,7 @@ class TestCheckoutCompleteState:
         """TC-CO3-005: カートアイコンで Cart画面へ移っても、カートが空のままであること。"""
         checkout_flow = CheckoutFlow(logged_page)
 
-        checkout_flow.open_complete_with(
-            [PRODUCTS["backpack"], PRODUCTS["bike_light"]], CHECKOUT_DATA
-        )
+        checkout_flow.open_complete_with([PRODUCTS["backpack"], PRODUCTS["bike_light"]], CHECKOUT_DATA)
 
         checkout_flow.open_cart()
 

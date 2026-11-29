@@ -242,6 +242,38 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  python-lint:
+    name: Lint (Python)
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # ブラウザを使わないため、コンテナのイメージは使わない。
+      # Python 3.14 は、ほかの Python版のジョブと同じく uv で準備する
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.3.3
+
+      - name: Install dependencies
+        id: install
+        working-directory: python
+        run: |
+          uv venv --python 3.14 .venv
+          uv pip install --python .venv/bin/python -r requirements-dev.txt
+
+      # 基準画像を撮るときに使うスクリプト（.github/scripts/）も、Python版の環境で動かすため一緒に確かめる。
+      # 指摘は、プルリクエストの差分の画面にも出す
+      - name: Run Lint
+        working-directory: python
+        run: .venv/bin/python -m ruff check --output-format=github . ../.github/scripts
+
+      # Lint の指摘があっても、整形の確かめは動かす（依存を入れられなかったときは動かさない）
+      - name: Check Format
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        working-directory: python
+        run: .venv/bin/python -m ruff format --check . ../.github/scripts
+
   notify:
     name: Slack Notification
     runs-on: ubuntu-24.04
@@ -254,6 +286,7 @@ jobs:
       - python-ui-tests
       - python-api-tests
       - python-visual-tests
+      - python-lint
 
     if: always()
 
@@ -272,7 +305,8 @@ jobs:
                 "${{ needs.ts-typecheck.result }}" == "failure" || \
                 "${{ needs.python-ui-tests.result }}" == "failure" || \
                 "${{ needs.python-api-tests.result }}" == "failure" || \
-                "${{ needs.python-visual-tests.result }}" == "failure" ]]; then
+                "${{ needs.python-visual-tests.result }}" == "failure" || \
+                "${{ needs.python-lint.result }}" == "failure" ]]; then
             STATUS="❌ Playwright CI Failed"
           else
             STATUS="✅ Playwright CI Success"
@@ -322,10 +356,11 @@ jobs:
           UI_PY_TIME=$(job_duration "UI Tests (Python)")
           API_PY_TIME=$(job_duration "API Tests (Python)")
           VISUAL_PY_TIME=$(job_duration "Visual Tests (Python)")
+          LINT_PY_TIME=$(job_duration "Lint (Python)")
 
           cat > payload.json <<EOF
           {
-            "text": "${STATUS}\n\nRepository: ${{ github.repository }}\n\nBranch: ${{ github.head_ref || github.ref_name }}\n\nTriggered By: ${{ github.actor }}\n\nDuration: ${DURATION}\n\nResults:\nUI Tests (TS): ${{ needs.ui-tests.result }} (${UI_TS_TIME})\nAPI Tests (TS): ${{ needs.api-tests.result }} (${API_TS_TIME})\nVisual Tests (TS): ${{ needs.visual-tests.result }} (${VISUAL_TS_TIME})\nType Check (TS): ${{ needs.ts-typecheck.result }} (${TYPECHECK_TS_TIME})\nUI Tests (Python): ${{ needs.python-ui-tests.result }} (${UI_PY_TIME})\nAPI Tests (Python): ${{ needs.python-api-tests.result }} (${API_PY_TIME})\nVisual Tests (Python): ${{ needs.python-visual-tests.result }} (${VISUAL_PY_TIME})\n\nWorkflow:\n${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            "text": "${STATUS}\n\nRepository: ${{ github.repository }}\n\nBranch: ${{ github.head_ref || github.ref_name }}\n\nTriggered By: ${{ github.actor }}\n\nDuration: ${DURATION}\n\nResults:\nUI Tests (TS): ${{ needs.ui-tests.result }} (${UI_TS_TIME})\nAPI Tests (TS): ${{ needs.api-tests.result }} (${API_TS_TIME})\nVisual Tests (TS): ${{ needs.visual-tests.result }} (${VISUAL_TS_TIME})\nType Check (TS): ${{ needs.ts-typecheck.result }} (${TYPECHECK_TS_TIME})\nUI Tests (Python): ${{ needs.python-ui-tests.result }} (${UI_PY_TIME})\nAPI Tests (Python): ${{ needs.python-api-tests.result }} (${API_PY_TIME})\nVisual Tests (Python): ${{ needs.python-visual-tests.result }} (${VISUAL_PY_TIME})\nLint (Python): ${{ needs.python-lint.result }} (${LINT_PY_TIME})\n\nWorkflow:\n${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           }
           EOF
 
