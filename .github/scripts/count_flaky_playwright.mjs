@@ -3,7 +3,6 @@
 // 使い方：node count_flaky_playwright.mjs <結果のファイル>
 // テストの状態が flaky のものを数える。名前は「[プロジェクト名] ファイル > describe > テスト名」の形にする。
 // 結果のファイルを読めなかったときは、件数を unknown とする（0件と区別するため）。
-// Python版の count_flaky_junit.py に対応。
 
 import { appendFileSync, readFileSync } from 'node:fs';
 

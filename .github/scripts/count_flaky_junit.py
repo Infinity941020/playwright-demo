@@ -3,7 +3,6 @@
 使い方：python count_flaky_junit.py <結果のファイル>
 同じテストの記録が2つ以上あり、最後の記録が成功のものを flaky として数える。
 結果のファイルを読めなかったときは、件数を unknown とする（0件と区別するため）。
-TS版の count_flaky_playwright.mjs に対応。
 """
 
 import os
