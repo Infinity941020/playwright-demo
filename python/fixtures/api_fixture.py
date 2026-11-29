@@ -5,7 +5,7 @@
 - 通信の部品は、そのサーバーを接続先にして作る。ブラウザは使わない
 """
 
-from typing import Iterator
+from collections.abc import Iterator
 
 import pytest
 from playwright.sync_api import APIRequestContext, Playwright
@@ -25,9 +25,7 @@ def mock_api_base_url() -> Iterator[str]:
 
 
 @pytest.fixture
-def api_request_context(
-    playwright: Playwright, mock_api_base_url: str
-) -> Iterator[APIRequestContext]:
+def api_request_context(playwright: Playwright, mock_api_base_url: str) -> Iterator[APIRequestContext]:
     """モックのサーバーを接続先にした通信の部品を渡す。テストの終わりに閉じる。"""
     context = playwright.request.new_context(base_url=mock_api_base_url)
     try:

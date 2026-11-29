@@ -1,6 +1,6 @@
 """各画面からログアウトしたときのテスト"""
 
-from typing import Callable
+from collections.abc import Callable
 
 import pytest
 from playwright.sync_api import Page
@@ -38,9 +38,7 @@ class TestLogoutSuccess:
         [_stay_on_products_page, _open_cart_page, _open_complete_page],
         ids=["TC-LOGOUT-004", "TC-LOGOUT-005", "TC-LOGOUT-006"],
     )
-    def test_logout_to_empty_login_page(
-        self, logged_page: Page, open_start_page: Callable[[Page], None]
-    ) -> None:
+    def test_logout_to_empty_login_page(self, logged_page: Page, open_start_page: Callable[[Page], None]) -> None:
         """TC-LOGOUT-004/005/006: 各画面からログアウトすると、空の Login画面へ遷移すること。"""
         logout_flow = LogoutFlow(logged_page)
         login_flow = LoginFlow(logged_page)

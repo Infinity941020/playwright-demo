@@ -53,6 +53,7 @@ TS版との差異について行った意思決定も記録しており、その
 - Data-driven testing（pytest.mark.parametrize。ids にテストケースIDを付与）
 - APIテスト：Playwright の APIRequestContext、Python標準ライブラリ（http.server）によるモックサーバー
 - 見た目の比較：Pillow による画像比較（基準画像との違う画素の割合で判定）
+- Lint と整形：Ruff（設定は [ruff.toml](ruff.toml)）
 
 ---
 
@@ -179,7 +180,8 @@ TS版への横展開（TS版を Python版に揃える作業）で、TS版にも�
 ## 動作環境
 
 - Python（動作確認環境：Python 3.14.4 / Windows）
-- 依存パッケージ：pillow 13.0.0、playwright 1.65.2、pytest 9.1.1、pytest-playwright 0.10.0（[requirements.txt](requirements.txt) でバージョンを固定）
+- 依存パッケージ：pillow 13.0.0、playwright 1.65.2、pytest 9.1.1、pytest-playwright 0.10.0、ruff 0.17.6
+  （[requirements.txt](requirements.txt) でバージョンを固定）
 
 ---
 
@@ -246,13 +248,28 @@ pytest tests/visual -m visual
 pytest --tracing retain-on-failure
 ```
 
+### Lint と整形
+
+```bash
+ruff check . ../.github/scripts
+ruff format . ../.github/scripts
+```
+
+決まりは、E・W（書き方）、F（誤り）、I（読み込みの並び）、B（誤りになりやすい書き方）、UP（古い書き方）、
+SIM（簡単にできる書き方）で、1行は120文字までです。
+ruff check --fix で、自動で直せる指摘を直します。CI は ruff format --check で、整形が済んでいるかだけを確かめます。
+撮影用の実行で使うスクリプト（[.github/scripts/](../.github/scripts/)）も、この環境で動かすため一緒に確かめます。
+
 ---
 
 ## CI
 
 main へのプルリクエストと push のたびに、GitHub Actions（[.github/workflows/playwright.yml](../.github/workflows/playwright.yml)）で TS版のテストと一緒に実行されます。
 
-- Python版のジョブは UI Tests (Python)・API Tests (Python)・Visual Tests (Python) の3つです（Python 3.14、Chromium）
+- Python版のジョブは UI Tests (Python)・API Tests (Python)・Visual Tests (Python)・Lint (Python) の4つです
+  （Python 3.14。画面と見た目の比較のテストは Chromium）
+- Lint (Python) は、ruff check と ruff format --check を動かします
+  （ブラウザを使わないため、コンテナのイメージは使いません）
 - 失敗時は、画面のテストのトレースとスクリーンショット、見た目の比較テストの基準画像・今の画像・差分の画像を Artifact（7日間）で確認できます
 - 結果は Slack に通知されます
 - 基準画像の作り方・作り直し方は [visual_spec.md](../specs/visual_spec.md) の「基準画像の作り方・作り直し方」を参照してください

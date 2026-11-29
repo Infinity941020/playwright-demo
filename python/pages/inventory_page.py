@@ -79,9 +79,7 @@ class InventoryPage:
             expect(item.get_by_role("button", name="Add to cart", exact=True)).to_be_visible()
 
     def expect_product_price(self, product_name: str, price: str) -> None:
-        expect(self._item(product_name).locator('[data-test="inventory-item-price"]')).to_have_text(
-            price
-        )
+        expect(self._item(product_name).locator('[data-test="inventory-item-price"]')).to_have_text(price)
 
     def expect_product_names(self, product_names: list[str]) -> None:
         """商品名が、渡した順に並んでいることを確かめる。"""

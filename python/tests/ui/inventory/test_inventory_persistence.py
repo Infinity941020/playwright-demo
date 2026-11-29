@@ -35,6 +35,4 @@ class TestInventoryPersistence:
         inventory_flow.reload_inventory()
 
         expect_selected_sort(inventory_flow, SORT_OPTIONS["name_asc"])
-        expect_product_names_in_order(
-            inventory_flow, [product["name"] for product in PRODUCTS.values()]
-        )
+        expect_product_names_in_order(inventory_flow, [product["name"] for product in PRODUCTS.values()])

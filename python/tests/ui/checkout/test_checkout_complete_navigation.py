@@ -1,6 +1,6 @@
 """Checkout Complete画面からの画面遷移のテスト"""
 
-from typing import Callable
+from collections.abc import Callable
 
 import pytest
 from playwright.sync_api import Page

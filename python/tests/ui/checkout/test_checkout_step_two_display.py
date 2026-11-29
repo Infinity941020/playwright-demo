@@ -20,9 +20,7 @@ class TestCheckoutStepTwoDisplay:
         """TC-CO2-001: 画面が仕様どおりに表示されること。"""
         checkout_flow = CheckoutFlow(logged_page)
 
-        checkout_flow.open_step_two_with(
-            [PRODUCTS["backpack"], PRODUCTS["bike_light"]], CHECKOUT_DATA
-        )
+        checkout_flow.open_step_two_with([PRODUCTS["backpack"], PRODUCTS["bike_light"]], CHECKOUT_DATA)
 
         expect_checkout_step_two_page_layout(checkout_flow)
         expect_badge_count(checkout_flow, 2)
@@ -43,6 +41,4 @@ class TestCheckoutStepTwoDisplay:
 
         checkout_flow.open_step_two_with(products, CHECKOUT_DATA)
 
-        expect_step_two_item_names_in_order(
-            checkout_flow, [product["name"] for product in products]
-        )
+        expect_step_two_item_names_in_order(checkout_flow, [product["name"] for product in products])

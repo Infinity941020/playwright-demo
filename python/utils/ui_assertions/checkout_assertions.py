@@ -22,9 +22,7 @@ def expect_no_checkout_error(checkout_flow: CheckoutFlow) -> None:
     checkout_flow.expect_no_error()
 
 
-def expect_checkout_info_values(
-    checkout_flow: CheckoutFlow, first_name: str, last_name: str, postal_code: str
-) -> None:
+def expect_checkout_info_values(checkout_flow: CheckoutFlow, first_name: str, last_name: str, postal_code: str) -> None:
     checkout_flow.expect_info_values(first_name, last_name, postal_code)
 
 
@@ -44,9 +42,7 @@ def expect_step_two_items_displayed(checkout_flow: CheckoutFlow, products: list[
     checkout_flow.expect_step_two_items_displayed(products)
 
 
-def expect_step_two_item_names_in_order(
-    checkout_flow: CheckoutFlow, product_names: list[str]
-) -> None:
+def expect_step_two_item_names_in_order(checkout_flow: CheckoutFlow, product_names: list[str]) -> None:
     checkout_flow.expect_step_two_item_names_in_order(product_names)
 
 
@@ -58,9 +54,7 @@ def expect_step_two_item_listed(checkout_flow: CheckoutFlow, product_name: str) 
     checkout_flow.expect_step_two_item_listed(product_name)
 
 
-def expect_step_two_amounts(
-    checkout_flow: CheckoutFlow, item_total: str, tax: str, total: str
-) -> None:
+def expect_step_two_amounts(checkout_flow: CheckoutFlow, item_total: str, tax: str, total: str) -> None:
     checkout_flow.expect_step_two_amounts(item_total, tax, total)
 
 

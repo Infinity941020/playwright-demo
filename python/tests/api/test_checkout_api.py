@@ -23,9 +23,7 @@ class TestCheckoutApi:
 
         response = execute_checkout_api(api_request_context, payload)
 
-        expect_checkout_success(
-            response, payload["cartId"], payload["userId"], payload["totalPrice"]
-        )
+        expect_checkout_success(response, payload["cartId"], payload["userId"], payload["totalPrice"])
 
     @pytest.mark.parametrize(
         "payload",
@@ -42,9 +40,7 @@ class TestCheckoutApi:
             "TC-API-CHECKOUT-005",
         ],
     )
-    def test_checkout_bad_request(
-        self, api_request_context: APIRequestContext, payload: dict | None
-    ) -> None:
+    def test_checkout_bad_request(self, api_request_context: APIRequestContext, payload: dict | None) -> None:
         """TC-API-CHECKOUT-002〜005: 必須項目のどれかがない、または本文がないと、400 とエラーが返ること。"""
         # 送る値が None のときは、本文なしで送る
         response = execute_checkout_api(api_request_context, payload)

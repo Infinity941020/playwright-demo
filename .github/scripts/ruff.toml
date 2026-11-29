@@ -1,0 +1,2 @@
+# このフォルダのスクリプトは python/.venv で動かすため、Python版と同じ設定を使う
+extend = "../../python/ruff.toml"

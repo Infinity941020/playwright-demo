@@ -33,7 +33,7 @@ def expect_get_cart_list_success(response: APIResponse, expected_items: list[dic
     expect_status(response, _STATUS_OK)
     items = response.json()["items"]
     assert len(items) == len(expected_items)
-    for item, expected in zip(items, expected_items):
+    for item, expected in zip(items, expected_items, strict=True):
         assert {key: item[key] for key in expected} == expected
 
 

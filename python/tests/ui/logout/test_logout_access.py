@@ -3,7 +3,7 @@
 ログアウトした直後も Login画面のため、画面の確認より先に、戻された後に出るエラーの文言を確かめる。
 """
 
-from typing import Callable
+from collections.abc import Callable
 
 import pytest
 from playwright.sync_api import Page
@@ -17,9 +17,7 @@ from utils.ui_assertions.login_assertions import expect_login_error_message, exp
 
 _INVENTORY_NOT_LOGGED_IN_MESSAGE = MESSAGES["login"]["not_logged_in"].format(path="/inventory.html")
 # エラーの文言には、商品の番号（?id=4）は含まれない
-_PRODUCT_DETAIL_NOT_LOGGED_IN_MESSAGE = MESSAGES["login"]["not_logged_in"].format(
-    path="/inventory-item.html"
-)
+_PRODUCT_DETAIL_NOT_LOGGED_IN_MESSAGE = MESSAGES["login"]["not_logged_in"].format(path="/inventory-item.html")
 
 
 def _access_backpack_detail(inventory_flow: InventoryFlow) -> None:

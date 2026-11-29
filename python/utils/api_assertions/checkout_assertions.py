@@ -8,9 +8,7 @@ _STATUS_CREATED = 201
 _STATUS_BAD_REQUEST = 400
 
 
-def expect_checkout_success(
-    response: APIResponse, cart_id: int, user_id: int, total_price: int
-) -> None:
+def expect_checkout_success(response: APIResponse, cart_id: int, user_id: int, total_price: int) -> None:
     """購入できたことを確かめる（201、success が true、checkoutId が整数、ほかの項目が送った値と同じ）。"""
     expect_status(response, _STATUS_CREATED)
     body = response.json()

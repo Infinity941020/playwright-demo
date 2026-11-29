@@ -18,9 +18,7 @@ class TestCheckoutCompleteDisplay:
         """TC-CO3-001: 購入直後に、画面が仕様どおりに表示されること。"""
         checkout_flow = CheckoutFlow(logged_page)
 
-        checkout_flow.open_complete_with(
-            [PRODUCTS["backpack"], PRODUCTS["bike_light"]], CHECKOUT_DATA
-        )
+        checkout_flow.open_complete_with([PRODUCTS["backpack"], PRODUCTS["bike_light"]], CHECKOUT_DATA)
 
         expect_checkout_complete_page_layout(checkout_flow)
         expect_badge_count(checkout_flow, 0)

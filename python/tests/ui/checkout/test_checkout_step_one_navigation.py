@@ -1,6 +1,6 @@
 """Checkout Step One画面からの画面遷移のテスト"""
 
-from typing import Callable
+from collections.abc import Callable
 
 import pytest
 from playwright.sync_api import Page
@@ -35,9 +35,7 @@ class TestCheckoutStepOneNavigation:
         [CheckoutFlow.cancel_from_step_one, CheckoutFlow.open_cart],
         ids=["TC-CO1-009", "TC-CO1-010"],
     )
-    def test_navigation_to_cart(
-        self, logged_page: Page, go_to_cart: Callable[[CheckoutFlow], None]
-    ) -> None:
+    def test_navigation_to_cart(self, logged_page: Page, go_to_cart: Callable[[CheckoutFlow], None]) -> None:
         """TC-CO1-009/010: Cancel・カートアイコンを押すと、Cart画面へ遷移すること。"""
         checkout_flow = CheckoutFlow(logged_page)
 

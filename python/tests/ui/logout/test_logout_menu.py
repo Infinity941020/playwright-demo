@@ -5,7 +5,7 @@
 （開かなかったときにも、閉じていると判定されて成功してしまうため）。
 """
 
-from typing import Callable
+from collections.abc import Callable
 
 import pytest
 from playwright.sync_api import Page
@@ -32,9 +32,7 @@ class TestLogoutMenu:
         [LogoutFlow.close_menu_with_button, LogoutFlow.close_menu_with_escape],
         ids=["TC-LOGOUT-002", "TC-LOGOUT-003"],
     )
-    def test_menu_closed(
-        self, logged_page: Page, close_menu: Callable[[LogoutFlow], None]
-    ) -> None:
+    def test_menu_closed(self, logged_page: Page, close_menu: Callable[[LogoutFlow], None]) -> None:
         """TC-LOGOUT-002/003: ×ボタン・Esc キーを押すと、メニューが閉じること。"""
         logout_flow = LogoutFlow(logged_page)
 

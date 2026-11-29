@@ -111,7 +111,7 @@ def _match_path(pattern: str, path: str) -> dict[str, str] | None:
     if len(pattern_parts) != len(path_parts):
         return None
     params: dict[str, str] = {}
-    for pattern_part, path_part in zip(pattern_parts, path_parts):
+    for pattern_part, path_part in zip(pattern_parts, path_parts, strict=True):
         if pattern_part.startswith("{") and pattern_part.endswith("}"):
             params[pattern_part[1:-1]] = path_part
         elif pattern_part != path_part:

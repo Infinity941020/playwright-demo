@@ -238,6 +238,19 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
 - 影響範囲: プロジェクト全体のツール設定（ruff/black等の導入可否）
 - TS逆輸入候補: 未定
 - 決定日: -
+- 追記（2026-11-29）: Python版に Ruff を入れた（requirements.txt で版を固定、設定は python/ruff.toml）。
+  決まりは、初期のものに E・W（書き方）、F（誤り）、I（読み込みの並び）、B（誤りになりやすい書き方）、UP（古い書き方）、
+  SIM（簡単にできる書き方）を足し、1行は120文字まで（全角の文字は2文字分）。整形（ruff format）も入れた。
+  今のコードは全部直し、指摘0件の状態で入れた。行ごとの除外（# noqa）は使っていない。
+  撮影用の実行で使う .github/scripts/ のスクリプトも、Python版の環境で動かすため、同じ設定で確かめる
+  （.github/scripts/ruff.toml は python/ruff.toml を引き継ぐだけで、決まりは python/ruff.toml の1か所に置く）。
+  CI に Lint (Python) のジョブを足した（ruff check と ruff format --check。プルリクエストのチェックは 8 → 9）。
+  TS版の Lint（ESLint の基本の決まり。使わない名前のうち _ で始まるものと、空の {} は対象外）は、今回は入れない。
+  typescript-eslint が TypeScript 7.0 に対応していないため（7.0 には、ほかの道具が呼び出せる部品がない）。
+  TypeScript の開発の側が案内する回避策（TypeScript 6 を並べて入れる）は、依存の形が分かりにくくなるので使わない。
+  typescript-eslint が TypeScript 7 に対応してから入れる。
+  型の情報を使う決まり（await の付け忘れなど）を入れるかも、そのときに判断する。
+  Prettier（TS版の整形の道具）は入れない（今の書き方の、{ の直後の空行と両立しないため）。
 
 ## 論点8: tsconfig.json の設定不整合
 

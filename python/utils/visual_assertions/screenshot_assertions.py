@@ -92,8 +92,7 @@ def _take_screenshot(page: Page) -> Image.Image:
     """撮る前の待ちをしてから、表示している範囲を撮る。"""
     if page.viewport_size != _VIEWPORT:
         raise AssertionError(
-            f"画面の大きさが {_VIEWPORT['width']}×{_VIEWPORT['height']} ではない: "
-            f"{page.viewport_size}"
+            f"画面の大きさが {_VIEWPORT['width']}×{_VIEWPORT['height']} ではない: {page.viewport_size}"
         )
 
     page.evaluate("async () => { await document.fonts.ready; }")

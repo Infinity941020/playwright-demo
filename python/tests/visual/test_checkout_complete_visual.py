@@ -20,6 +20,4 @@ class TestCheckoutCompleteVisual:
 
         checkout_flow.open_complete_with([PRODUCTS["backpack"]], CHECKOUT_DATA)
 
-        expect_screenshot_matches(
-            logged_page, "checkout-complete-page.png", max_diff_ratio=0.01
-        )
+        expect_screenshot_matches(logged_page, "checkout-complete-page.png", max_diff_ratio=0.01)

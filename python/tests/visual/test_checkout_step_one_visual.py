@@ -19,6 +19,4 @@ class TestCheckoutStepOneVisual:
 
         checkout_flow.open_step_one_with([PRODUCTS["backpack"]])
 
-        expect_screenshot_matches(
-            logged_page, "checkout-step-one-page.png", max_diff_ratio=0.01
-        )
+        expect_screenshot_matches(logged_page, "checkout-step-one-page.png", max_diff_ratio=0.01)

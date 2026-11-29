@@ -4,8 +4,8 @@ standard_user でログインした状態（Cookie などの保存内容）を�
 各テストで読み込む。テストのたびに画面からログインすると遅くなるため。
 """
 
+from collections.abc import Iterator
 from pathlib import Path
-from typing import Iterator
 
 import pytest
 from playwright.sync_api import Browser, Page
@@ -39,9 +39,7 @@ def standard_user_storage_state(browser: Browser) -> Iterator[Path]:
 
 
 @pytest.fixture
-def logged_page(
-    new_context: CreateContextCallback, standard_user_storage_state: Path
-) -> Iterator[Page]:
+def logged_page(new_context: CreateContextCallback, standard_user_storage_state: Path) -> Iterator[Page]:
     """standard_user でログイン済みの画面を渡す。
 
     閲覧環境は、pytest-playwright が用意する作り方で作る。
