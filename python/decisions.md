@@ -867,6 +867,11 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   python-api-tests・python-visual-tests）
 - TS逆輸入候補: なし（共通のファイルのため）
 - 決定日: 2026-11-18
+- 追記（2026-11-30）: typescript/Dockerfile と typescript/.dockerignore を消した。
+  どこからも使っていない（README にも CI にも出てこない）。元にするイメージが古い版（Playwright 1.49.0）のままで、
+  CI のイメージとも違う。残しておくと、外部の人が使えるものと受け取るおそれがあり、版を上げるときの手間も増えるため。
+  CI は、上の判断のとおり、Playwright の公式のイメージを直接使う。
+  影響範囲（追記）：typescript/Dockerfile・typescript/.dockerignore（削除）
 
 ## 論点26: TS版の型の確認
 
