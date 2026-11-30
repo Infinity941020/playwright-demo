@@ -800,6 +800,7 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   Dockerfile・.dockerignore、README・Wiki のリンク
 - TS逆輸入候補: なし（リポジトリ全体の構成のため）
 - 決定日: 2026-11-17
+- 追記（2026-11-30）: typescript/Dockerfile と typescript/.dockerignore は消した（理由は論点25 の 2026-11-30 の追記）。
 
 ## 論点24: テストデータの共通化
 
@@ -878,6 +879,18 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   python-api-tests・python-visual-tests）
 - TS逆輸入候補: なし（共通のファイルのため）
 - 決定日: 2026-11-18
+- 追記（2026-11-29）: CI のイメージの版を、それぞれのパッケージの版に合わせて上げた
+  （TS版は mcr.microsoft.com/playwright:v1.65.1-noble、Python版は mcr.microsoft.com/playwright/python:v1.65.2-noble）。
+  両版の Playwright を 1.65 系にそろえる作業で、パッケージの版と一緒に上げた
+  （論点14「依存パッケージの管理方法」の 2026-11-28 の追記）。
+  影響範囲（追記）：.github/workflows/playwright.yml
+- 追記（2026-11-30）: typescript/Dockerfile と typescript/.dockerignore を消した。
+  CI は、上の判断のとおり、Playwright の公式のイメージを直接使う。
+  影響範囲（追記）：typescript/Dockerfile・typescript/.dockerignore（削除）
+  消した理由は次のとおり。
+  - README・CI・コード・設定から参照されていない（過去の記録を除く）
+  - 元にするイメージが古い版（Playwright 1.49.0）のままで、CI のイメージとも違う
+  - 残すと、外部の人が保守されているものと受け取るおそれがあり、版を上げる手間も増える
 
 ## 論点26: TS版の型の確認
 
