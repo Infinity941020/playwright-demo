@@ -1,5 +1,48 @@
 # UPDATE LOG
 ---
+## 2026-12-01（TS版への横展開：横展開4-3（CI を動かさない設定・Dockerfile））
+
+### ■ Before
+
+- README・仕様書・判断の記録・UPDATELOG などの文書だけを変えたときにも、CI と Slack の通知が毎回動いていた
+- typescript/Dockerfile と .dockerignore が、どこからも使われず、古い版（Playwright 1.49.0）のまま残っていた
+
+---
+
+### ■ Action（実施内容）
+
+### ■ 横展開4-3：.md だけの変更で CI を動かさない（python/decisions.md の「CI の構成」、プルリクエスト #39）
+
+- 方針は 2026-11-30 に決めたもの（.md のファイルだけの変更では CI を動かさない。ブランチの保護は今は入れない）
+- CI の起動（push と pull_request）に、.md のファイルを外す設定を足した。.md とほかのファイルを一緒に変えたときは、今までどおり動く
+- ブランチの保護（必須のチェック）は、.md だけのプルリクエストでマージできなくなるため、今は入れないことにした
+
+### ■ 横展開4-3：使っていない Dockerfile を消す（python/decisions.md の「CI の実行環境」、プルリクエスト #40）
+
+- 方針は 2026-11-30 に決めたもの
+- typescript/Dockerfile と .dockerignore を消した（CI は Playwright の公式のイメージを直接使う）
+- あわせて、2026-11-29 の CI のイメージの版上げの記録の書き漏れを、判断の記録に足した
+- GitHub Wiki に残っている、消した Dockerfile を使う手順は、Wiki を見直すときにページごと直す
+
+---
+
+### ■ Result（成果）
+
+- テストの件数：TS版は 258件のまま、Python版は 96件のまま（＋Visual 6件）
+- CI を動かさない設定：プルリクエストの CI（9つのチェック）と Slack 通知がすべて成功し、6つのテストのジョブとも flaky は0件だった。
+  .md だけの変更で CI が動かないことは、この UPDATELOG の push で確かめる
+- Dockerfile：プルリクエストの CI（9つのチェック）と Slack 通知がすべて成功し、6つのテストのジョブとも flaky は0件だった
+- コミット：#39（ae684bb／49a35fd／ff1bf50、マージ 33f172e）、#40（d1ec026／436c919／a8a1106、マージ 3f7bc0c）
+
+---
+
+### ■ Overall Status
+
+- 横展開4-3（CI・ツールを整える作業）：Actions の更新、Playwright の版と基準画像、Lint（Python版）、再実行の方針、
+  CI を動かさない設定、Dockerfile が完了。次は、最後の作業（依存の自動更新）
+
+---
+
 ## 2026-11-30（TS版への横展開：横展開4-3（再実行の方針））
 
 ### ■ Before
