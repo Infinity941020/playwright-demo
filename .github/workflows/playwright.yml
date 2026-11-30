@@ -1,10 +1,16 @@
 name: Playwright Tests
 
+# .md のファイルだけを変えたときは、CI と Slack の通知を動かさない（CI のジョブが読む .md はないため）。
+# .md とほかのファイルを一緒に変えたときは、今までどおり動く。
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - '**/*.md'
   pull_request:
     branches: [ main ]
+    paths-ignore:
+      - '**/*.md'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
