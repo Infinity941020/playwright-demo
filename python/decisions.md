@@ -663,6 +663,15 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   影響範囲（追記）：.github/workflows/playwright.yml、
   .github/scripts/count_flaky_playwright.mjs・count_flaky_junit.py、python/requirements.txt、
   typescript/playwright.config.ts、README.md、python/README.md
+- 追記（2026-11-30）: CI の起動（push と pull_request）に paths-ignore で「**/*.md」を足し、
+  .md のファイルだけを変えたときは、CI と Slack の通知を動かさないようにした（テストが読む .md はないため）。
+  .md とほかのファイルを一緒に変えたときは、今までどおり動く。
+  基準画像を撮る手動の実行（visual-baselines.yml）は変えない。
+  上の 4.（ドキュメントだけの push で CI を動かさない設定は、今回は入れない）は、ここで入れた。
+  ブランチの保護（必須のチェック）は、今は入れない。.md だけのプルリクエストでは CI が動かないので、
+  必須のチェックがいつまでも終わらず、マージできなくなるため。
+  入れるなら、.md だけのときに通る仕組みを別に作る必要がある。
+  影響範囲（追記）：.github/workflows/playwright.yml、README.md
 
 ## 論点21: Visual Regression の方式
 
