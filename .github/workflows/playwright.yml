@@ -11,6 +11,9 @@ on:
     branches: [ main ]
     paths-ignore:
       - '**/*.md'
+  # Dependabot の小さな更新を dependabot-auto-merge.yml がマージした後に、main の CI を起動するため
+  # （手動で動かしたときも、push のときと同じく、古い実行は止めない）
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

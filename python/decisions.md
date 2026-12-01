@@ -377,6 +377,21 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   pytest-playwright 0.10.0 で必要なものから外れた pytest-base-url は、入れない（requirements.txt にも足さない）
   TS版の @playwright/test も、^ を付けずに 1.65.1 に固定した（typescript/package.json）。
   Playwright の版を上げるときは、TS版・Python版・CI のイメージを一緒に上げる（両版で共通の基準画像を、同じブラウザで撮るため）
+- 追記（2026-12-01）: Dependabot を入れた（.github/dependabot.yml）。
+  対象は npm（typescript/）、pip（python/ の requirements.txt・requirements-dev.txt）、GitHub Actions。
+  毎週土曜 10:00（Asia/Tokyo）に調べる。
+  理由：依存の古さや脆弱性に、人が調べなくても気づけるようにするため。
+  Playwright の関係（npm の @playwright/test・playwright・playwright-core、
+  pip の playwright・pytest-playwright）は対象から外す。
+  理由：上の追記のとおり、両版と CI のイメージを一緒に上げ、基準画像も撮り直すため。
+  README.md の「基準画像の撮り直し」の手順で、人が上げる。
+  小さな更新（マイナー・パッチ）は、種類ごとに1つのプルリクエストにまとめ、CI が成功したら、
+  ワークフロー（.github/workflows/dependabot-auto-merge.yml）で自動でマージし、そのあと main の CI を起動する。
+  メジャーはまとめず、1つずつ別のプルリクエストにし、人が見てマージする。
+  理由（まとめること）：プルリクエストの数を抑えるため。
+  ブランチの保護は入れない（今のまま）。
+  影響範囲（追記）：.github/dependabot.yml、.github/workflows/dependabot-auto-merge.yml、
+  .github/workflows/playwright.yml（手動の起動）、README.md
 
 ## 論点15: Cart画面テストの前提状態の作り方
 

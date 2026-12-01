@@ -1,0 +1,59 @@
+# 依存の更新を、週に1回、プルリクエストで知らせる。
+# 小さな更新（マイナー・パッチ）は種類ごとに1つのプルリクエストにまとめ、CI が成功したら
+# dependabot-auto-merge.yml が自動でマージする。メジャーは1つずつ別のプルリクエストにし、人が見てマージする。
+# まとめのグループの名前（*-minor-patch）は、dependabot-auto-merge.yml が見分けるのに使うので、変えるときは両方を直す。
+#
+# Playwright の関係は対象から外す。両版の Playwright と CI のイメージを一緒に上げ、基準画像も撮り直す決まりのため、
+# README.md の「基準画像の撮り直し」の手順で、人が上げる。
+version: 2
+
+updates:
+
+  - package-ecosystem: npm
+    directory: /typescript
+    schedule:
+      interval: weekly
+      day: saturday
+      time: "10:00"
+      timezone: Asia/Tokyo
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+    ignore:
+      - dependency-name: "@playwright/test"
+      - dependency-name: playwright
+      - dependency-name: playwright-core
+    groups:
+      npm-minor-patch:
+        update-types: [ minor, patch ]
+
+  - package-ecosystem: pip
+    directory: /python
+    schedule:
+      interval: weekly
+      day: saturday
+      time: "10:00"
+      timezone: Asia/Tokyo
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+    ignore:
+      - dependency-name: playwright
+      - dependency-name: pytest-playwright
+    groups:
+      pip-minor-patch:
+        update-types: [ minor, patch ]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+      time: "10:00"
+      timezone: Asia/Tokyo
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci
+    groups:
+      github-actions-minor-patch:
+        update-types: [ minor, patch ]
