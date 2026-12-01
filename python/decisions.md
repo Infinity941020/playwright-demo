@@ -377,24 +377,46 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   pytest-playwright 0.10.0 で必要なものから外れた pytest-base-url は、入れない（requirements.txt にも足さない）
   TS版の @playwright/test も、^ を付けずに 1.65.1 に固定した（typescript/package.json）。
   Playwright の版を上げるときは、TS版・Python版・CI のイメージを一緒に上げる（両版で共通の基準画像を、同じブラウザで撮るため）
-- 追記（2026-12-01）: Dependabot を入れた（.github/dependabot.yml）。
+- 追記（2026-12-02）: Dependabot を入れた（.github/dependabot.yml）。
   対象は npm（typescript/）、pip（python/ の requirements.txt・requirements-dev.txt）、GitHub Actions。
-  毎週土曜 10:00（Asia/Tokyo）に調べる。
+  毎週土曜 10:00（Asia/Tokyo）に調べる。公開から7日たった版だけを対象にする（cooldown）。
   理由：依存の古さや脆弱性に、人が調べなくても気づけるようにするため。
+  7日待つのは、人が見ずにマージするため、公開されてすぐ取り下げられる版を避けるため
+  （脆弱性の修正のプルリクエストには効かない）。
   Playwright の関係（npm の @playwright/test・playwright・playwright-core、
   pip の playwright・pytest-playwright）は対象から外す。
   理由：上の追記のとおり、両版と CI のイメージを一緒に上げ、基準画像も撮り直すため。
   README.md の「基準画像の撮り直し」の手順で、人が上げる。
-  小さな更新（マイナー・パッチ）は、種類ごとに1つのプルリクエストにまとめ、CI が成功したら、
-  ワークフロー（.github/workflows/dependabot-auto-merge.yml）で自動でマージし、そのあと main の CI を起動する。
-  メジャーはまとめず、1つずつ別のプルリクエストにし、人が見てマージする。
+  外しているので、脆弱性の修正のプルリクエストも開かない。Dependabot alerts を見て、同じ手順で上げる。
+  小さな更新（マイナー・パッチ）は、種類ごとに1つのプルリクエストにまとめる。
+  メジャーはまとめず、1つずつ別のプルリクエストにする。
+  理由（まとめること）：プルリクエストの数を抑えるため。
+  ruff は、pip のまとめから外し、1つずつ別のプルリクエストにする。
+  理由：0.x の間は、マイナーの更新でも規則や整形が変わるため、人が見る。
+  自動でマージするのは、npm と pip の小さな更新のまとめだけ。CI が成功したら、
+  ワークフロー（.github/workflows/dependabot-auto-merge.yml）でマージし、そのあと main の CI を起動する。
+  Actions のまとめ・メジャー・ruff・脆弱性の修正のプルリクエストは、人が見てマージする。
   理由（自動でマージする範囲）：マイナー・パッチは、CI が成功すれば入れてよい更新なので、人の手間を減らす。
   メジャーは使い方が変わることがあり、CI が成功しても動きが変わるおそれがあるので、
   人が変わった点を見てからマージする。
-  理由（まとめること）：プルリクエストの数を抑えるため。
+  Actions の更新はワークフローのファイルを書き換えるため、ワークフローの権限（GITHUB_TOKEN）ではマージできない。
+  Actions はメジャーの tag で指しているため、まとめに来るのは、細かい版で指したもの（setup-uv など）が主になる。
+  main の Playwright Tests の、終わった実行のうち最新のものが失敗（failure・timed_out）のときは、マージしない。
+  理由：壊れた main の上に重ねないため。
+  動いている途中の実行で止めると、次の週まで残るため、終わった実行だけを見る。
+  main が CI の時点から進んだことは、止める理由にしない。
+  理由：npm と pip は、触るディレクトリも確かめるジョブも別のため。
+  更新どうしの組み合わせは、マージの後の main の CI で見て、落ちたら人が戻す。
+  まとめのプルリクエストの CI が落ちたときは、原因のパッケージを ignore に入れるか、人が直す。
+  マージは、GitHub の自動マージ（--auto）ではなく、自分で書いたワークフローで行う。
+  理由：GitHub の自動マージは、ブランチの保護の必須のチェックを待つ仕組みのため、
+  保護のない main では CI の成功を待てない。
   ブランチの保護は入れない（今のまま）。
+  理由：1人で作業し、main への直接の push を止めないため。代わりに、自動でマージする範囲はワークフローの条件で絞る。
+  Slack の通知の宛先（SLACK_WEBHOOK_URL）は、Actions と Dependabot の両方の秘密の値に、同じ名前で登録する。
+  理由：Dependabot のプルリクエストの CI でも通知するため。
   影響範囲（追記）：.github/dependabot.yml、.github/workflows/dependabot-auto-merge.yml、
-  .github/workflows/playwright.yml（手動の起動）、README.md
+  .github/workflows/playwright.yml（手動の起動・読むだけの権限）、README.md
 
 ## 論点15: Cart画面テストの前提状態の作り方
 

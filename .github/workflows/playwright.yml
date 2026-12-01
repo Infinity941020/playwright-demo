@@ -11,13 +11,16 @@ on:
     branches: [ main ]
     paths-ignore:
       - '**/*.md'
-  # Dependabot の小さな更新を dependabot-auto-merge.yml がマージした後に、main の CI を起動するため
-  # （手動で動かしたときも、push のときと同じく、古い実行は止めない）
+  # Dependabot の小さな更新をマージした後に、dependabot-auto-merge.yml から main の CI を起動する
   workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# どのジョブも、リポジトリを読むだけ（所要時間を読む Slack の通知のジョブだけ、ジョブの中で別に付ける）
+permissions:
+  contents: read
 
 jobs:
 

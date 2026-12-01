@@ -1,8 +1,8 @@
 name: Dependabot Auto Merge
 
-# Dependabot の小さな更新のまとめ（dependabot.yml の *-minor-patch のグループ）のプルリクエストを、
-# CI（Playwright Tests）が成功したら自動でマージし、そのあと main の CI を起動する。
-# メジャーの更新や、ほかのプルリクエストはマージしない（人が見てマージする）。
+# Dependabot の npm と pip の小さな更新のまとめ（dependabot.yml の npm-minor-patch・pip-minor-patch のグループ）の
+# プルリクエストを、CI（Playwright Tests）が成功したら自動でマージし、そのあと main の CI を起動する。
+# Actions のまとめ・メジャー・ruff・脆弱性の修正のプルリクエストは、マージしない（人が見てマージする）。
 #
 # 書き込みの権限を持つため、プルリクエストのコードは取り出さず、動かさない。
 # プルリクエストから来る値（ブランチの名前など）は、スクリプトに直接書かず、環境変数で渡す。
@@ -19,6 +19,13 @@ jobs:
   merge:
     name: Merge Dependabot Minor and Patch Updates
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    # 対象になりえない実行では、ジョブを動かさない（同じことを、スクリプトの中でもう一度確かめる）
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
 
     # マージと、main の CI の起動に要る分だけ書き込みを付ける
     permissions:
@@ -36,58 +43,102 @@ jobs:
           RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           RUN_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
           RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          RUN_PATH: ${{ github.event.workflow_run.path }}
         run: |
-          # 条件を満たさないときは、理由をログに出して、失敗にせずに終える
-          stop() {
-            echo "マージしない：$1"
+          # マージしないときは、理由をログと要約に出して、失敗にせずに終える。
+          # skip：決めて外しているもの（メジャー・Actions のまとめ・ruff など）。stop：想定外のもの
+          skip() {
+            echo "::notice::マージしない：$1"
+            echo "マージしない（決めて外しているもの）：$1" >> "${GITHUB_STEP_SUMMARY}"
             exit 0
           }
+          stop() {
+            echo "::warning::マージしない：$1"
+            echo "マージしない（想定外）：$1" >> "${GITHUB_STEP_SUMMARY}"
+            exit 0
+          }
+          fail() {
+            echo "::error::$1"
+            echo "$1" >> "${GITHUB_STEP_SUMMARY}"
+            exit 1
+          }
 
-          # 1. 終わった CI が、プルリクエストの CI で、成功していること
+          # 1. 終わった CI が、このリポジトリの Playwright Tests の、プルリクエストの実行で、成功していること
+          if [[ "${RUN_PATH}" != ".github/workflows/playwright.yml" ]]; then
+            stop "終わったワークフローが Playwright Tests ではない（path: ${RUN_PATH}）"
+          fi
           if [[ "${RUN_EVENT}" != "pull_request" ]]; then
             stop "プルリクエストの CI ではない（event: ${RUN_EVENT}）"
           fi
           if [[ "${RUN_CONCLUSION}" != "success" ]]; then
             stop "CI が成功していない（conclusion: ${RUN_CONCLUSION}）"
           fi
-
-          # 2. ブランチの名前が dependabot/ で始まること
+          if [[ "${RUN_HEAD_REPO}" != "${REPO}" ]]; then
+            stop "CI が動いたブランチが、このリポジトリにない（repo: ${RUN_HEAD_REPO}）"
+          fi
           if [[ "${RUN_HEAD_BRANCH}" != dependabot/* ]]; then
             stop "Dependabot のブランチではない（branch: ${RUN_HEAD_BRANCH}）"
           fi
 
-          # 3. 小さな更新のまとめのブランチであること（グループの名前で見分ける）
+          # 2. npm か pip の小さな更新のまとめのブランチであること（グループの名前で見分ける）
           case "${RUN_HEAD_BRANCH}" in
-            */npm-minor-patch-*|*/pip-minor-patch-*|*/github-actions-minor-patch-*) ;;
-            *) stop "小さな更新のまとめのブランチではない（branch: ${RUN_HEAD_BRANCH}）" ;;
+            */npm-minor-patch-*|*/pip-minor-patch-*) ;;
+            */github-actions-minor-patch-*)
+              skip "Actions のまとめは人がマージする（branch: ${RUN_HEAD_BRANCH}）" ;;
+            *)
+              skip "npm・pip のまとめではない。メジャー・ruff などは人がマージする（branch: ${RUN_HEAD_BRANCH}）" ;;
           esac
 
-          # 4. このブランチの、開いているプルリクエストを読む
-          #    （番号・作った人・先頭のコミット・ブランチのあるリポジトリ）
-          PR_INFO=$(gh api -X GET "repos/${REPO}/pulls" -f state=open -f head="${OWNER}:${RUN_HEAD_BRANCH}" \
-            --jq '.[0] | select(. != null) | [.number, .user.login, .head.sha, .head.repo.full_name] | @tsv')
+          # 3. このブランチの、開いているプルリクエストを読む
+          #    （番号・作った人・先頭のコミット・ブランチのあるリポジトリ・マージ先）
+          PR_FIELDS='.[0] | select(. != null)
+            | [.number, .user.login, .head.sha, .head.repo.full_name, .base.ref] | @tsv'
+          if ! PR_INFO=$(gh api -X GET "repos/${REPO}/pulls" -f state=open -f head="${OWNER}:${RUN_HEAD_BRANCH}" \
+            --jq "${PR_FIELDS}"); then
+            stop "プルリクエストを読めなかった（branch: ${RUN_HEAD_BRANCH}）"
+          fi
           if [[ -z "${PR_INFO}" ]]; then
             stop "このブランチの、開いているプルリクエストがない（branch: ${RUN_HEAD_BRANCH}）"
           fi
-          IFS=$'\t' read -r PR_NUMBER PR_AUTHOR PR_HEAD_SHA PR_HEAD_REPO <<< "${PR_INFO}"
+          IFS=$'\t' read -r PR_NUMBER PR_AUTHOR PR_HEAD_SHA PR_HEAD_REPO PR_BASE <<< "${PR_INFO}"
 
-          # 5. プルリクエストを作ったのが Dependabot で、ブランチがこのリポジトリにあること
+          # 4. Dependabot が作り、ブランチがこのリポジトリにあり、マージ先が main で、
+          #    CI で確かめたコミットが今の先頭のコミットと同じであること
           if [[ "${PR_AUTHOR}" != "dependabot[bot]" ]]; then
             stop "#${PR_NUMBER} を作ったのが Dependabot ではない（author: ${PR_AUTHOR}）"
           fi
           if [[ "${PR_HEAD_REPO}" != "${REPO}" ]]; then
             stop "#${PR_NUMBER} のブランチが、このリポジトリにない（repo: ${PR_HEAD_REPO}）"
           fi
-
-          # 6. CI で確かめたコミットが、プルリクエストの今の先頭のコミットと同じであること
+          if [[ "${PR_BASE}" != "main" ]]; then
+            stop "#${PR_NUMBER} のマージ先が main ではない（base: ${PR_BASE}）"
+          fi
           if [[ "${PR_HEAD_SHA}" != "${RUN_HEAD_SHA}" ]]; then
             stop "#${PR_NUMBER} の先頭のコミットが、CI で確かめたものと違う（CI: ${RUN_HEAD_SHA}、今: ${PR_HEAD_SHA}）"
           fi
 
+          # 5. main の Playwright Tests の、終わった実行のうち最新のものが、失敗で終わっていないこと。
+          #    壊れた main の上に重ねないため。
+          #    動いている途中の実行で止めると、次の週まで残るため、終わった実行だけを見る
+          if ! MAIN_CONCLUSION=$(gh api -X GET "repos/${REPO}/actions/workflows/playwright.yml/runs" \
+            -f branch=main -f status=completed -f per_page=1 --jq '.workflow_runs[0].conclusion // "none"'); then
+            stop "main の CI の結果を読めなかった"
+          fi
+          case "${MAIN_CONCLUSION}" in
+            failure|timed_out) stop "main の最後の CI が失敗で終わっている（conclusion: ${MAIN_CONCLUSION}）" ;;
+          esac
+
           # マージする。CI で確かめたコミットのときだけマージされるよう、コミットを指定する
           echo "マージする：#${PR_NUMBER}（branch: ${RUN_HEAD_BRANCH}、commit: ${RUN_HEAD_SHA}）"
-          gh pr merge "${PR_NUMBER}" --repo "${REPO}" --merge --delete-branch --match-head-commit "${RUN_HEAD_SHA}"
+          if ! gh pr merge "${PR_NUMBER}" --repo "${REPO}" --merge --delete-branch \
+            --match-head-commit "${RUN_HEAD_SHA}"; then
+            fail "#${PR_NUMBER} をマージできなかった（branch: ${RUN_HEAD_BRANCH}）"
+          fi
+          echo "マージした：#${PR_NUMBER}（branch: ${RUN_HEAD_BRANCH}）" >> "${GITHUB_STEP_SUMMARY}"
 
           # このワークフローがマージしたときは、main への push で CI が動かないため、main の CI を起動する
-          gh workflow run playwright.yml --repo "${REPO}" --ref main
-          echo "main の CI（Playwright Tests）を起動した"
+          if ! gh workflow run playwright.yml --repo "${REPO}" --ref main; then
+            fail "#${PR_NUMBER} はマージ済み。main の CI は起動していないので、手動で起動する"
+          fi
+          echo "main の CI（Playwright Tests）を起動した" | tee -a "${GITHUB_STEP_SUMMARY}"
