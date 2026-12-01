@@ -1,0 +1,72 @@
+# 依存の更新を、週に1回、プルリクエストで知らせる。
+# 小さな更新（マイナー・パッチ）は種類ごとに1つのプルリクエストにまとめ、メジャーは1つずつ別のプルリクエストにする。
+# npm と pip のまとめだけを、CI が成功したら dependabot-auto-merge.yml が自動でマージする。
+# まとめのグループの名前（*-minor-patch）は、dependabot-auto-merge.yml が見分けるのに使うので、変えるときは両方を直す。
+#
+# Playwright の関係は対象から外す。両版の Playwright と CI のイメージを一緒に上げ、基準画像も撮り直す決まりのため、
+# README.md の「基準画像の撮り直し」の手順で、人が上げる。
+#
+# cooldown：公開から7日たった版だけを対象にする。人が見ずにマージするため、公開されてすぐ取り下げられる版を避ける
+# （脆弱性の修正のプルリクエストには効かない）。
+version: 2
+
+updates:
+
+  - package-ecosystem: npm
+    directory: /typescript
+    schedule:
+      interval: weekly
+      day: saturday
+      time: "10:00"
+      timezone: Asia/Tokyo
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+    ignore:
+      - dependency-name: "@playwright/test"
+      # 間接の依存として上げる更新でも、上げないため
+      - dependency-name: playwright
+      - dependency-name: playwright-core
+    groups:
+      npm-minor-patch:
+        update-types: [ minor, patch ]
+
+  - package-ecosystem: pip
+    directory: /python
+    schedule:
+      interval: weekly
+      day: saturday
+      time: "10:00"
+      timezone: Asia/Tokyo
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+    ignore:
+      - dependency-name: playwright
+      - dependency-name: pytest-playwright
+    groups:
+      pip-minor-patch:
+        update-types: [ minor, patch ]
+        # 0.x の間は、マイナーの更新でも規則や整形が変わるため、まとめに入れず、人が見る
+        exclude-patterns: [ "ruff" ]
+
+  # Actions のまとめは、ワークフローのファイルを書き換えるため、自動ではマージせず、人がマージする
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: saturday
+      time: "10:00"
+      timezone: Asia/Tokyo
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci
+    groups:
+      github-actions-minor-patch:
+        update-types: [ minor, patch ]
