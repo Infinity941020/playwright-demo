@@ -203,7 +203,7 @@ jobs:
 
       # Python 3.14 は uv で準備する（このコンテナのイメージには lsb_release が入っておらず、setup-python を使うと apt でのインストールが要り、時間がかかることがあるため）
       - name: Setup uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
 
       - name: Install dependencies
         working-directory: python
@@ -249,7 +249,7 @@ jobs:
 
       # Python 3.14 は uv で準備する（このコンテナのイメージには lsb_release が入っておらず、setup-python を使うと apt でのインストールが要り、時間がかかることがあるため）
       - name: Setup uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
 
       - name: Install dependencies
         working-directory: python
@@ -293,7 +293,7 @@ jobs:
 
       # Python 3.14 は uv で準備する（このコンテナのイメージには lsb_release が入っておらず、setup-python を使うと apt でのインストールが要り、時間がかかることがあるため）
       - name: Setup uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
 
       - name: Install dependencies
         working-directory: python
@@ -334,7 +334,7 @@ jobs:
       # ブラウザを使わないため、コンテナのイメージは使わない。
       # Python 3.14 は、ほかの Python版のジョブと同じく uv で準備する
       - name: Setup uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.0
 
       - name: Install dependencies
         id: install
