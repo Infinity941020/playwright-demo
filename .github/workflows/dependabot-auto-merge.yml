@@ -46,16 +46,19 @@ jobs:
           RUN_HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
           RUN_PATH: ${{ github.event.workflow_run.path }}
         run: |
-          # マージしないときは、理由をログと要約に出して、失敗にせずに終える。
-          # skip：決めて外しているもの（メジャー・Actions のまとめ・ruff など）。stop：想定外のもの
+          # 止め方は3つ。どれも理由をログと要約に出す。
+          # skip（notice）：決めて外したもの（Actions のまとめ・メジャー・ruff など）。失敗にせずに終える
+          # stop（warning）：条件に合わなかったもの（フォーク・作った人・先頭のコミット・マージ先・main の CI など）。
+          #   失敗にせずに終える
+          # fail（error）：処理ができなかったもの（読めない・マージできない・main の CI を起動できない）。失敗にする
           skip() {
             echo "::notice::マージしない：$1"
-            echo "マージしない（決めて外しているもの）：$1" >> "${GITHUB_STEP_SUMMARY}"
+            echo "マージしない（決めて外したもの）：$1" >> "${GITHUB_STEP_SUMMARY}"
             exit 0
           }
           stop() {
             echo "::warning::マージしない：$1"
-            echo "マージしない（想定外）：$1" >> "${GITHUB_STEP_SUMMARY}"
+            echo "マージしない（条件に合わない）：$1" >> "${GITHUB_STEP_SUMMARY}"
             exit 0
           }
           fail() {
@@ -96,7 +99,7 @@ jobs:
             | [.number, .user.login, .head.sha, .head.repo.full_name, .base.ref] | @tsv'
           if ! PR_INFO=$(gh api -X GET "repos/${REPO}/pulls" -f state=open -f head="${OWNER}:${RUN_HEAD_BRANCH}" \
             --jq "${PR_FIELDS}"); then
-            stop "プルリクエストを読めなかった（branch: ${RUN_HEAD_BRANCH}）"
+            fail "プルリクエストを読めなかった（branch: ${RUN_HEAD_BRANCH}）"
           fi
           if [[ -z "${PR_INFO}" ]]; then
             stop "このブランチの、開いているプルリクエストがない（branch: ${RUN_HEAD_BRANCH}）"
@@ -118,20 +121,27 @@ jobs:
             stop "#${PR_NUMBER} の先頭のコミットが、CI で確かめたものと違う（CI: ${RUN_HEAD_SHA}、今: ${PR_HEAD_SHA}）"
           fi
 
-          # 5. main の Playwright Tests の、終わった実行のうち最新のものが、失敗で終わっていないこと。
+          # 5. main の Playwright Tests の、最後の結果の出た実行が成功であること（実行がないときも進む）。
           #    壊れた main の上に重ねないため。
-          #    動いている途中の実行で止めると、次の週まで残るため、終わった実行だけを見る
+          #    動いている途中の実行で止めると、次の週まで残るため、終わった実行だけを見る。
+          #    main への push と手動の起動の実行だけを見る。フォークの main から出したプルリクエストの実行も、
+          #    ブランチの名前が main になるため。
+          #    取り消された実行（cancelled・skipped）は、待っている実行が取り消される場合があるため飛ばし、その前を見る
+          MAIN_FIELDS='[.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch")
+            | select(.conclusion != "cancelled" and .conclusion != "skipped")][0].conclusion // "none"'
           if ! MAIN_CONCLUSION=$(gh api -X GET "repos/${REPO}/actions/workflows/playwright.yml/runs" \
-            -f branch=main -f status=completed -f per_page=1 --jq '.workflow_runs[0].conclusion // "none"'); then
-            stop "main の CI の結果を読めなかった"
+            -f branch=main -f status=completed -f per_page=20 --jq "${MAIN_FIELDS}"); then
+            fail "main の CI の結果を読めなかった"
           fi
           case "${MAIN_CONCLUSION}" in
-            failure|timed_out) stop "main の最後の CI が失敗で終わっている（conclusion: ${MAIN_CONCLUSION}）" ;;
+            success|none) ;;
+            *) stop "main の最後の CI が成功ではない（conclusion: ${MAIN_CONCLUSION}）" ;;
           esac
 
-          # マージする。CI で確かめたコミットのときだけマージされるよう、コミットを指定する
+          # マージする。CI で確かめたコミットのときだけマージされるよう、コミットを指定する。
+          # ブランチは、リポジトリの設定（Automatically delete head branches）で、マージの後に消す
           echo "マージする：#${PR_NUMBER}（branch: ${RUN_HEAD_BRANCH}、commit: ${RUN_HEAD_SHA}）"
-          if ! gh pr merge "${PR_NUMBER}" --repo "${REPO}" --merge --delete-branch \
+          if ! gh pr merge "${PR_NUMBER}" --repo "${REPO}" --merge \
             --match-head-commit "${RUN_HEAD_SHA}"; then
             fail "#${PR_NUMBER} をマージできなかった（branch: ${RUN_HEAD_BRANCH}）"
           fi
