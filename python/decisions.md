@@ -435,29 +435,45 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
 - 追記（2026-12-02）: 人のマージが必要な Dependabot のプルリクエストと、開いている Dependabot alerts に気づけるよう、
   次の2つを入れた。
   CI の Slack の通知（.github/workflows/playwright.yml の notify）で、Dependabot のブランチの Branch に印を付ける。
-  npm と pip の小さな更新のまとめ以外は 🔴、npm と pip のまとめで CI が失敗したものは ⚠️。
+  npm と pip の小さな更新のまとめ以外は 🔴、npm と pip のまとめで CI が全部は成功していないものは ⚠️。
   理由（🔴）：人がマージするものが、プルリクエストの一覧を見に行かないと気づけないため。
-  理由（⚠️）：自動でマージされるはずのまとめが、CI の失敗で残ることを、その場で知らせるため。
+  理由（⚠️）：自動マージは全部が成功したときだけ進むので、取り消しなどで成功しなかったときも、
+  残ることをその場で知らせるため。
+  あわせて、CI の通知の見出しを3つにした（どれかが失敗：❌、失敗はないが全部は成功していない：⏹️、全部が成功：✅）。
+  理由（見出し）：⚠️ と同じ判定にして、取り消された実行が ✅ と出ないようにするため。
   毎週土曜 15:07（日本時間）に、開いたままの Dependabot のプルリクエストと、開いている Dependabot alerts の一覧を、
   Slack に1通で送る（.github/workflows/dependabot-pending.yml）。
   🔴 は人のマージ待ち。⚠️ は、自動でマージされるはずのまとめが、残っているもの
   （CI の失敗・途中、自動マージの条件に合わない など）。🛡️ は alerts、☠️ は悪いパッケージの alerts。
+  ❗ は、alerts を読めなかったときと、alerts の一覧が上限に届いたとき。
   理由（一覧）：CI の通知では拾えない「自動マージが条件に合わずに止まったまとめ」も拾うため。
   理由（15:07）：土曜 10:00 の Dependabot と、その CI・自動マージが終わった後に見るため。混む正時を避けるため。
   理由（Slack）：GitHub の通知（dependabot.yml の assignees など）ではなく Slack にしたのは、
   CI の結果も Slack に届くので、知らせを1か所にまとめるため。
   理由（alerts）：プルリクエストが来ない alerts（直った版がない脆弱性、対象から外している Playwright の脆弱性、
   悪いパッケージ など）は、GitHub の通知とメールにしか届かず、Slack では気づけないため。
+  alerts の中身は Slack にだけ送り、Actions の実行の要約とログには書かない。
+  理由：このリポジトリは公開で、要約とログは誰でも見られる。alerts は持ち主などにだけ見える情報なので、
+  直していない脆弱性や悪いパッケージを、外に知らせないため。
+  Slack に送る前に、外から来る文字（タイトル・パッケージ名・概要・ブランチ名など）の < > & を置き換える。
+  理由：脆弱性の概要などに「< 4.17.21」のような文字が入っても、Slack の表示が崩れないようにするため。
   alerts は、ワークフローの権限（GITHUB_TOKEN）では読めないため、別のトークン（DEPENDABOT_ALERTS_TOKEN）で読む。
-  このリポジトリの Dependabot alerts を読むことだけを許した fine-grained のトークンで、期限は1年。
-  期限が切れたら作り直す。切れて読めないときも、プルリクエストの一覧は送り、最後に「alerts を読めなかった」と出して、
-  実行を失敗にする。
+  このリポジトリだけを対象にした fine-grained のトークンで、権限は Dependabot alerts の読み取り
+  （と、必ず付く Metadata の読み取り）だけ。期限は1年で、切れたら作り直す。
+  切れて読めないときも、プルリクエストの一覧は送り、最後に「❗ alerts を読めなかった」と出して、実行を失敗にする。
+  トークンは、alerts を読むステップの中だけに置く。
+  理由：トークンを、alerts を読むステップの中だけで使うため。
+  environment（main だけで使える秘密の値）は入れない。
+  理由：push するのは1人で、Dependabot のプルリクエストの CI からは Actions の秘密の値が使えないため。
+  GitHub App ではなく、期限のある個人のトークン（fine-grained）にした。
+  理由：1人の作業で、App を作って管理するより手間が少ないため。毎年作り直す手間は受け入れる。
   0件の週は送らない。
   理由：届いたら必ず何かする、という使い方にするため。
   これで、ワークフローが動いていないことには、Slack では気づけなくなる。
   届いたら必ず何かする使い方を優先して、これを受け入れる。止まっていないかは、Actions の実行で確かめる。
   影響範囲（追記）：.github/workflows/playwright.yml（notify）、.github/workflows/dependabot-pending.yml、
-  .github/workflows/dependabot-auto-merge.yml・.github/dependabot.yml（コメント）、README.md
+  .github/workflows/dependabot-auto-merge.yml・.github/dependabot.yml（コメント）、README.md、
+  Actions の秘密の値 DEPENDABOT_ALERTS_TOKEN
 
 ## 論点15: Cart画面テストの前提状態の作り方
 

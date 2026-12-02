@@ -386,21 +386,36 @@ jobs:
           API_PY_FLAKY_RAW: ${{ needs.python-api-tests.outputs.flaky }}
           VISUAL_PY_FLAKY_RAW: ${{ needs.python-visual-tests.outputs.flaky }}
           CI_BRANCH: ${{ github.head_ref || github.ref_name }}
+          UI_TS_RESULT: ${{ needs.ui-tests.result }}
+          API_TS_RESULT: ${{ needs.api-tests.result }}
+          VISUAL_TS_RESULT: ${{ needs.visual-tests.result }}
+          TYPECHECK_TS_RESULT: ${{ needs.ts-typecheck.result }}
+          UI_PY_RESULT: ${{ needs.python-ui-tests.result }}
+          API_PY_RESULT: ${{ needs.python-api-tests.result }}
+          VISUAL_PY_RESULT: ${{ needs.python-visual-tests.result }}
+          LINT_PY_RESULT: ${{ needs.python-lint.result }}
         run: |
-          if [[ "${{ needs.ui-tests.result }}" == "failure" || \
-                "${{ needs.api-tests.result }}" == "failure" || \
-                "${{ needs.visual-tests.result }}" == "failure" || \
-                "${{ needs.ts-typecheck.result }}" == "failure" || \
-                "${{ needs.python-ui-tests.result }}" == "failure" || \
-                "${{ needs.python-api-tests.result }}" == "failure" || \
-                "${{ needs.python-visual-tests.result }}" == "failure" || \
-                "${{ needs.python-lint.result }}" == "failure" ]]; then
-            STATUS="❌ Playwright CI Failed"
-            CI_FAILED=true
-          else
-            STATUS="✅ Playwright CI Success"
-            CI_FAILED=false
-          fi
+          # 待つジョブの結果から、見出しを決める。
+          # failure：どれかが失敗。not_completed：失敗はないが、全部は成功していない（取り消し・飛ばしなど）。
+          # success：全部が成功。
+          # 自動マージは全部が成功したときだけ進むので、下の ⚠️ も同じ判定を使う。
+          # 見出しも同じ判定にして、取り消された実行が ✅ と出ないようにするため
+          CI_STATE=success
+          for result in "${UI_TS_RESULT}" "${API_TS_RESULT}" "${VISUAL_TS_RESULT}" "${TYPECHECK_TS_RESULT}" \
+                        "${UI_PY_RESULT}" "${API_PY_RESULT}" "${VISUAL_PY_RESULT}" "${LINT_PY_RESULT}"; do
+            if [[ "${result}" == "failure" ]]; then
+              CI_STATE=failure
+              break
+            fi
+            if [[ "${result}" != "success" ]]; then
+              CI_STATE=not_completed
+            fi
+          done
+          case "${CI_STATE}" in
+            failure) STATUS="❌ Playwright CI Failed" ;;
+            not_completed) STATUS="⏹️ Playwright CI Not Completed" ;;
+            *) STATUS="✅ Playwright CI Success" ;;
+          esac
 
           # 秒数を「4m 12s」の形にする
           format_duration() {
@@ -481,25 +496,27 @@ jobs:
           # Dependabot のプルリクエストの Branch に印を付ける。
           # 🔴：npm と pip の小さな更新のまとめ以外（Actions のまとめ・メジャー・ruff・脆弱性の修正）。
           #   自動でマージせず、人のマージを待つため。
-          # ⚠️：npm と pip の小さな更新のまとめで、CI が失敗したもの。
-          #   自動でマージされるはずのまとめが、CI の失敗で残ることを、その場で知らせるため。
+          # ⚠️：npm と pip の小さな更新のまとめで、全部は成功していないもの（失敗・取り消しなど）。
+          #   自動マージは全部が成功したときだけ進むので、成功しなかったときも、残ることをその場で知らせるため。
           # グループの名前は dependabot.yml で決め、dependabot-auto-merge.yml・dependabot-pending.yml・
           # playwright.yml（ここ）の3か所で見分ける。名前を変えるときは、4か所を一緒に直す
           BRANCH_TEXT="${CI_BRANCH}"
           if [[ "${CI_BRANCH}" == dependabot/* ]]; then
             case "${CI_BRANCH}" in
               */npm-minor-patch-*|*/pip-minor-patch-*)
-                if [[ "${CI_FAILED}" == "true" ]]; then
-                  BRANCH_TEXT="⚠️ ${CI_BRANCH}（CI が失敗。自動マージしない）"
+                if [[ "${CI_STATE}" != "success" ]]; then
+                  BRANCH_TEXT="⚠️ ${CI_BRANCH}（CI が成功していない。自動マージしない）"
                 fi
                 ;;
               *) BRANCH_TEXT="🔴 ${CI_BRANCH}（人のマージが必要）" ;;
             esac
           fi
 
-          # ブランチ名に " などが入っても、送る中身が壊れないよう、JSON の文字列として逃がしてから入れる。
+          # Slack で特別な意味を持つ < > & を置き換えてから、JSON の文字列として逃がして入れる。
+          # ブランチ名に < や " などが入っても、Slack の表示と送る中身が崩れないようにするため。
           # 逃がせなかったときも、通知は送る
-          if ! BRANCH_ESC=$(jq -rn --arg s "${BRANCH_TEXT}" '$s | @json | .[1:-1]'); then
+          SLACK_ESC='gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;")'
+          if ! BRANCH_ESC=$(jq -rn --arg s "${BRANCH_TEXT}" "\$s | ${SLACK_ESC} | @json | .[1:-1]"); then
             BRANCH_ESC="unknown"
           fi
 
