@@ -85,6 +85,8 @@ jobs:
           fi
 
           # 2. npm か pip の小さな更新のまとめのブランチであること（グループの名前で見分ける）
+          #    グループの名前は dependabot.yml で決め、dependabot-auto-merge.yml（ここ）・dependabot-pending.yml・
+          #    playwright.yml（notify）の3か所で見分ける。名前を変えるときは、4か所を一緒に直す
           case "${RUN_HEAD_BRANCH}" in
             */npm-minor-patch-*|*/pip-minor-patch-*) ;;
             */github-actions-minor-patch-*)
