@@ -432,15 +432,30 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   - Grouped security updates は無効にする。理由：脆弱性の修正のプルリクエストを1件ずつ開き、人が見てマージするため
   - Allow merge commits を有効にする。理由：ワークフローがマージのコミットでマージするため
   - Automatically delete head branches を有効にする。理由：マージした後のブランチを消すため（ワークフローでは消さない）
-- 追記（2026-12-02）: 人のマージが必要な Dependabot のプルリクエストに気づけるよう、次の2つを入れた。
-  CI の Slack の通知で、npm と pip の小さな更新のまとめ以外の Dependabot のブランチは、Branch に 🔴 を付ける
-  （.github/workflows/playwright.yml の notify）。
-  毎週土曜 15:07（日本時間）に、開いたままの Dependabot のプルリクエストの一覧を Slack に1通で送る
-  （.github/workflows/dependabot-pending.yml）。🔴 は人のマージ待ち、⚠️ は自動マージで止まったまとめ。
+- 追記（2026-12-02）: 人のマージが必要な Dependabot のプルリクエストと、開いている Dependabot alerts に気づけるよう、
+  次の2つを入れた。
+  CI の Slack の通知（.github/workflows/playwright.yml の notify）で、Dependabot のブランチの Branch に印を付ける。
+  npm と pip の小さな更新のまとめ以外は 🔴、npm と pip のまとめで CI が失敗したものは ⚠️。
+  理由（🔴）：人がマージするものが、プルリクエストの一覧を見に行かないと気づけないため。
+  理由（⚠️）：自動でマージされるはずのまとめが、CI の失敗で残ることを、その場で知らせるため。
+  毎週土曜 15:07（日本時間）に、開いたままの Dependabot のプルリクエストと、開いている Dependabot alerts の一覧を、
+  Slack に1通で送る（.github/workflows/dependabot-pending.yml）。
+  🔴 は人のマージ待ち。⚠️ は、自動でマージされるはずのまとめが、残っているもの
+  （CI の失敗・途中、自動マージの条件に合わない など）。🛡️ は alerts、☠️ は悪いパッケージの alerts。
+  理由（一覧）：CI の通知では拾えない「自動マージが条件に合わずに止まったまとめ」も拾うため。
+  理由（15:07）：土曜 10:00 の Dependabot と、その CI・自動マージが終わった後に見るため。混む正時を避けるため。
+  理由（Slack）：GitHub の通知（dependabot.yml の assignees など）ではなく Slack にしたのは、
+  CI の結果も Slack に届くので、知らせを1か所にまとめるため。
+  理由（alerts）：プルリクエストが来ない alerts（直った版がない脆弱性、対象から外している Playwright の脆弱性、
+  悪いパッケージ など）は、GitHub の通知とメールにしか届かず、Slack では気づけないため。
+  alerts は、ワークフローの権限（GITHUB_TOKEN）では読めないため、別のトークン（DEPENDABOT_ALERTS_TOKEN）で読む。
+  このリポジトリの Dependabot alerts を読むことだけを許した fine-grained のトークンで、期限は1年。
+  期限が切れたら作り直す。切れて読めないときも、プルリクエストの一覧は送り、最後に「alerts を読めなかった」と出して、
+  実行を失敗にする。
   0件の週は送らない。
-  理由：人がマージするものが、プルリクエストの一覧を見に行かないと気づけないため。
-  週に1回の一覧は、CI の通知では拾えない「自動マージが条件に合わずに止まったまとめ」も拾うため。
-  0件の週は送らない理由：届いたら必ず何かする、という使い方にするため。
+  理由：届いたら必ず何かする、という使い方にするため。
+  これで、ワークフローが動いていないことには、Slack では気づけなくなる。
+  届いたら必ず何かする使い方を優先して、これを受け入れる。止まっていないかは、Actions の実行で確かめる。
   影響範囲（追記）：.github/workflows/playwright.yml（notify）、.github/workflows/dependabot-pending.yml、
   .github/workflows/dependabot-auto-merge.yml・.github/dependabot.yml（コメント）、README.md
 

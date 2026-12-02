@@ -1,8 +1,12 @@
 name: Dependabot Pending Pull Requests
 
-# 土曜の Dependabot の後に、開いたままの Dependabot のプルリクエストを、Slack に1通で知らせる。
-# 人のマージ待ちのもの（🔴）と、自動マージが条件に合わずに止まったもの（⚠️）を分けて並べる。
-# 書き込みの権限は持たない。秘密の値（SLACK_WEBHOOK_URL）は、Slack に送るためだけに使う。
+# 土曜の Dependabot の後に、開いたままの Dependabot のプルリクエストと、開いている Dependabot alerts を、
+# Slack に1通で知らせる。
+# 🔴：人のマージ待ちのプルリクエスト。
+# ⚠️：自動でマージされるはずのまとめが、残っているもの（CI の失敗・途中、自動マージの条件に合わない など）。
+# 🛡️・☠️：開いている alerts（☠️ は悪いパッケージ）。プルリクエストが来ない alerts にも、Slack で気づくため。
+# 書き込みの権限は持たない。秘密の値は、SLACK_WEBHOOK_URL を Slack に送るためだけに、
+# DEPENDABOT_ALERTS_TOKEN を alerts を読むためだけに使う。
 on:
   schedule:
     # 毎週土曜 15:07（日本時間）。土曜 10:00 の Dependabot と、その CI・自動マージが終わった後に見るため
@@ -29,6 +33,7 @@ jobs:
       - name: Send Pending List to Slack
         env:
           GH_TOKEN: ${{ github.token }}
+          ALERTS_TOKEN: ${{ secrets.DEPENDABOT_ALERTS_TOKEN }}
           REPO: ${{ github.repository }}
           ALWAYS_SEND: ${{ inputs.always_send || false }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
@@ -39,40 +44,77 @@ jobs:
             echo "$1" >> "${GITHUB_STEP_SUMMARY}"
             exit 1
           }
+          warn() {
+            echo "::warning::$1"
+            echo "$1" >> "${GITHUB_STEP_SUMMARY}"
+          }
+          LIMIT=100
+          PRS_FILE="${RUNNER_TEMP}/dependabot-prs.json"
+          ALERTS_FILE="${RUNNER_TEMP}/dependabot-alerts.json"
 
-          if ! PRS=$(gh pr list --repo "${REPO}" --author "app/dependabot" --state open \
-            --json number,title,url,headRefName); then
+          # 開いたままの Dependabot のプルリクエスト
+          if ! gh pr list --repo "${REPO}" --app dependabot --state open --limit "${LIMIT}" \
+            --json number,title,url,headRefName > "${PRS_FILE}"; then
             fail "開いている Dependabot のプルリクエストを読めなかった"
           fi
-          if ! COUNT=$(jq 'length' <<< "${PRS}"); then
+          if ! PR_COUNT=$(jq 'length' "${PRS_FILE}"); then
             fail "開いている Dependabot のプルリクエストの一覧を読めなかった"
           fi
+          if (( PR_COUNT >= LIMIT )); then
+            warn "プルリクエストの一覧が上限の ${LIMIT} 件に届いた"
+          fi
 
-          if [[ "${COUNT}" == "0" && "${ALWAYS_SEND}" != "true" ]]; then
-            echo "人のマージ待ちの Dependabot のプルリクエストはない" | tee -a "${GITHUB_STEP_SUMMARY}"
+          # 開いている Dependabot alerts。ワークフローの権限（GITHUB_TOKEN）では読めないため、
+          # alerts を読むだけのトークンを、この呼び出しにだけ使う。読めなくても、プルリクエストの一覧は送る
+          ALERTS_OK=true
+          if ! GH_TOKEN="${ALERTS_TOKEN}" gh api -X GET "repos/${REPO}/dependabot/alerts" \
+            -f state=open -f per_page="${LIMIT}" > "${ALERTS_FILE}" \
+            || ! ALERT_COUNT=$(jq 'if type == "array" then length else error("not a list") end' "${ALERTS_FILE}"); then
+            ALERTS_OK=false
+            ALERT_COUNT=0
+            echo '[]' > "${ALERTS_FILE}"
+          fi
+          if (( ALERT_COUNT >= LIMIT )); then
+            warn "alerts の一覧が上限の ${LIMIT} 件に届いた"
+          fi
+
+          if [[ "${PR_COUNT}" == "0" && "${ALERT_COUNT}" == "0" && "${ALERTS_OK}" == "true" \
+            && "${ALWAYS_SEND}" != "true" ]]; then
+            echo "開いたままの Dependabot のプルリクエストと alerts はない" | tee -a "${GITHUB_STEP_SUMMARY}"
             exit 0
           fi
 
-          # npm・pip の小さな更新のまとめは、本来は自動でマージされるので、残っていれば ⚠️（止まった理由を見る）。
-          # それ以外（Actions のまとめ・メジャー・ruff・脆弱性の修正）は、人のマージ待ちなので 🔴。
-          # グループの名前で見分けている所：dependabot.yml・dependabot-auto-merge.yml・dependabot-pending.yml（ここ）・
-          # playwright.yml（notify）。名前を変えるときは、4か所を一緒に直す
+          # 行の一覧を、jq で組み立てる（タイトルやパッケージ名、概要などの文字は、そのまま埋め込まない）。
+          # ⚠️ は npm・pip の小さな更新のまとめ、🔴 はそれ以外。
+          # グループの名前は dependabot.yml で決め、dependabot-auto-merge.yml・dependabot-pending.yml（ここ）・
+          # playwright.yml（notify）の3か所で見分ける。名前を変えるときは、4か所を一緒に直す
           LIST_FILTER='
-            [ "🔔 Dependabot のプルリクエスト（開いたまま \(length)件）" ]
-            + [ .[] | (
-                  if (.headRefName | test("/(npm|pip)-minor-patch-")) then
-                    "⚠️ #\(.number) \(.title)（自動マージで止まった。Actions の Dependabot Auto Merge の要約を見る）"
-                  else
-                    "🔴 #\(.number) \(.title)（人のマージが必要）"
-                  end
-                ), "   \(.url)" ]'
-          # タイトルなどの文字は、JSON の文字列として jq に組み立てさせる（そのまま埋め込まない）
-          if ! PAYLOAD=$(jq -c "{ text: (${LIST_FILTER} | join(\"\n\")) }" <<< "${PRS}"); then
+            def pr_lines:
+              (if (.headRefName | test("/(npm|pip)-minor-patch-")) then
+                 "⚠️ #\(.number) \(.title)（自動マージされずに残った。PR の CI と Auto Merge の要約を見る）"
+               else
+                 "🔴 #\(.number) \(.title)（人のマージが必要）"
+               end), "   \(.url)";
+            def alert_lines:
+              ((if .security_advisory.classification == "malware" then "☠️" else "🛡️" end)
+                + " [\(.security_advisory.severity)] \(.dependency.package.name)"
+                + "（\(.dependency.package.ecosystem)・\(.dependency.manifest_path)）\(.security_advisory.summary)"),
+              "   \(.html_url)";
+            ($prs[0] | length) as $pr_count
+            | (if $alerts_ok then "\($alerts[0] | length)件" else "不明" end) as $alert_count
+            | [ "🔔 Dependabot（開いたままのプルリクエスト \($pr_count)件・alerts \($alert_count)）" ]
+              + [ $prs[0][] | pr_lines ]
+              + [ $alerts[0][] | alert_lines ]
+              + (if $alerts_ok then [] else
+                   [ "⚠️ alerts を読めなかった（DEPENDABOT_ALERTS_TOKEN の期限や権限を確かめる）" ] end)'
+          if ! LINES=$(jq -n -c --slurpfile prs "${PRS_FILE}" --slurpfile alerts "${ALERTS_FILE}" \
+            --argjson alerts_ok "${ALERTS_OK}" "${LIST_FILTER}"); then
             fail "Slack に送る中身を組み立てられなかった"
           fi
+          PAYLOAD=$(jq -c '{ text: join("\n") }' <<< "${LINES}")
 
           # 要約にも、同じ一覧を書く（行ごとに改行させる）
-          jq -r "${LIST_FILTER} | .[] | . + \"  \"" <<< "${PRS}" >> "${GITHUB_STEP_SUMMARY}"
+          jq -r '.[] | . + "  "' <<< "${LINES}" >> "${GITHUB_STEP_SUMMARY}"
 
           if ! curl --fail --silent --show-error -X POST \
             -H "Content-type: application/json" \
@@ -80,4 +122,8 @@ jobs:
             "${SLACK_WEBHOOK_URL}" <<< "${PAYLOAD}"; then
             fail "Slack に送れなかった"
           fi
-          echo "Slack に送った（${COUNT}件）"
+          echo "Slack に送った（プルリクエスト ${PR_COUNT}件・alerts ${ALERT_COUNT}件）"
+
+          if [[ "${ALERTS_OK}" != "true" ]]; then
+            fail "alerts を読めなかった（DEPENDABOT_ALERTS_TOKEN の期限や権限を確かめる）"
+          fi

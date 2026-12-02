@@ -160,10 +160,20 @@ flaky は、Slack の通知にテストのジョブごとの件数を、各ジ�
   Dependabot alerts を見て、両版の Playwright と CI のイメージを一緒に上げ、「基準画像の撮り直し」の手順で人が上げます
 - Slack の通知の宛先（SLACK_WEBHOOK_URL）は、Actions と Dependabot の両方の秘密の値に、同じ名前で登録します
   （Dependabot のプルリクエストの CI でも通知するため）
-- 人のマージが必要な Dependabot のプルリクエストは、CI の Slack の通知の Branch に 🔴 が付きます
-- 毎週土曜 15:07（日本時間）に、開いたままの Dependabot のプルリクエストの一覧を Slack に送ります
-  （0件の週は送りません）。
-  🔴 は人のマージ待ち、⚠️ は自動マージで止まったものです
+- 人のマージが必要な Dependabot のプルリクエストは、CI の Slack の通知の Branch に 🔴 が付きます。
+  npm・pip のまとめの CI が落ちたときは、Branch に ⚠️ が付きます
+- 毎週土曜 15:07（日本時間）に、開いたままの Dependabot のプルリクエストと、開いている Dependabot alerts の一覧を
+  Slack に送ります（どちらも0件の週は送りません）。
+  🔴 は人のマージ待ち、⚠️ は自動でマージされるはずのまとめが残っているもの
+  （CI の失敗・途中、自動マージの条件に合わない など）、
+  🛡️ は alerts、☠️ は悪いパッケージの alerts です
+- npm・pip のまとめの CI が落ちたときは、CI の通知の Branch の ⚠️ と、その日の 15:07 の一覧の ⚠️ で気づけます
+- alerts も一覧に並べるのは、プルリクエストが来ない alerts（直った版がない・Playwright の関係・悪いパッケージ）にも、
+  Slack で気づくためです
+- alerts を読むトークン（DEPENDABOT_ALERTS_TOKEN。Actions の秘密の値）は、
+  このリポジトリの Dependabot alerts を読むだけの fine-grained のトークンです。期限は1年で、切れたら作り直します
+  （切れると、一覧の最後に「alerts を読めなかった」と出て、実行が失敗になります）
+- 一覧が届かない週は0件です。止まっていないかは、Actions の Dependabot Pending Pull Requests の実行で確かめます
 
 Python版の CI の詳細は [python/README.md の「CI」](python/README.md#ci) を参照してください。
 
