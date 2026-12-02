@@ -385,6 +385,7 @@ jobs:
           UI_PY_FLAKY_RAW: ${{ needs.python-ui-tests.outputs.flaky }}
           API_PY_FLAKY_RAW: ${{ needs.python-api-tests.outputs.flaky }}
           VISUAL_PY_FLAKY_RAW: ${{ needs.python-visual-tests.outputs.flaky }}
+          CI_BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           if [[ "${{ needs.ui-tests.result }}" == "failure" || \
                 "${{ needs.api-tests.result }}" == "failure" || \
@@ -475,9 +476,22 @@ jobs:
           API_PY_FLAKY=$(flaky_text "${API_PY_FLAKY_RAW}")
           VISUAL_PY_FLAKY=$(flaky_text "${VISUAL_PY_FLAKY_RAW}")
 
+          # Dependabot のプルリクエストのうち、npm と pip の小さな更新のまとめ以外
+          # （Actions のまとめ・メジャー・ruff・脆弱性の修正）は、自動でマージせず、人のマージを待つため、
+          # Branch に印を付ける。
+          # グループの名前で見分けている所：dependabot.yml・dependabot-auto-merge.yml・dependabot-pending.yml・
+          # playwright.yml（ここ）。名前を変えるときは、4か所を一緒に直す
+          BRANCH_TEXT="${CI_BRANCH}"
+          if [[ "${CI_BRANCH}" == dependabot/* ]]; then
+            case "${CI_BRANCH}" in
+              */npm-minor-patch-*|*/pip-minor-patch-*) ;;
+              *) BRANCH_TEXT="🔴 ${CI_BRANCH}（人のマージが必要）" ;;
+            esac
+          fi
+
           cat > payload.json <<EOF
           {
-            "text": "${STATUS}\n\nRepository: ${{ github.repository }}\n\nBranch: ${{ github.head_ref || github.ref_name }}\n\nTriggered By: ${{ github.actor }}\n\nDuration: ${DURATION}\n\nResults:\nUI Tests (TS): ${{ needs.ui-tests.result }} (${UI_TS_TIME}, ${UI_TS_FLAKY})\nAPI Tests (TS): ${{ needs.api-tests.result }} (${API_TS_TIME}, ${API_TS_FLAKY})\nVisual Tests (TS): ${{ needs.visual-tests.result }} (${VISUAL_TS_TIME}, ${VISUAL_TS_FLAKY})\nType Check (TS): ${{ needs.ts-typecheck.result }} (${TYPECHECK_TS_TIME})\nUI Tests (Python): ${{ needs.python-ui-tests.result }} (${UI_PY_TIME}, ${UI_PY_FLAKY})\nAPI Tests (Python): ${{ needs.python-api-tests.result }} (${API_PY_TIME}, ${API_PY_FLAKY})\nVisual Tests (Python): ${{ needs.python-visual-tests.result }} (${VISUAL_PY_TIME}, ${VISUAL_PY_FLAKY})\nLint (Python): ${{ needs.python-lint.result }} (${LINT_PY_TIME})\n\nWorkflow:\n${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            "text": "${STATUS}\n\nRepository: ${{ github.repository }}\n\nBranch: ${BRANCH_TEXT}\n\nTriggered By: ${{ github.actor }}\n\nDuration: ${DURATION}\n\nResults:\nUI Tests (TS): ${{ needs.ui-tests.result }} (${UI_TS_TIME}, ${UI_TS_FLAKY})\nAPI Tests (TS): ${{ needs.api-tests.result }} (${API_TS_TIME}, ${API_TS_FLAKY})\nVisual Tests (TS): ${{ needs.visual-tests.result }} (${VISUAL_TS_TIME}, ${VISUAL_TS_FLAKY})\nType Check (TS): ${{ needs.ts-typecheck.result }} (${TYPECHECK_TS_TIME})\nUI Tests (Python): ${{ needs.python-ui-tests.result }} (${UI_PY_TIME}, ${UI_PY_FLAKY})\nAPI Tests (Python): ${{ needs.python-api-tests.result }} (${API_PY_TIME}, ${API_PY_FLAKY})\nVisual Tests (Python): ${{ needs.python-visual-tests.result }} (${VISUAL_PY_TIME}, ${VISUAL_PY_FLAKY})\nLint (Python): ${{ needs.python-lint.result }} (${LINT_PY_TIME})\n\nWorkflow:\n${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           }
           EOF
 

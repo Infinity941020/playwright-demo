@@ -1,7 +1,8 @@
 # 依存の更新を、週に1回、プルリクエストで知らせる。
 # 小さな更新（マイナー・パッチ）は種類ごとに1つのプルリクエストにまとめ、メジャーは1つずつ別のプルリクエストにする。
 # npm と pip のまとめだけを、CI が成功したら dependabot-auto-merge.yml が自動でマージする。
-# まとめのグループの名前（*-minor-patch）は、dependabot-auto-merge.yml が見分けるのに使うので、変えるときは両方を直す。
+# まとめのグループの名前（*-minor-patch）で見分けている所：dependabot.yml（ここ）・dependabot-auto-merge.yml・
+# dependabot-pending.yml・playwright.yml（notify）。名前を変えるときは、4か所を一緒に直す。
 #
 # Playwright の関係は対象から外す。両版の Playwright と CI のイメージを一緒に上げ、基準画像も撮り直す決まりのため、
 # README.md の「基準画像の撮り直し」の手順で、人が上げる。

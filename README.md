@@ -160,6 +160,10 @@ flaky は、Slack の通知にテストのジョブごとの件数を、各ジ�
   Dependabot alerts を見て、両版の Playwright と CI のイメージを一緒に上げ、「基準画像の撮り直し」の手順で人が上げます
 - Slack の通知の宛先（SLACK_WEBHOOK_URL）は、Actions と Dependabot の両方の秘密の値に、同じ名前で登録します
   （Dependabot のプルリクエストの CI でも通知するため）
+- 人のマージが必要な Dependabot のプルリクエストは、CI の Slack の通知の Branch に 🔴 が付きます
+- 毎週土曜 15:07（日本時間）に、開いたままの Dependabot のプルリクエストの一覧を Slack に送ります
+  （0件の週は送りません）。
+  🔴 は人のマージ待ち、⚠️ は自動マージで止まったものです
 
 Python版の CI の詳細は [python/README.md の「CI」](python/README.md#ci) を参照してください。
 

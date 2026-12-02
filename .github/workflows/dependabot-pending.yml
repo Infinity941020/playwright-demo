@@ -1,0 +1,83 @@
+name: Dependabot Pending Pull Requests
+
+# 土曜の Dependabot の後に、開いたままの Dependabot のプルリクエストを、Slack に1通で知らせる。
+# 人のマージ待ちのもの（🔴）と、自動マージが条件に合わずに止まったもの（⚠️）を分けて並べる。
+# 書き込みの権限は持たない。秘密の値（SLACK_WEBHOOK_URL）は、Slack に送るためだけに使う。
+on:
+  schedule:
+    # 毎週土曜 15:07（日本時間）。土曜 10:00 の Dependabot と、その CI・自動マージが終わった後に見るため
+    - cron: '7 6 * * 6'
+  workflow_dispatch:
+    inputs:
+      always_send:
+        description: 0件でも Slack に送る（送り方を確かめるため）
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+
+  notify:
+    name: Notify Pending Dependabot Pull Requests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Send Pending List to Slack
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ALWAYS_SEND: ${{ inputs.always_send || false }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          # 処理ができなかったときは、理由をログと要約に出して、失敗にする
+          fail() {
+            echo "::error::$1"
+            echo "$1" >> "${GITHUB_STEP_SUMMARY}"
+            exit 1
+          }
+
+          if ! PRS=$(gh pr list --repo "${REPO}" --author "app/dependabot" --state open \
+            --json number,title,url,headRefName); then
+            fail "開いている Dependabot のプルリクエストを読めなかった"
+          fi
+          if ! COUNT=$(jq 'length' <<< "${PRS}"); then
+            fail "開いている Dependabot のプルリクエストの一覧を読めなかった"
+          fi
+
+          if [[ "${COUNT}" == "0" && "${ALWAYS_SEND}" != "true" ]]; then
+            echo "人のマージ待ちの Dependabot のプルリクエストはない" | tee -a "${GITHUB_STEP_SUMMARY}"
+            exit 0
+          fi
+
+          # npm・pip の小さな更新のまとめは、本来は自動でマージされるので、残っていれば ⚠️（止まった理由を見る）。
+          # それ以外（Actions のまとめ・メジャー・ruff・脆弱性の修正）は、人のマージ待ちなので 🔴。
+          # グループの名前で見分けている所：dependabot.yml・dependabot-auto-merge.yml・dependabot-pending.yml（ここ）・
+          # playwright.yml（notify）。名前を変えるときは、4か所を一緒に直す
+          LIST_FILTER='
+            [ "🔔 Dependabot のプルリクエスト（開いたまま \(length)件）" ]
+            + [ .[] | (
+                  if (.headRefName | test("/(npm|pip)-minor-patch-")) then
+                    "⚠️ #\(.number) \(.title)（自動マージで止まった。Actions の Dependabot Auto Merge の要約を見る）"
+                  else
+                    "🔴 #\(.number) \(.title)（人のマージが必要）"
+                  end
+                ), "   \(.url)" ]'
+          # タイトルなどの文字は、JSON の文字列として jq に組み立てさせる（そのまま埋め込まない）
+          if ! PAYLOAD=$(jq -c "{ text: (${LIST_FILTER} | join(\"\n\")) }" <<< "${PRS}"); then
+            fail "Slack に送る中身を組み立てられなかった"
+          fi
+
+          # 要約にも、同じ一覧を書く（行ごとに改行させる）
+          jq -r "${LIST_FILTER} | .[] | . + \"  \"" <<< "${PRS}" >> "${GITHUB_STEP_SUMMARY}"
+
+          if ! curl --fail --silent --show-error -X POST \
+            -H "Content-type: application/json" \
+            --data-binary @- \
+            "${SLACK_WEBHOOK_URL}" <<< "${PAYLOAD}"; then
+            fail "Slack に送れなかった"
+          fi
+          echo "Slack に送った（${COUNT}件）"

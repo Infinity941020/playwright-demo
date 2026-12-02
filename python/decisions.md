@@ -432,6 +432,17 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   - Grouped security updates は無効にする。理由：脆弱性の修正のプルリクエストを1件ずつ開き、人が見てマージするため
   - Allow merge commits を有効にする。理由：ワークフローがマージのコミットでマージするため
   - Automatically delete head branches を有効にする。理由：マージした後のブランチを消すため（ワークフローでは消さない）
+- 追記（2026-12-02）: 人のマージが必要な Dependabot のプルリクエストに気づけるよう、次の2つを入れた。
+  CI の Slack の通知で、npm と pip の小さな更新のまとめ以外の Dependabot のブランチは、Branch に 🔴 を付ける
+  （.github/workflows/playwright.yml の notify）。
+  毎週土曜 15:07（日本時間）に、開いたままの Dependabot のプルリクエストの一覧を Slack に1通で送る
+  （.github/workflows/dependabot-pending.yml）。🔴 は人のマージ待ち、⚠️ は自動マージで止まったまとめ。
+  0件の週は送らない。
+  理由：人がマージするものが、プルリクエストの一覧を見に行かないと気づけないため。
+  週に1回の一覧は、CI の通知では拾えない「自動マージが条件に合わずに止まったまとめ」も拾うため。
+  0件の週は送らない理由：届いたら必ず何かする、という使い方にするため。
+  影響範囲（追記）：.github/workflows/playwright.yml（notify）、.github/workflows/dependabot-pending.yml、
+  .github/workflows/dependabot-auto-merge.yml・.github/dependabot.yml（コメント）、README.md
 
 ## 論点15: Cart画面テストの前提状態の作り方
 
