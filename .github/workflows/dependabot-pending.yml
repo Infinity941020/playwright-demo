@@ -34,7 +34,7 @@ jobs:
 
     steps:
       # トークンを、alerts を読むこのステップの中だけで使うため、ステップを分ける。
-      # ワークフローの権限（GITHUB_TOKEN）では、Dependabot alerts を読めないため、alerts を読むだけのトークンを使う。
+      # GITHUB_TOKEN では alerts を読めないため、alerts を読むだけのトークンを使う。
       # 読めなくても、このステップは失敗にしない（プルリクエストの一覧は送り、次のステップで失敗にする）。
       # alerts の中身や件数は、ログに出さない
       - name: Read Dependabot Alerts
@@ -110,8 +110,8 @@ jobs:
           #   概要などに「< 4.17.21」のような文字が入っても、Slack の表示が崩れないようにするため。
           #   要約（Markdown）はそのまま。
           # ⚠️ は npm・pip の小さな更新のまとめ、🔴 はそれ以外。
-          # グループの名前は dependabot.yml で決め、dependabot-auto-merge.yml・dependabot-pending.yml（ここ）・
-          # playwright.yml（notify）の3か所で見分ける。名前を変えるときは、4か所を一緒に直す
+          # グループの名前は、自動マージと通知の見分けにも使っている。
+          # 名前を変えるときは、この名前で検索して、使っている所を一緒に直す
           LIST_FILTER='
             def slack: gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;");
             def keep: .;

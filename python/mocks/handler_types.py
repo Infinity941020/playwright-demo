@@ -1,4 +1,4 @@
-"""モックのリクエスト・レスポンス・ハンドラーの形。ハンドラー（handlers/）とサーバー（server.py）が共通で使う。"""
+"""モックのリクエスト・レスポンス・ハンドラーの形。ハンドラーとサーバーが共通で使う。"""
 
 import json
 from collections.abc import Callable

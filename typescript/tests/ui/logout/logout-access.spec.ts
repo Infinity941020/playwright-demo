@@ -43,23 +43,28 @@ test.describe('ログアウトした後のアクセス', () => {
 
       await accessCase.accessDirectly(inventoryFlow);
 
-      // ログアウトした直後もログイン画面のため、画面の確認だけでは直接開いた結果を確かめられない。戻された後に出るエラーの文言を先に確かめる
+      // ログアウトした直後もログイン画面のため、画面の確認だけでは直接開いた結果を確かめられない。
+      // 戻された後に出るエラーの文言を先に確かめる
       await expectLoginErrorMessage(loginFlow, accessCase.errorMessage);
       await expectOnLoginPage(loginFlow);
     });
   }
 
-  test('TC-LOGOUT-009：ログアウト後にブラウザの「戻る」を押しても、ログイン後の画面に戻れないこと', async ({ loggedPage }) => {
+  test(
+    'TC-LOGOUT-009：ログアウト後にブラウザの「戻る」を押しても、ログイン後の画面に戻れないこと',
+    async ({ loggedPage }) => {
 
-    const logoutFlow = new LogoutFlow(loggedPage);
-    const loginFlow = new LoginFlow(loggedPage);
+      const logoutFlow = new LogoutFlow(loggedPage);
+      const loginFlow = new LoginFlow(loggedPage);
 
-    await logoutFlow.logout();
+      await logoutFlow.logout();
 
-    await logoutFlow.goBackInBrowser();
+      await logoutFlow.goBackInBrowser();
 
-    // ログアウトした直後もログイン画面のため、画面の確認だけでは「戻る」の結果を確かめられない。戻された後に出るエラーの文言を先に確かめる
-    await expectLoginErrorMessage(loginFlow, inventoryNotLoggedInMessage);
-    await expectOnLoginPage(loginFlow);
-  });
+      // ログアウトした直後もログイン画面のため、画面の確認だけでは「戻る」の結果を確かめられない。
+      // 戻された後に出るエラーの文言を先に確かめる
+      await expectLoginErrorMessage(loginFlow, inventoryNotLoggedInMessage);
+      await expectOnLoginPage(loginFlow);
+    },
+  );
 });

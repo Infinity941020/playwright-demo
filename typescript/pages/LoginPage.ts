@@ -50,7 +50,7 @@ export class LoginPage {
     await this.clickLogin();
   }
 
-  // エラーの文言の全体が、渡した文言と一致することを確かめる（空白の数や前後の空白の違いは区別しない）
+  // エラーの文言の全体が、渡した文言と一致することを確かめる
   async expectErrorMessage(message: string) {
     await expect(this.errorMessage).toHaveText(message);
   }
@@ -71,7 +71,7 @@ export class LoginPage {
   }
 
   // ログイン画面が表示されていることを確かめる。
-  // URL が一致しても画面の描画がまだのことがあるため、入力欄とボタンが見えることも確かめる
+  // 画面の描画を待つため、入力欄とボタンが見えることも確かめる
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.login);

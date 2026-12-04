@@ -1,6 +1,6 @@
 name: Dependabot Auto Merge
 
-# Dependabot の npm と pip の小さな更新のまとめ（dependabot.yml の npm-minor-patch・pip-minor-patch のグループ）の
+# Dependabot の npm と pip の小さな更新のまとめ（Dependabot の設定の npm-minor-patch・pip-minor-patch のグループ）の
 # プルリクエストを、CI（Playwright Tests）が成功したら自動でマージし、そのあと main の CI を起動する。
 # Actions のまとめ・メジャー・ruff・脆弱性の修正のプルリクエストは、マージしない（人が見てマージする）。
 #
@@ -85,8 +85,8 @@ jobs:
           fi
 
           # 2. npm か pip の小さな更新のまとめのブランチであること（グループの名前で見分ける）
-          #    グループの名前は dependabot.yml で決め、dependabot-auto-merge.yml（ここ）・dependabot-pending.yml・
-          #    playwright.yml（notify）の3か所で見分ける。名前を変えるときは、4か所を一緒に直す
+          #    グループの名前は、自動マージと通知の見分けにも使っている。
+          #    名前を変えるときは、この名前で検索して、使っている所を一緒に直す
           case "${RUN_HEAD_BRANCH}" in
             */npm-minor-patch-*|*/pip-minor-patch-*) ;;
             */github-actions-minor-patch-*)
@@ -126,9 +126,9 @@ jobs:
           # 5. main の Playwright Tests の、最後の結果の出た実行が成功であること（実行がないときも進む）。
           #    壊れた main の上に重ねないため。
           #    動いている途中の実行で止めると、次の週まで残るため、終わった実行だけを見る。
-          #    main への push と手動の起動の実行だけを見る。フォークの main から出したプルリクエストの実行も、
-          #    ブランチの名前が main になるため。
-          #    取り消された実行（cancelled・skipped）は、待っている実行が取り消される場合があるため飛ばし、その前を見る
+          #    main の CI の結果は、main への push と手動の起動で動いた実行だけから読む
+          #    （外部の人のプルリクエストの CI を含めないため）。
+          #    取り消された実行は結果ではないため飛ばし、その前を見る
           MAIN_FIELDS='[.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch")
             | select(.conclusion != "cancelled" and .conclusion != "skipped")][0].conclusion // "none"'
           if ! MAIN_CONCLUSION=$(gh api -X GET "repos/${REPO}/actions/workflows/playwright.yml/runs" \

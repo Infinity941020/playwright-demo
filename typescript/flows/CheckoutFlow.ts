@@ -55,7 +55,8 @@ export class CheckoutFlow {
     await this.stepOne.goto();
   }
 
-  // 再読み込みでログイン画面へ戻された場合などに、別の画面のまま確認を続けないよう、Checkout Step One画面であることを確かめる
+  // 再読み込みでログイン画面へ戻された場合などに、別の画面のまま確認を続けないよう、
+  // Checkout Step One画面であることを確かめる
   async reloadStepOne() {
 
     await this.stepOne.reload();
@@ -124,7 +125,8 @@ export class CheckoutFlow {
     await this.stepTwo.goto();
   }
 
-  // 再読み込みでログイン画面へ戻された場合などに、別の画面のまま確認を続けないよう、Checkout Step Two画面であることを確かめる
+  // 再読み込みでログイン画面へ戻された場合などに、別の画面のまま確認を続けないよう、
+  // Checkout Step Two画面であることを確かめる
   async reloadStepTwo() {
 
     await this.stepTwo.reload();

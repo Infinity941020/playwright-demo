@@ -16,7 +16,7 @@ from utils.api_helper import (
     execute_get_cart_api,
 )
 
-# エラーの文言は、specs/api_testcases.md の期待結果と同じ値を書く
+# エラーの文言は、API のテストケースの期待結果と同じ値を書く
 _INVALID_PAYLOAD_MESSAGE = "invalid payload"
 
 

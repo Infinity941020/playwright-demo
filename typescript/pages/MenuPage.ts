@@ -31,7 +31,7 @@ export class MenuPage {
     this.logoutLink = page.locator('[data-test="logout-sidebar-link"]');
   }
 
-  // 画面を開いた直後の、メニューが閉じる動きの間に開くと、開いた扱いなのに項目が隠れたままになるため、閉じたメニューの項目が見えなくなるまで待つ。
+  // メニューが閉じきってから開くため、閉じたメニューの項目が見えなくなるまで待つ。
   // メニューが閉じている前提で呼ぶ
   async waitUntilMenuClosed() {
     await expect(this.menuItems.first()).toBeHidden();
@@ -62,7 +62,10 @@ export class MenuPage {
     await expect(this.menuArea).toHaveAttribute('aria-hidden', 'false');
 
     // 開いた扱いでも項目が隠れたままのことがあるため、最初の項目が見えることも確かめる
-    await expect(this.menuItems.first(), 'メニューは開いた扱いだが項目が表示されない（logout_spec.md の判断できない挙動）').toBeVisible();
+    await expect(
+      this.menuItems.first(),
+      'メニューは開いた扱いだが項目が表示されない（logout_spec.md の判断できない挙動）',
+    ).toBeVisible();
   }
 
   async expectMenuClosed() {

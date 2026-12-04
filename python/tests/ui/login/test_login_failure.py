@@ -12,7 +12,7 @@ from utils.ui_assertions.login_assertions import (
     expect_username_retained,
 )
 
-# エラーの文言は shared/data/messages.json から読む。そこには、specs/login_testcases.md の期待結果と同じ値を書く
+# エラーの文言は両版共通のテストデータ（JSON）から読む。そこには、Login画面のテストケースの期待結果と同じ値を書く
 _USERNAME_REQUIRED_MESSAGE = MESSAGES["login"]["username_required"]
 _PASSWORD_REQUIRED_MESSAGE = MESSAGES["login"]["password_required"]
 _CREDENTIALS_MISMATCH_MESSAGE = MESSAGES["login"]["credentials_mismatch"]

@@ -1,4 +1,5 @@
 import { Page, expect, test } from '@playwright/test';
+import { EXPECT_TIMEOUT_MS } from '../timeouts';
 
 // 画面の見た目を、基準画像と比べて確かめる。
 // - 画面の表示の確認は、呼び出す側（前提を作る部品）で済ませておく
@@ -12,13 +13,14 @@ import { Page, expect, test } from '@playwright/test';
 const FOOTER_COPY_SELECTOR = '[data-test="footer-copy"]';
 const MASK_COLOR = '#FF00FF';
 
-// 画像の読み込みを待つ上限。
-// Playwright の確かめの待ち時間（設定の expect.timeout）の初期値（設定で指定していないため5秒）と同じにして、
-// 読み込みが終わらないときに、テストの時間切れより先に、画像の読み込みの待ちとして失敗させる。
-// 設定で確かめの待ち時間を変えるときは、この値も見直す
-const IMAGE_LOAD_TIMEOUT_MS = 5_000;
+// 色の差の 20%（0〜1 では 0.2）を超えた画素を違う画素とする。両版で同じ厳しさにするため
+const PIXEL_THRESHOLD = 0.2;
 
-// 基準画像のファイル名（例：login-page.png）と、違う画素の割合の上限（例：0.01 = 1%）を受け取る。
+// 画像の読み込みを待つ上限。読み込みが終わらないときに、テストの時間切れではなく
+// 画像の待ちとして失敗させるため、確かめの待ち時間（expect.timeout）と同じにする
+const IMAGE_LOAD_TIMEOUT_MS = EXPECT_TIMEOUT_MS;
+
+// 基準画像のファイル名（例：〈画面の名前〉.png）と、違う画素の割合の上限（例：0.01 = 1%）を受け取る。
 // 失敗したときに、この部品の中ではなく、テストの呼び出しの行で報告されるよう、1つの手順にまとめる
 export async function expectScreenshotMatches(page: Page, snapshotName: string, maxDiffPixelRatio: number) {
 
@@ -42,6 +44,7 @@ export async function expectScreenshotMatches(page: Page, snapshotName: string, 
       caret: 'hide',
       mask: [page.locator(FOOTER_COPY_SELECTOR)],
       maskColor: MASK_COLOR,
+      threshold: PIXEL_THRESHOLD,
       maxDiffPixelRatio,
     });
   }, { box: true });

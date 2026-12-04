@@ -8,7 +8,8 @@ type CartItem = {
 };
 
 // カートの API（一覧・追加・削除）。
-// カートの中身と id の連番は、この関数を呼ぶたびに新しく作る。サーバーはテストごとに新しく立てるため、状態はテストをまたがない
+// カートの中身と id の連番は、この関数を呼ぶたびに新しく作る。
+// サーバーはテストごとに新しく立てるため、状態はテストをまたがない
 export function createCartHandlers(): Handler[] {
 
   const cart: CartItem[] = [];
@@ -26,7 +27,7 @@ export function createCartHandlers(): Handler[] {
       return { status: 400, body: { error: mockData.cart.invalidPayloadError } };
     }
 
-    // 0 も指定なしとみなす（specs/api_spec.md「判断できない挙動」）
+    // 0 も指定なしと見なす（API の仕様書の「判断できない挙動」）
     if (!isObject(body) || !hasValue(body.productId)) {
       return { status: 400, body: { error: mockData.cart.invalidPayloadError } };
     }
@@ -45,7 +46,7 @@ export function createCartHandlers(): Handler[] {
     return { status: 201, body: item };
   }
 
-  // 存在しない id でも 200 を返す（意図された仕様か不具合かを判断できない挙動。specs/api_spec.md）
+  // 存在しない id でも 200 を返す（意図された仕様か不具合かを判断できない挙動。API の仕様書）
   function deleteCart(request: MockRequest): MockResponse {
 
     const cartId = toNumber(request.params.id);

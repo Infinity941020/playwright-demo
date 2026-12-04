@@ -1,5 +1,6 @@
 // カート画面を再読み込みした後も、カートの内容が保たれることのテスト。
-// 画面で追加した内容が保存されない不具合も見つけられるように、前提の状態はブラウザの保存領域への書き込みではなく、商品一覧画面での操作で作る
+// 画面で追加した内容が保存されない不具合も見つけられるように、
+// 前提の状態はブラウザの保存領域への書き込みではなく、商品一覧画面での操作で作る
 import { test } from '../../../fixtures/loginFixture';
 import { CartFlow } from '../../../flows/CartFlow';
 import { InventoryFlow } from '../../../flows/InventoryFlow';

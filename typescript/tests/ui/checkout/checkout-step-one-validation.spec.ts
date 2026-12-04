@@ -70,24 +70,28 @@ test.describe('Checkout Step One画面の入力チェック', () => {
     });
   }
 
-  test('TC-CO1-006：エラー表示後に入力を修正して再度 Continue を押すと、次の未入力項目のエラーに切り替わり、すべて入力すれば次の画面へ進めること', async ({ loggedPage }) => {
+  test(
+    'TC-CO1-006：エラー表示後に入力を修正して再度 Continue を押すと、次の未入力項目のエラーに切り替わり、'
+      + 'すべて入力すれば次の画面へ進めること',
+    async ({ loggedPage }) => {
 
-    const checkoutFlow = new CheckoutFlow(loggedPage);
+      const checkoutFlow = new CheckoutFlow(loggedPage);
 
-    await checkoutFlow.openStepOneWith([products.backpack]);
+      await checkoutFlow.openStepOneWith([products.backpack]);
 
-    // 最初のエラーは、このテストでは確かめない（TC-CO1-002 で確かめる）
-    await checkoutFlow.proceedToOverviewStep();
+      // 最初のエラーは、このテストでは確かめない（TC-CO1-002 で確かめる）
+      await checkoutFlow.proceedToOverviewStep();
 
-    await checkoutFlow.fillCheckoutInfo(checkoutData.firstName, '', '');
-    await checkoutFlow.proceedToOverviewStep();
+      await checkoutFlow.fillCheckoutInfo(checkoutData.firstName, '', '');
+      await checkoutFlow.proceedToOverviewStep();
 
-    await expectCheckoutErrorMessage(checkoutFlow, messages.checkout.lastNameRequired);
-    await expectOnCheckoutStepOnePage(checkoutFlow);
+      await expectCheckoutErrorMessage(checkoutFlow, messages.checkout.lastNameRequired);
+      await expectOnCheckoutStepOnePage(checkoutFlow);
 
-    await checkoutFlow.fillCheckoutInfo(checkoutData.firstName, checkoutData.lastName, checkoutData.postalCode);
-    await checkoutFlow.proceedToOverviewStep();
+      await checkoutFlow.fillCheckoutInfo(checkoutData.firstName, checkoutData.lastName, checkoutData.postalCode);
+      await checkoutFlow.proceedToOverviewStep();
 
-    await expectOnCheckoutStepTwoPage(checkoutFlow);
-  });
+      await expectOnCheckoutStepTwoPage(checkoutFlow);
+    },
+  );
 });

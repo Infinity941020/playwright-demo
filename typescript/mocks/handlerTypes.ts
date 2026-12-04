@@ -59,7 +59,7 @@ export function isObject(value: unknown): value is Record<string, unknown> {
 }
 
 // 値があるとみなすかどうか。null・false・0・空の文字列・空の配列・空のオブジェクトは、値がないとみなす
-// （0 も「指定なし」として 400 を返す作りのため。specs/api_spec.md「判断できない挙動」）
+// （0 も「指定なし」として 400 を返す作りのため。API の仕様書の「判断できない挙動」）
 export function hasValue(value: unknown): boolean {
 
   if (value === undefined || value === null || value === false || value === 0 || value === '') {

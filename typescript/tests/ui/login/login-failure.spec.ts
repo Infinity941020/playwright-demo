@@ -34,15 +34,18 @@ test.describe('ログインの異常系', () => {
     await expectOnLoginPage(loginFlow);
   });
 
-  test('TC-LOGIN-004：ユーザー名・パスワードの両方が空だと、ユーザー名のエラーでログインに失敗すること', async ({ page }) => {
+  test(
+    'TC-LOGIN-004：ユーザー名・パスワードの両方が空だと、ユーザー名のエラーでログインに失敗すること',
+    async ({ page }) => {
 
-    const loginFlow = new LoginFlow(page);
+      const loginFlow = new LoginFlow(page);
 
-    await loginFlow.login('', '');
+      await loginFlow.login('', '');
 
-    await expectLoginErrorMessage(loginFlow, messages.login.usernameRequired);
-    await expectOnLoginPage(loginFlow);
-  });
+      await expectLoginErrorMessage(loginFlow, messages.login.usernameRequired);
+      await expectOnLoginPage(loginFlow);
+    },
+  );
 
   // ユーザー名だけ・パスワードだけが誤っている2つの組で、同じ確かめ方をする（同じエラーの文言になる）
   const singleFieldWrongCases = [

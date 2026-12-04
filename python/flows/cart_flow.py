@@ -27,7 +27,7 @@ class CartFlow:
         （Products画面の不具合で、カート画面のテストまで失敗しないようにするため）。
         開いた後に、行の数が入れた件数と同じことを確かめる
         （書き込みが効かずに、空のカートのままテストが進まないように）。
-        商品は、data/products.py にある商品（1商品分のまとまり）を渡す。
+        商品は、商品のデータにある1商品分のまとまりを渡す。
         """
         self._cart_page.set_cart_contents([product["id"] for product in products])
         self._cart_page.goto()

@@ -10,7 +10,7 @@ from utils.api_assertions.checkout_assertions import (
 )
 from utils.api_helper import execute_checkout_api
 
-# エラーの文言は、specs/api_spec.md の「Checkout API」の表と同じ値を書く
+# エラーの文言は、API の仕様書の「Checkout API」の表と同じ値を書く
 _INVALID_PAYLOAD_MESSAGE = "invalid payload"
 
 

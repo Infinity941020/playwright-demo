@@ -41,7 +41,7 @@ class CheckoutStepOnePage:
         """Continue を押す。
 
         入力欄で Enter キーを押すと Continue ではなく Cancel が動くため、必ずボタンを押す
-        （specs/checkout_step_one_spec.md の「実機で確認したが、意図された仕様か不具合かを判断できない挙動」）。
+        （Checkout Step One画面の仕様書の「実機で確認したが、意図された仕様か不具合かを判断できない挙動」）。
         """
         self.continue_button.click()
 
@@ -194,10 +194,9 @@ class CheckoutCompletePage:
     def expect_page_layout(self) -> None:
         """タイトル・見出し・本文・画像・2つのボタンを確かめる。
 
-        画像は、表示されていることと代替テキストで確かめ、読み込みが終わったかどうかは確かめない
-        （specs/checkout_complete_testcases.md の「実装時の注意」）。
-        ただし読み込み前の画像は大きさが0で見えない扱いになるため、
-        表示の確認は、確認の待ち時間（初期値の5秒）の範囲で読み込みを待つ。
+        画像は、表示されていることと代替テキストで確かめる。読み込みの遅れは判断できない挙動のため、
+        読み込みが終わったかどうかは確かめない（Checkout Complete画面のテストケースの「実装時の注意」）。
+        見えるかの確認は、確認の待ち時間の範囲で、読み込みを待つ。
         """
         expect(self.title).to_have_text("Checkout: Complete!")
         expect(self.header).to_have_text("Thank you for your order!")

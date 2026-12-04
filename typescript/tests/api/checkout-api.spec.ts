@@ -3,7 +3,7 @@ import { test } from '../../fixtures/apiFixture';
 import { expectCheckoutBadRequest, expectCheckoutSuccess } from '../../utils/apiAssertions/checkoutAssertions';
 import { apiCheckout } from '../../data/apiCheckout';
 
-// エラーの文言は、specs/api_spec.md「Checkout API」の表と同じにする
+// エラーの文言は、API の仕様書の「Checkout API」の表と同じにする
 const INVALID_PAYLOAD_MESSAGE = 'invalid payload';
 
 test.describe('Checkout API', () => {

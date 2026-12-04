@@ -13,7 +13,7 @@ export function createCheckoutHandlers(): Handler[] {
 
     checkoutCount += 1;
 
-    // 呼び出し回数の上限（意図された仕様か不具合かを判断できない挙動。specs/api_spec.md）
+    // 呼び出し回数の上限（意図された仕様か不具合かを判断できない挙動。API の仕様書）
     if (checkoutCount >= mockData.checkout.callLimit) {
       return {
         status: 401,
@@ -25,7 +25,7 @@ export function createCheckoutHandlers(): Handler[] {
       return { status: 400, body: { error: mockData.checkout.invalidPayloadError } };
     }
 
-    // 0 も指定なしとみなす（specs/api_spec.md「判断できない挙動」）
+    // 0 も指定なしと見なす（API の仕様書の「判断できない挙動」）
     if (
       !isObject(body) ||
       !hasValue(body.cartId) ||
@@ -40,7 +40,7 @@ export function createCheckoutHandlers(): Handler[] {
       body: {
         success: true,
 
-        // 呼び出した時刻をミリ秒で入れる（意図された仕様か不具合かを判断できない挙動。specs/api_spec.md）
+        // 呼び出した時刻をミリ秒で入れる（意図された仕様か不具合かを判断できない挙動。API の仕様書）
         checkoutId: Date.now(),
 
         cartId: body.cartId,

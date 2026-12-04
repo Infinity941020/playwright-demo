@@ -40,7 +40,8 @@ test.describe('Checkout Step One画面の入力値の保持', () => {
 
     await checkoutFlow.fillCheckoutInfo(firstName, lastName, postalCode);
 
-    // 入力が効かなかったときに、再読み込みで空に戻ったように見えて成功してしまわないように、先に入力されたことを確かめる
+    // 入力が効かなかったときに、再読み込みで空に戻ったように見えて成功してしまわないように、
+    // 先に入力されたことを確かめる
     await expectCheckoutInfoValues(checkoutFlow, firstName, lastName, postalCode);
 
     await checkoutFlow.reloadStepOne();
