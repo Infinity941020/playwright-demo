@@ -1,6 +1,6 @@
 """ログインに使うユーザー名とパスワード。
 
-値は両版共通の shared/data/users.json にある。
+値は両版共通のテストデータ（JSON）にある。
 """
 
 from data.shared_data import load_shared_data

@@ -9,9 +9,8 @@ import pytest
 
 from utils.visual_assertions.screenshot_assertions import set_update_snapshots
 
-# API の返事の確認（utils/api_assertions/）は、値を直接比べて確かめる。
-# pytest は、失敗したときに比べた値を表示する仕組みを、テストのファイルや conftest など、
-# pytest が自分で読み込むものにしか入れないため、読み込まれる前に対象に加える
+# API の返事の確認は、値を直接比べて確かめる。
+# 失敗したときに、比べた2つの値を表示させるため、読み込まれる前に対象に加える
 pytest.register_assert_rewrite("utils.api_assertions")
 
 pytest_plugins = ["fixtures.login_fixture", "fixtures.api_fixture"]

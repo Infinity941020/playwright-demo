@@ -1,11 +1,11 @@
 import { defineConfig } from '@playwright/test';
-import { TEST_TIMEOUT_MS } from './utils/timeouts';
+import { EXPECT_TIMEOUT_MS, TEST_TIMEOUT_MS } from './utils/timeouts';
 
 const isCI = !!process.env.CI;
 
 // テストの実行のしかた（テストの種類ごとのブラウザ、並列の数、再実行、制限時間、記録の残し方）を、
 // CI と手元のそれぞれについて決める。
-// 見た目の比較の撮影の条件は specs/visual_spec.md にある
+// 見た目の比較の撮影の条件は、見た目の比較の仕様書にある
 
 export default defineConfig({
 
@@ -17,8 +17,12 @@ export default defineConfig({
 
   timeout: TEST_TIMEOUT_MS,
 
+  expect: {
+    timeout: EXPECT_TIMEOUT_MS,
+  },
 
-  // 基準画像は、両版で共通の1組（リポジトリ直下の shared/visual/）だけを使い、どの環境でもそれと比べる。
+
+  // 両版で共通の1組の基準画像だけを使い、どの環境でもそれと比べる。
   // そのため、ファイル名に OS やブラウザの名前を付けない
   snapshotPathTemplate:
     '{testDir}/../../shared/visual/{arg}{ext}',

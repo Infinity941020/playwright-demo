@@ -10,7 +10,7 @@ import { createLogoutHandlers } from './handlers/logoutHandlers';
 
 // API のテストが通信する、モックのサーバー。
 // - 127.0.0.1 の空いているポートで立てるため、並列に動くテストどうしでポートがぶつからない
-// - テストの準備の部品（fixtures/apiFixture.ts）が、このサーバーをテストごとに新しく作る。
+// - テストの準備の部品が、このサーバーをテストごとに新しく作る。
 //   作るたびにハンドラーも新しい状態で作るため、状態がテストをまたがない
 export class MockServer {
 

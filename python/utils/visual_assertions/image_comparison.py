@@ -2,15 +2,14 @@
 
 違う画素の割合を求め、違う画素を目立つ色にした画像（差分の画像）を作る。
 Python 用の Playwright には、画面を基準画像と比べる機能がないため、Pillow で作る
-（比べ方は specs/visual_spec.md の「比較の方法」）。
+（比べ方は、見た目の比較の仕様書の「比較の方法」）。
 """
 
 from dataclasses import dataclass
 
 from PIL import Image, ImageChops
 
-# 赤・緑・青の差の最大値がこの値を超えた画素を「違う画素」とする。
-# Playwright の既定の比較のしきい値（0.2）に合わせた値（255 × 0.2）
+# 色の差の 20%（0〜255 では 51）を超えた画素を違う画素とする。両版で同じ厳しさにするため
 PIXEL_THRESHOLD = 51
 
 # 差分の画像で、違う画素を塗る色（赤）

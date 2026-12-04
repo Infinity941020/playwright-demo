@@ -62,7 +62,7 @@ export class CheckoutStepOnePage {
   }
 
   // Checkout Step One画面が表示されていることを確かめる。
-  // URL が一致しても画面の描画がまだのことがあるため、この画面にしかない Continue ボタンが見えることも確かめる
+  // 画面の描画を待つため、この画面にしかない Continue ボタンが見えることも確かめる
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.checkoutStepOne);
@@ -86,7 +86,7 @@ export class CheckoutStepOnePage {
     await expect(this.continueButton).toHaveValue('Continue');
   }
 
-  // エラーの文言の全体が、渡した文言と一致することを確かめる（空白の数や前後の空白の違いは区別しない）
+  // エラーの文言の全体が、渡した文言と一致することを確かめる
   async expectErrorMessage(message: string) {
     await expect(this.errorMessage).toHaveText(message);
   }
@@ -177,14 +177,15 @@ export class CheckoutStepTwoPage {
   }
 
   // Checkout Step Two画面が表示されていることを確かめる。
-  // URL が一致しても画面の描画がまだのことがあるため、この画面にしかない Finish ボタンが見えることも確かめる
+  // 画面の描画を待つため、この画面にしかない Finish ボタンが見えることも確かめる
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.checkoutStepTwo);
     await expect(this.finishButton).toBeVisible();
   }
 
-  // 仕様書の項目一覧のうち、商品の行と金額を除く項目（タイトル・一覧の見出し・支払いと配送の情報・金額の見出し・2つのボタン）を確かめる
+  // 仕様書の項目一覧のうち、商品の行と金額を除く項目
+  // （タイトル・一覧の見出し・支払いと配送の情報・金額の見出し・2つのボタン）を確かめる
   async expectPageLayout() {
 
     await expect(this.title).toHaveText('Checkout: Overview');
@@ -233,7 +234,7 @@ export class CheckoutStepTwoPage {
     await expect(this.item(productName)).toHaveCount(1);
   }
 
-  // 小計・税・合計の表示の文言の全体を確かめる（空白の数や前後の空白の違いは区別しない）
+  // 小計・税・合計の表示の文言の全体を確かめる
   async expectAmounts(itemTotal: string, tax: string, total: string) {
 
     await expect(this.itemTotal).toHaveText(itemTotal);
@@ -274,7 +275,7 @@ export class CheckoutCompletePage {
   }
 
   // Checkout Complete画面が表示されていることを確かめる。
-  // URL が一致しても画面の描画がまだのことがあるため、この画面にしかない Back Home ボタンが見えることも確かめる
+  // 画面の描画を待つため、この画面にしかない Back Home ボタンが見えることも確かめる
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.complete);
@@ -286,9 +287,12 @@ export class CheckoutCompletePage {
 
     await expect(this.title).toHaveText('Checkout: Complete!');
     await expect(this.header).toHaveText('Thank you for your order!');
-    await expect(this.text).toHaveText('Your order has been dispatched, and will arrive just as fast as the pony can get there!');
+    await expect(this.text).toHaveText(
+      'Your order has been dispatched, and will arrive just as fast as the pony can get there!',
+    );
 
-    // 画像の読み込みの遅れは判断できない挙動のため、読み込みが終わったかどうかは確かめない。ただし読み込み前の画像は大きさが0で見えない扱いになるため、表示の確認は、確認の待ち時間の範囲で読み込みを待つ
+    // 画像の読み込みの遅れは判断できない挙動のため、読み込みが終わったかどうかは確かめない。
+    // 見えるかの確認は、確認の待ち時間の範囲で、読み込みを待つ
     await expect(this.image).toBeVisible();
     await expect(this.image).toHaveAttribute('alt', 'Pony Express');
     await expect(this.backHomeButton).toBeVisible();

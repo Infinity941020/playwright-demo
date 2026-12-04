@@ -1,2 +1,2 @@
-# 基準画像を撮るときに使うスクリプトは python/.venv で動かすため、Python版と同じ決まりを使う
+# 基準画像を撮るときに使うスクリプトは、Python版の環境で動かすため、Python版と同じ決まりを使う
 extend = "../../python/ruff.toml"

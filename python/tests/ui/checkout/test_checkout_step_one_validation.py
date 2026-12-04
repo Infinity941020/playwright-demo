@@ -13,8 +13,8 @@ from utils.ui_assertions.checkout_assertions import (
     expect_on_checkout_step_two_page,
 )
 
-# エラーの文言は shared/data/messages.json から読む。
-# そこには、specs/checkout_step_one_testcases.md の期待結果と同じ値を書く
+# エラーの文言は両版共通のテストデータ（JSON）から読む。
+# そこには、Checkout Step One画面のテストケースの期待結果と同じ値を書く
 _FIRST_NAME_REQUIRED_MESSAGE = MESSAGES["checkout"]["first_name_required"]
 _LAST_NAME_REQUIRED_MESSAGE = MESSAGES["checkout"]["last_name_required"]
 _POSTAL_CODE_REQUIRED_MESSAGE = MESSAGES["checkout"]["postal_code_required"]

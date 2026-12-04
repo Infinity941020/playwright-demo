@@ -1,6 +1,6 @@
 // Cart の API のテストで送る値。
-// 値は specs/api_testcases.md の操作の値と同じにする。productId に 0 を使わない
-// （モックは 0 を「値がない」とみなすため。specs/api_spec.md「判断できない挙動」）
+// 値は API のテストケースの操作の値と同じにする。productId に 0 を使わない
+// （モックは 0 を「値がない」と見なすため。API の仕様書の「判断できない挙動」）
 export const apiCarts = {
 
   // 正しい内容で追加する値（TC-API-CART-001）

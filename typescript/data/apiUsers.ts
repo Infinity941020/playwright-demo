@@ -1,5 +1,5 @@
 // Login の API のテストで送る認証情報。
-// 値は specs/api_testcases.md の操作の値と同じにする
+// 値は API のテストケースの操作の値と同じにする
 export const apiUsers = {
 
   // 正しい認証情報（TC-API-LOGIN-001）

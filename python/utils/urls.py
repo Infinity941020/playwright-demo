@@ -1,6 +1,6 @@
 """テストで開く各画面の URL。
 
-値は両版共通の shared/data/urls.json にある。
+値は両版共通のテストデータ（JSON）にある。
 """
 
 from data.shared_data import load_shared_data

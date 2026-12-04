@@ -1,5 +1,6 @@
 // 商品の追加から購入完了までを、1本で通すテスト。
-// 画面ごとのテストは前提の状態をブラウザの保存領域への書き込みや URL での直接表示で作り、画面と画面のつなぎ目の不具合を見つけられないため、
+// 画面ごとのテストは前提の状態をブラウザの保存領域への書き込みや URL での直接表示で作り、
+// 画面と画面のつなぎ目の不具合を見つけられないため、
 // ログイン済みの画面を用意した後は、すべて画面の操作でつなぐ
 import { test } from '../../../fixtures/loginFixture';
 import { InventoryFlow } from '../../../flows/InventoryFlow';
@@ -28,7 +29,8 @@ test.describe('通しの購入', () => {
     const cartFlow = new CartFlow(loggedPage);
     const checkoutFlow = new CheckoutFlow(loggedPage);
 
-    // 商品名・商品の番号・価格のどの昇順・降順にもならない並びにして、追加した順のまま引き継がれていることを区別できるようにする（商品の番号では 0→4→2）
+    // 商品名・商品の番号・価格のどの昇順・降順にもならない並びにして、
+    // 追加した順のまま引き継がれていることを区別できるようにする
     const addedOrder = [products.bikeLight.name, products.backpack.name, products.onesie.name];
 
     for (const productName of addedOrder) {
@@ -36,7 +38,8 @@ test.describe('通しの購入', () => {
     }
     await expectBadgeCount(checkoutFlow, 3);
 
-    // 失敗したときに、画面が移らなかったのか、移った先の中身が違うのかを区別できるように、画面が移るたびに、中身より先に、移った先の画面であることを確かめる
+    // 失敗したときに、画面が移らなかったのか、移った先の中身が違うのかを区別できるように、
+    // 画面が移るたびに、中身より先に、移った先の画面であることを確かめる
     await inventoryFlow.openCart();
     await expectOnCartPage(inventoryFlow);
     await expectCartItemNamesInOrder(cartFlow, addedOrder);
@@ -49,12 +52,14 @@ test.describe('通しの購入', () => {
     await expectOnCheckoutStepTwoPage(checkoutFlow);
     await expectStepTwoItemNamesInOrder(checkoutFlow, addedOrder);
 
-    // 期待する金額は、画面の計算と同じ誤りを持たないように、計算で作らず、画面で確かめた値（テストケースと同じ値）を書く
+    // 期待する金額は、画面の計算と同じ誤りを持たないように、
+    // 計算で作らず、画面で確かめた値（テストケースと同じ値）を書く
     await expectStepTwoAmounts(checkoutFlow, 'Item total: $47.97', 'Tax: $3.84', 'Total: $51.81');
 
     await checkoutFlow.completePurchase();
 
-    // バッジがないことは、Finish の後に Checkout Complete画面以外のバッジのない画面へ移っても成り立つため、先に Checkout Complete画面であることを確かめる
+    // バッジがないことは、Finish の後に Checkout Complete画面以外のバッジのない画面へ移っても成り立つため、
+    // 先に Checkout Complete画面であることを確かめる
     await expectOnCheckoutCompletePage(checkoutFlow);
     await expectBadgeCount(checkoutFlow, 0);
   });

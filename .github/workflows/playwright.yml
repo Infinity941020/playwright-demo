@@ -11,7 +11,7 @@ on:
     branches: [ main ]
     paths-ignore:
       - '**/*.md'
-  # Dependabot の小さな更新をマージした後に、dependabot-auto-merge.yml から main の CI を起動する
+  # Dependabot の小さな更新をマージした後に、自動マージのワークフローから main の CI を起動する
   workflow_dispatch:
 
 concurrency:
@@ -53,7 +53,6 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/ui
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
       # 数えるのは報告のためなので、失敗してもテストの合否は変えない
       - name: Count Flaky Tests
         id: flaky
@@ -100,7 +99,6 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/api
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
       # 数えるのは報告のためなので、失敗してもテストの合否は変えない
       - name: Count Flaky Tests
         id: flaky
@@ -147,7 +145,6 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/visual
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
       # 数えるのは報告のためなので、失敗してもテストの合否は変えない
       - name: Count Flaky Tests
         id: flaky
@@ -201,7 +198,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # Python 3.14 は uv で準備する（このコンテナのイメージには lsb_release が入っておらず、setup-python を使うと apt でのインストールが要り、時間がかかることがあるため）
+      # Python 3.14 は uv で準備する（準備にかかる時間を短く、一定にするため）
       - name: Setup uv
         uses: astral-sh/setup-uv@v10.4.0
 
@@ -217,7 +214,6 @@ jobs:
           .venv/bin/python -m pytest tests/ui --tracing retain-on-failure --screenshot only-on-failure
           --reruns 2 --junitxml=test-results/junit.xml
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
       # 数えるのは報告のためなので、失敗してもテストの合否は変えない
       - name: Count Flaky Tests
         id: flaky
@@ -247,7 +243,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # Python 3.14 は uv で準備する（このコンテナのイメージには lsb_release が入っておらず、setup-python を使うと apt でのインストールが要り、時間がかかることがあるため）
+      # Python 3.14 は uv で準備する（準備にかかる時間を短く、一定にするため）
       - name: Setup uv
         uses: astral-sh/setup-uv@v10.4.0
 
@@ -261,7 +257,6 @@ jobs:
         working-directory: python
         run: .venv/bin/python -m pytest tests/api --reruns 2 --junitxml=test-results/junit.xml
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
       # 数えるのは報告のためなので、失敗してもテストの合否は変えない
       - name: Count Flaky Tests
         id: flaky
@@ -291,7 +286,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # Python 3.14 は uv で準備する（このコンテナのイメージには lsb_release が入っておらず、setup-python を使うと apt でのインストールが要り、時間がかかることがあるため）
+      # Python 3.14 は uv で準備する（準備にかかる時間を短く、一定にするため）
       - name: Setup uv
         uses: astral-sh/setup-uv@v10.4.0
 
@@ -305,7 +300,6 @@ jobs:
         working-directory: python
         run: .venv/bin/python -m pytest tests/visual -m visual --reruns 2 --junitxml=test-results/junit.xml
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
       # 数えるのは報告のためなので、失敗してもテストの合否は変えない
       - name: Count Flaky Tests
         id: flaky
@@ -343,7 +337,7 @@ jobs:
           uv venv --python 3.14 .venv
           uv pip install --python .venv/bin/python -r requirements-dev.txt
 
-      # 基準画像を撮るときに使うスクリプト（.github/scripts/）も、Python版の環境で動かすため一緒に確かめる。
+      # 基準画像を撮るときに使うスクリプトも、Python版の環境で動かすため一緒に確かめる。
       # 指摘は、プルリクエストの差分の画面にも出す
       - name: Run Lint
         working-directory: python
@@ -444,7 +438,7 @@ jobs:
           JOB_TIMES=$(gh api "${RUN_API}/attempts/${{ github.run_attempt }}/jobs?per_page=100" \
             --jq '.jobs[] | select(.started_at != null and .completed_at != null)
               | [.name, .started_at, .completed_at] | @tsv' || true)
-          # 読めなかったときは、次に原因を追えるよう、ログに警告を出す（gh api のエラーは上で標準エラーに出る）
+          # 読めなかったときは、次に原因を追えるよう、ログに警告を出す
           if [[ -z "${JOB_TIMES}" ]]; then
             echo "::warning::ジョブの一覧を読めなかったため、Slack の通知のジョブごとの時間は unknown になる"
           fi
@@ -498,8 +492,8 @@ jobs:
           #   自動でマージせず、人のマージを待つため。
           # ⚠️：npm と pip の小さな更新のまとめで、全部は成功していないもの（失敗・取り消しなど）。
           #   自動マージは全部が成功したときだけ進むので、成功しなかったときも、残ることをその場で知らせるため。
-          # グループの名前は dependabot.yml で決め、dependabot-auto-merge.yml・dependabot-pending.yml・
-          # playwright.yml（ここ）の3か所で見分ける。名前を変えるときは、4か所を一緒に直す
+          # グループの名前は、自動マージと通知の見分けにも使っている。
+          # 名前を変えるときは、この名前で検索して、使っている所を一緒に直す
           BRANCH_TEXT="${CI_BRANCH}"
           if [[ "${CI_BRANCH}" == dependabot/* ]]; then
             case "${CI_BRANCH}" in

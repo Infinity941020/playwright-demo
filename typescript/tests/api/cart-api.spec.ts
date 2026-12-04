@@ -8,7 +8,7 @@ import {
 } from '../../utils/apiAssertions/cartAssertions';
 import { apiCarts } from '../../data/apiCarts';
 
-// エラーの文言は、specs/api_testcases.md の期待結果と同じにする
+// エラーの文言は、API のテストケースの期待結果と同じにする
 const INVALID_PAYLOAD_MESSAGE = 'invalid payload';
 
 test.describe('Cart API', () => {

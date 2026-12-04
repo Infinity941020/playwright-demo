@@ -852,6 +852,12 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   ・影響範囲（追加）：shared/visual/、.github/workflows/visual-baselines.yml、.github/scripts/compare_visual_baselines.py、
     typescript/playwright.config.ts、python/conftest.py、両版の見た目の比較の部品
     （typescript/utils/visualAssertions/screenshotAssertions.ts、python/utils/visual_assertions/screenshot_assertions.py）
+- 追記（2026-12-04）: Playwright の初期値に頼っていた2つの値（見た目の比較の閾値 0.2、確かめの待ち時間 5秒）を、
+  TS版の設定にはっきり書いた。閾値は見た目の比較の部品で比べるときの設定に、
+  確かめの待ち時間は制限時間の値をまとめた所に置き、テストの設定と、画像の読み込みを待つ上限の両方で使う。
+  理由：初期値が変わっても、両版の厳しさと、画像の読み込みを待つ上限がずれないようにするため。
+  影響範囲（追記）：typescript/utils/visualAssertions/screenshotAssertions.ts、typescript/utils/timeouts.ts、
+  typescript/playwright.config.ts
 
 ## 論点22: CI の OS を固定する
 

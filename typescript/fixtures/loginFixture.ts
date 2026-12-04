@@ -7,9 +7,9 @@ import { users } from '../data/users';
 import { TEST_TIMEOUT_MS } from '../utils/timeouts';
 
 // ログイン済みの画面（商品一覧画面を開いた状態）をテストに渡す。
-// - ログインした状態（Cookie などの保存内容）は、テストを並列に実行する単位ごと・ブラウザごとにファイルに保存して使い回す
+// - ログインした状態（Cookie などの保存内容）は、テストを並列に実行する単位ごと・ブラウザごとに
+//   ファイルに保存して使い回す
 // - SauceDemo のログイン状態は約10分で切れるため、ファイルを作ってから一定時間を過ぎていたら、ログインし直して作り直す
-// - この仕組みは、このファイルから読み込んだテストの定義を使うテストにだけ効く（ログインしていない状態から始めるテストには影響しない）
 
 // 作り直すまでの時間（分）。期限の約10分より短くして余裕を持たせる。
 // 作り直しの動きを確かめるときだけ、環境変数 STORAGE_STATE_MAX_AGE_MINUTES で一時的に短くできる
@@ -64,7 +64,8 @@ type WorkerFixtures = {
 
 export const test = base.extend<Fixtures, WorkerFixtures>({
 
-  // 保存先は、テストを並列に実行する単位ごと・ブラウザごとに分ける（保存先のフォルダは .gitignore で管理の対象から外している）。
+  // 保存先は、テストを並列に実行する単位ごと・ブラウザごとに分ける。
+  // 保存先のフォルダは、git の管理の対象から外している。
   // ブラウザごとに分けるのは、ブラウザによって Cookie の保存のされ方が違い、
   // WebKit が保存したものを Chromium では使えないため
   workerStorageStatePath: [async ({ browserName }, use) => {
@@ -76,7 +77,7 @@ export const test = base.extend<Fixtures, WorkerFixtures>({
   }, { scope: 'worker' }],
 
   // テストごとに、ログインした状態のファイルが新しいことを確かめてから（古ければ作り直してから）、そのファイルを使う。
-  // 閲覧環境を自分で作ると、録画などの設定が効かないため、Playwright が作るテスト用の閲覧環境に、このファイルの保存内容を読み込ませる
+  // 録画などの設定をそのまま使うため、テスト用の閲覧環境に、このファイルの保存内容を読み込ませる
   // 作り直しの時間をテストの制限時間に数えないように、別の制限時間にする
   storageState: [async ({ browser, workerStorageStatePath }, use) => {
 

@@ -82,7 +82,7 @@ export class CartPage {
   }
 
   // カート画面が表示されていることを確かめる。
-  // URL が一致しても画面の描画がまだのことがあるため、この画面にしかない Continue Shopping ボタンが見えることも確かめる
+  // 画面の描画を待つため、この画面にしかない Continue Shopping ボタンが見えることも確かめる
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.cart);

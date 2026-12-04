@@ -31,7 +31,7 @@ class CheckoutFlow:
         Step One画面は URL で開く（カート画面からの遷移は、カート画面のテストで確かめているため）。
         開いた後に、バッジの件数が入れた件数と同じことを確かめる
         （この画面には商品の行がなく、カートが空でも先へ進めるため）。
-        商品は、data/products.py にある商品（1商品分のまとまり）を渡す。
+        商品は、商品のデータにある1商品分のまとまりを渡す。
         """
         self._cart_page.set_cart_contents([product["id"] for product in products])
         self._step_one_page.goto()
@@ -83,8 +83,8 @@ class CheckoutFlow:
         """渡した商品がカートに入った状態で、購入者情報を入れて Continue を押し、Checkout Step Two画面を開く。
 
         Step Two の URL を直接開けることは、意図された仕様か不具合かを判断できない挙動のため、
-        前提の状態を作るときには使わない（specs/checkout_step_two_testcases.md の「前提状態の作り方」）。
-        購入者情報は、data/checkout_data.py の値を渡す。
+        前提の状態を作るときには使わない（Checkout Step Two画面のテストケースの「前提状態の作り方」）。
+        購入者情報は、購入者情報のデータの値を渡す。
         """
         self.open_step_one_with(products)
         self.fill_checkout_info(checkout_info["first_name"], checkout_info["last_name"], checkout_info["postal_code"])
@@ -144,8 +144,8 @@ class CheckoutFlow:
         """渡した商品がカートに入った状態から、Step One・Step Two を経て購入を完了し、Checkout Complete画面を開く。
 
         Complete の URL を直接開けることは、意図された仕様か不具合かを判断できない挙動のため、
-        前提の状態を作るときには使わない（specs/checkout_complete_testcases.md の「前提状態の作り方」）。
-        購入者情報は、data/checkout_data.py の値を渡す。
+        前提の状態を作るときには使わない（Checkout Complete画面のテストケースの「前提状態の作り方」）。
+        購入者情報は、購入者情報のデータの値を渡す。
         """
         self.open_step_two_with(products, checkout_info)
         self.complete_purchase()

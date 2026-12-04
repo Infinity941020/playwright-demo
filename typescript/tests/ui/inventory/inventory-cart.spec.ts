@@ -21,20 +21,23 @@ test.describe('Products画面のカート操作', () => {
     await expectBadgeCount(inventoryFlow, 1);
   });
 
-  test('TC-PROD-007：Remove を押すと、ボタンが Add to cart に戻り、バッジが1減り、他の商品は影響を受けないこと', async ({ loggedPage }) => {
+  test(
+    'TC-PROD-007：Remove を押すと、ボタンが Add to cart に戻り、バッジが1減り、他の商品は影響を受けないこと',
+    async ({ loggedPage }) => {
 
-    const inventoryFlow = new InventoryFlow(loggedPage);
-    const backpack = products.backpack.name;
-    const bikeLight = products.bikeLight.name;
+      const inventoryFlow = new InventoryFlow(loggedPage);
+      const backpack = products.backpack.name;
+      const bikeLight = products.bikeLight.name;
 
-    await inventoryFlow.addToCart(backpack);
-    await inventoryFlow.addToCart(bikeLight);
-    await inventoryFlow.removeFromCart(backpack);
+      await inventoryFlow.addToCart(backpack);
+      await inventoryFlow.addToCart(bikeLight);
+      await inventoryFlow.removeFromCart(backpack);
 
-    await expectAddToCartButtonShown(inventoryFlow, backpack);
-    await expectRemoveButtonShown(inventoryFlow, bikeLight);
-    await expectBadgeCount(inventoryFlow, 1);
-  });
+      await expectAddToCartButtonShown(inventoryFlow, backpack);
+      await expectRemoveButtonShown(inventoryFlow, bikeLight);
+      await expectBadgeCount(inventoryFlow, 1);
+    },
+  );
 
   test('TC-PROD-008：カートが0件になると、バッジが表示されなくなること', async ({ loggedPage }) => {
 

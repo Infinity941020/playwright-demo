@@ -22,10 +22,7 @@ class MenuPage:
         self.logout_link: Locator = page.locator('[data-test="logout-sidebar-link"]')
 
     def wait_until_menu_closed(self) -> None:
-        """閉じたメニューの項目が見えなくなるまで待つ。
-
-        画面を開いた直後の、メニューが閉じる動きの間に開くと、開いた扱いなのに項目が隠れたままになるため。
-        """
+        """メニューが閉じきってから開くため、閉じたメニューの項目が見えなくなるまで待つ。"""
         expect(self.menu_items.first).to_be_hidden()
 
     def click_menu_button(self) -> None:
@@ -47,7 +44,7 @@ class MenuPage:
         """メニューが開いていることを、aria-hidden 属性と最初の項目の表示の両方で確かめる。
 
         開いた扱い（aria-hidden 属性が false）でも、項目が隠れたままのことがあるため
-        （specs/logout_spec.md の「実機で確認したが、意図された仕様か不具合かを判断できない挙動」）。
+        （Logout の仕様書の「実機で確認したが、意図された仕様か不具合かを判断できない挙動」）。
         """
         expect(self.menu_area).to_have_attribute("aria-hidden", "false")
         expect(
