@@ -1,7 +1,7 @@
 import { APIResponse, expect } from '@playwright/test';
 import { expectStatus } from './commonAssertions';
 
-// Login の API の返事を確かめる
+// LoginのAPIの返事を確かめる
 
 const STATUS = {
   OK: 200,

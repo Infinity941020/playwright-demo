@@ -15,7 +15,7 @@ test.describe('左上のメニューの表示と開閉', () => {
     await expectMenuItems(logoutFlow);
   });
 
-  // ×ボタン・Esc キーの2通りで、閉じる操作だけを切り替えて、同じ確かめ方をする
+  // ×ボタン・Escキーの2通りで、閉じる操作だけを切り替えて、同じ確かめ方をする
   const closeCases = [
     {
       id: 'TC-LOGOUT-002',

@@ -22,7 +22,7 @@ class LoginFlow:
         self._login_page.login(username, password)
 
     def open_login_page(self) -> None:
-        """ログイン画面を開いて、表示を確かめる（ログインはしない）。"""
+        """ログイン画面を開いて、表示を確認する。ログインはしない。"""
         self._login_page.goto()
         self._login_page.expect_on_login_page()
 

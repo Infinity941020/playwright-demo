@@ -1,4 +1,4 @@
-"""Checkout Step One画面から Cancel で戻ったときに、カートが変わらないことのテスト"""
+"""Checkout-Step-One画面からCancelで戻ったときに、カートが変わらないことのテスト"""
 
 from playwright.sync_api import Page
 

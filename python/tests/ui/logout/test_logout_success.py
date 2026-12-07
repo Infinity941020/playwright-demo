@@ -19,7 +19,7 @@ from utils.ui_assertions.login_assertions import (
 
 
 def _stay_on_products_page(page: Page) -> None:
-    """何もしない（ログイン済みの画面は、Products画面を開いた状態で始まる）。"""
+    """ログイン済みの画面は、Products画面を開いた状態で始まるため、何もしない。"""
 
 
 def _open_cart_page(page: Page) -> None:

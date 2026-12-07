@@ -1,4 +1,4 @@
-"""Logout の API の返事を確かめる。"""
+"""LogoutのAPIの返事を確かめる。"""
 
 from playwright.sync_api import APIResponse
 
@@ -10,7 +10,7 @@ _STATUS_UNAUTHORIZED = 401
 
 
 def expect_logout_success(response: APIResponse) -> None:
-    """ログアウトできたことを確かめる（200、success が true）。"""
+    """ログアウトできたことを確かめる（200、successがtrue）。"""
     expect_status(response, _STATUS_OK)
     assert response.json()["success"] is True
 

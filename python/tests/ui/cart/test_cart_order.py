@@ -20,7 +20,8 @@ class TestCartOrder:
         inventory_flow = InventoryFlow(logged_page)
         cart_flow = CartFlow(logged_page)
         # 商品名の順（昇順・降順）にも、商品の番号の順（昇順・降順）にもならない並びにして、
-        # 追加した順で並んでいることを区別できるようにする（商品の番号では 0→4→2）
+        # 追加した順で並んでいることを区別できるようにする。
+        # 追加する商品の番号は0→4→2
         added_order = [
             PRODUCTS["bike_light"]["name"],
             PRODUCTS["backpack"]["name"],

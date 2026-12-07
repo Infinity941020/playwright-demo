@@ -1,4 +1,5 @@
-// ログインの正常系のテスト（ログインの手順を、画面で最初から最後まで通す）
+// ログインの正常系のテスト。
+// ログインの手順を、画面で最初から最後まで通す
 import { test } from '@playwright/test';
 import { LoginFlow } from '../../../flows/LoginFlow';
 import { expectLoginSuccess } from '../../../utils/uiAssertions/loginAssertions';

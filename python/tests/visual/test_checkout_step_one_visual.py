@@ -1,4 +1,4 @@
-"""Checkout Step One画面の見た目を、基準画像と比べるテスト"""
+"""Checkout-Step-One画面の見た目を、基準画像と比べるテスト"""
 
 import pytest
 from playwright.sync_api import Page
@@ -11,7 +11,7 @@ pytestmark = pytest.mark.visual
 
 
 class TestCheckoutStepOneVisual:
-    """Checkout Step One画面の見た目を確かめる。"""
+    """Checkout-Step-One画面の見た目を確かめる。"""
 
     def test_checkout_step_one_page_matches_snapshot(self, logged_page: Page) -> None:
         """TC-VIS-004: Checkout Step One画面の見た目が、基準画像と一致すること。"""

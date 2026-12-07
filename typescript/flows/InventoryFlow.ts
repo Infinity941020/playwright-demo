@@ -21,12 +21,12 @@ export class InventoryFlow {
     this.cartPage = new CartPage(page);
   }
 
-  // 商品一覧画面の URL を開く（表示は確かめないので、確かめるときは続けて表示を確かめる処理も呼ぶ）
+  // 商品一覧画面のURLを開く。表示は確認しないため、確認するときは続けて表示を確認する処理も呼ぶ
   async accessInventoryDirectly() {
     await this.inventoryPage.goto();
   }
 
-  // 商品詳細画面の URL を開く（表示は確かめないので、確かめるときは続けて表示を確かめる処理も呼ぶ）
+  // 商品詳細画面のURLを開く。表示は確認しないため、確認するときは続けて表示を確認する処理も呼ぶ
   async accessProductDetailDirectly(productId: number) {
     await this.inventoryPage.gotoProductDetail(productId);
   }
@@ -87,12 +87,12 @@ export class InventoryFlow {
     await this.inventoryPage.expectSelectedSort(optionLabel);
   }
 
-  // 商品のボタンが Remove と表示されていることを確かめる（カートに追加済みの状態）
+  // 商品のボタンがRemoveと表示されていることを確かめる（カートに追加済みの状態）
   async expectRemoveButtonShown(productName: string) {
     await this.inventoryPage.expectRemoveButton(productName);
   }
 
-  // 商品のボタンが Add to cart と表示されていることを確かめる（カートに追加していない状態）
+  // 商品のボタンがAdd to cartと表示されていることを確かめる（カートに追加していない状態）
   async expectAddToCartButtonShown(productName: string) {
     await this.inventoryPage.expectAddToCartButton(productName);
   }

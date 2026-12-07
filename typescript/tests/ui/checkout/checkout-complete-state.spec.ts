@@ -1,4 +1,4 @@
-// Checkout Complete画面から移った後の、カートの状態のテスト
+// Checkout-Complete画面から移った後の、カートの状態のテスト
 import { test } from '../../../fixtures/loginFixture';
 import { CheckoutFlow } from '../../../flows/CheckoutFlow';
 import { InventoryFlow } from '../../../flows/InventoryFlow';
@@ -41,7 +41,7 @@ test.describe('Checkout Complete画面から移った後の状態', () => {
 
     await checkoutFlow.openCart();
 
-    // 行が0件であることとバッジがないことは、画面が移る前の Complete画面でも成り立つため、
+    // 行が0件であることとバッジがないことは、画面が移る前のComplete画面でも成り立つため、
     // 先にカート画面であることを確かめる
     await expectOnCartPage(checkoutFlow);
 

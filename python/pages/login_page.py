@@ -33,7 +33,7 @@ class LoginPage:
         self.login_button.click()
 
     def login(self, username: str, password: str) -> None:
-        """ユーザー名とパスワードを入力して、ログインボタンを押す（空文字を渡すと、その欄は空になる）。"""
+        """ユーザー名とパスワードを入力して、ログインボタンを押す。空文字を渡すと、その欄は空になる。"""
         self.enter_username(username)
         self.enter_password(password)
         self.click_login()

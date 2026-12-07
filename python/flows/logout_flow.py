@@ -1,8 +1,8 @@
 """左上のメニューでの操作（開閉・ログアウト・All Items）と、その結果の確認を、利用者の操作の単位でまとめる。
 
 - メニューの項目を押す操作は、必ずメニューを開き、開いたことを確かめてから押す
-- ログアウトする操作は、ログイン画面へ戻ったことまで確かめる。ほかの押す操作は、移った先の画面までは確かめない
-  （移った先の確認は、呼び出す側で別に行う）
+- ログアウトする操作は、ログイン画面へ戻ったことまで確かめる。ほかの押す操作は、移った先の画面までは確認しない。
+  移った先の確認は、呼び出す側で別に行う
 """
 
 from playwright.sync_api import Page
@@ -16,7 +16,7 @@ class LogoutFlow:
     def __init__(self, page: Page) -> None:
         self._menu_page = MenuPage(page)
         self._login_page = LoginPage(page)
-        # All Items を押した後に移る、商品一覧画面の表示を確かめるために使う
+        # All Itemsを押した後に移る、商品一覧画面の表示を確かめるために使う
         self._inventory_page = InventoryPage(page)
 
     def open_menu(self) -> None:
@@ -30,17 +30,17 @@ class LogoutFlow:
         self._menu_page.click_close_button()
 
     def close_menu_with_escape(self) -> None:
-        """Esc キーでメニューを閉じる。"""
+        """Escキーでメニューを閉じる。"""
         self._menu_page.press_escape()
 
     def logout(self) -> None:
-        """メニューを開いて Logout を押し、ログイン画面へ戻ったことを確かめる。"""
+        """メニューを開いてLogoutを押し、ログイン画面へ戻ったことを確かめる。"""
         self.open_menu()
         self._menu_page.click_logout()
         self._login_page.expect_on_login_page()
 
     def open_all_items(self) -> None:
-        """メニューを開いて All Items を押す。"""
+        """メニューを開いてAll Itemsを押す。"""
         self.open_menu()
         self._menu_page.click_all_items()
 

@@ -2,10 +2,10 @@ import { Page, Locator, expect } from '@playwright/test';
 import { urls } from '../utils/urls';
 import { exactText } from '../utils/regExp';
 
-// Checkout の3つの画面（Step One・Step Two・Complete）の操作と、画面の表示の確認を、画面ごとのクラスでまとめる。
+// Checkoutの3つの画面（Step-One・Step-Two・Complete）の操作と、画面の表示の確認を、画面ごとのクラスでまとめる。
 // 画面を開く操作は表示を確かめないので、確かめるときは呼び出す側で表示を確かめる処理も呼ぶ
 
-// Checkout Step One画面（購入者情報の入力）
+// Checkout-Step-One画面（購入者情報の入力）
 export class CheckoutStepOnePage {
 
   private readonly page: Page;
@@ -40,7 +40,7 @@ export class CheckoutStepOnePage {
     await this.page.reload();
   }
 
-  // 購入者情報を入力する（空文字を渡すと、その欄は空欄になる）
+  // 購入者情報を入力する。空文字を渡すと、その欄は空欄になる
   async fillInfo(firstName: string, lastName: string, postalCode: string) {
 
     await this.firstNameInput.fill(firstName);
@@ -48,7 +48,7 @@ export class CheckoutStepOnePage {
     await this.postalCodeInput.fill(postalCode);
   }
 
-  // 入力欄で Enter キーを押すと Continue ではなく Cancel が動くため、必ずボタンを押す
+  // 入力欄でEnterキーを押すとContinueではなくCancelが動くため、必ずボタンを押す
   async clickContinue() {
     await this.continueButton.click();
   }
@@ -61,8 +61,8 @@ export class CheckoutStepOnePage {
     await this.errorCloseButton.click();
   }
 
-  // Checkout Step One画面が表示されていることを確かめる。
-  // 画面の描画を待つため、この画面にしかない Continue ボタンが見えることも確かめる
+  // Checkout-Step-One画面が表示されていることを確かめる。
+  // 画面の描画を待つため、この画面にしかないContinueボタンが見えることも確かめる
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.checkoutStepOne);
@@ -104,7 +104,7 @@ export class CheckoutStepOnePage {
   }
 }
 
-// Checkout Step Two画面（注文内容の確認）
+// Checkout-Step-Two画面（注文内容の確認）
 export class CheckoutStepTwoPage {
 
   private readonly page: Page;
@@ -176,8 +176,8 @@ export class CheckoutStepTwoPage {
     await this.item(productName).locator(this.itemNames).click();
   }
 
-  // Checkout Step Two画面が表示されていることを確かめる。
-  // 画面の描画を待つため、この画面にしかない Finish ボタンが見えることも確かめる
+  // Checkout-Step-Two画面が表示されていることを確かめる。
+  // 画面の描画を待つため、この画面にしかないFinishボタンが見えることも確かめる
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.checkoutStepTwo);
@@ -243,7 +243,7 @@ export class CheckoutStepTwoPage {
   }
 }
 
-// Checkout Complete画面（購入完了）
+// Checkout-Complete画面（購入完了）
 export class CheckoutCompletePage {
 
   private readonly page: Page;
@@ -274,8 +274,8 @@ export class CheckoutCompletePage {
     await this.backHomeButton.click();
   }
 
-  // Checkout Complete画面が表示されていることを確かめる。
-  // 画面の描画を待つため、この画面にしかない Back Home ボタンが見えることも確かめる
+  // Checkout-Complete画面が表示されていることを確かめる。
+  // 画面の描画を待つため、この画面にしかないBack Homeボタンが見えることも確かめる
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.complete);

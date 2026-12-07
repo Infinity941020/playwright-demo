@@ -1,6 +1,6 @@
-"""ユーザーの情報を返す API。
+"""ユーザーの情報を返すAPI。
 
-登録しているユーザーは1人だけで、それ以外の id は存在しないユーザーとして 404 を返す。
+登録しているユーザーは1人だけで、それ以外のidは存在しないユーザーとして404を返す。
 """
 
 from mocks.handler_types import Handler, MockRequest, MockResponse, to_number

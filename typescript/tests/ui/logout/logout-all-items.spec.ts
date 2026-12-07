@@ -1,4 +1,4 @@
-// 左上のメニューの All Items のテスト
+// 左上のメニューのAll Itemsのテスト
 import { test } from '../../../fixtures/loginFixture';
 import { CartFlow } from '../../../flows/CartFlow';
 import { InventoryFlow } from '../../../flows/InventoryFlow';

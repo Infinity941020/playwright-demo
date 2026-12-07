@@ -1,4 +1,4 @@
-"""Login の API の返事を確かめる。"""
+"""LoginのAPIの返事を確かめる。"""
 
 from playwright.sync_api import APIResponse
 

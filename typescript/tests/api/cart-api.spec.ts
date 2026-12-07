@@ -1,4 +1,4 @@
-// Cart の API のテスト
+// CartのAPIのテスト
 import { test } from '../../fixtures/apiFixture';
 import {
   expectAddCartSuccess,
@@ -22,7 +22,7 @@ test.describe('Cart API', () => {
     await expectAddCartSuccess(response, payload.productId, payload.quantity);
   });
 
-  // 送る本文だけを切り替えて、同じ確かめ方をする（null は本文なしで送る）
+  // 送る本文だけを切り替えて、同じ確認方法で確認する。「null」は本文なしで送る
   const badRequestCases = [
     {
       id: 'TC-API-CART-002',

@@ -1,4 +1,4 @@
-"""Login の API のテスト"""
+"""LoginのAPIのテスト"""
 
 from playwright.sync_api import APIRequestContext
 
@@ -8,7 +8,7 @@ from utils.api_helper import execute_login_api
 
 
 class TestLoginApi:
-    """Login の API を確かめる。"""
+    """LoginのAPIを確かめる。"""
 
     def test_login_success(self, api_request_context: APIRequestContext) -> None:
         """TC-API-LOGIN-001: 正しい認証情報でログインすると、トークンが返ること。"""

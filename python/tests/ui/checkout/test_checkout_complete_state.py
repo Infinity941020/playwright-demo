@@ -1,6 +1,6 @@
-"""Checkout Complete画面から移った後の、カートの状態のテスト。
+"""Checkout-Complete画面から移った後の、カートの状態のテスト。
 
-バッジがないことや行が0件であることは、移る前の Complete画面でも成り立つため、先に移った先の画面であることを確かめる。
+バッジがないことや行が0件であることは、移る前のComplete画面でも成り立つため、先に移った先の画面であることを確かめる。
 """
 
 from playwright.sync_api import Page

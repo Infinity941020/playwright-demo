@@ -42,7 +42,7 @@ export class LoginPage {
     await this.loginButton.click();
   }
 
-  // ユーザー名とパスワードを入力して、ログインボタンを押す（空文字を渡すと、その欄は空欄のまま）
+  // ユーザー名とパスワードを入力して、ログインボタンを押す。空文字を渡すと、その欄は空欄のまま
   async login(username: string, password: string) {
 
     await this.enterUsername(username);

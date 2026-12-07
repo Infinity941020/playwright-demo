@@ -10,7 +10,7 @@ import {
 import { Product } from '../data/products';
 import { CheckoutInfo } from '../data/checkoutData';
 
-// Checkout の画面での操作と、その結果の確認を、利用者の操作の単位でまとめる。
+// Checkoutの画面での操作と、その結果の確認を、利用者の操作の単位でまとめる。
 // - ボタンやアイコンを押す操作は、移った先の画面を確かめないので、確かめるときは呼び出す側で表示を確かめる処理も呼ぶ
 // - 前提の状態を作る操作は、開いた画面が表示されたことまで確かめる
 export class CheckoutFlow {
@@ -36,9 +36,9 @@ export class CheckoutFlow {
     this.inventory = new InventoryPage(page);
   }
 
-  // 渡した商品がカートに入った状態で、Checkout Step One画面を URL で開く。
+  // 渡した商品がカートに入った状態で、Checkout-Step-One画面をURLで開く。
   // カートの中身は、ブラウザの保存領域へ直接書き込んで作る。
-  // 保存領域はサイトごとに分かれるため、ログイン済みの画面（SauceDemo の画面を開いた状態）から呼ぶ
+  // 保存領域はサイトごとに分かれるため、ログイン済みの画面（SauceDemoの画面を開いた状態）から呼ぶ
   async openStepOneWith(products: readonly Product[]) {
 
     await this.cart.setCartContents(products.map((product) => product.id));
@@ -49,14 +49,14 @@ export class CheckoutFlow {
     await this.header.expectBadgeCount(products.length);
   }
 
-  // Checkout Step One画面の URL を開く。ログインしていない状態で開こうとしたときの確認に使う。
-  // Checkout Step One画面が表示されるとは限らないため、表示は確かめない
+  // Checkout-Step-One画面のURLを開く。ログインしていない状態で開こうとしたときの確認に使う。
+  // Checkout-Step-One画面が表示されるとは限らないため、表示は確かめない
   async accessStepOneDirectly() {
     await this.stepOne.goto();
   }
 
   // 再読み込みでログイン画面へ戻された場合などに、別の画面のまま確認を続けないよう、
-  // Checkout Step One画面であることを確かめる
+  // Checkout-Step-One画面であることを確かめる
   async reloadStepOne() {
 
     await this.stepOne.reload();
@@ -67,7 +67,7 @@ export class CheckoutFlow {
     await this.stepOne.fillInfo(firstName, lastName, postalCode);
   }
 
-  // Continue を押す（入力が足りないときは、画面は移らない）
+  // Continueを押す。入力が足りないときは、画面は移らない
   async proceedToOverviewStep() {
     await this.stepOne.clickContinue();
   }
@@ -88,7 +88,7 @@ export class CheckoutFlow {
     await this.stepOne.expectOnPage();
   }
 
-  // 画面の項目を確かめる。バッジは含まない（ヘッダーの確認で行う）
+  // 画面の項目を確認する。バッジはヘッダーの確認で行うため、ここでは含まない
   async expectStepOnePageLayout() {
     await this.stepOne.expectPageLayout();
   }
@@ -109,8 +109,8 @@ export class CheckoutFlow {
     await this.header.expectBadgeCount(count);
   }
 
-  // 渡した商品がカートに入った状態で、Step One から購入者情報を入れて Continue を押し、Checkout Step Two画面を開く。
-  // Step Two の URL を直接開けることは、意図された仕様か不具合かを判断できない挙動のため、前提づくりでは使わない
+  // 渡した商品がカートに入った状態で、Step-Oneから購入者情報を入れてContinueを押し、Checkout-Step-Two画面を開く。
+  // Step-TwoのURLを直接開けることは、意図された仕様か不具合かを判断できない挙動のため、前提づくりでは使わない
   async openStepTwoWith(products: readonly Product[], checkoutInfo: CheckoutInfo) {
 
     await this.openStepOneWith(products);
@@ -119,21 +119,21 @@ export class CheckoutFlow {
     await this.stepTwo.expectOnPage();
   }
 
-  // Checkout Step Two画面の URL を開く。ログインしていない状態で開こうとしたときの確認に使う。
-  // Checkout Step Two画面が表示されるとは限らないため、表示は確かめない
+  // Checkout-Step-Two画面のURLを開く。ログインしていない状態で開こうとしたときの確認に使う。
+  // Checkout-Step-Two画面が表示されるとは限らないため、表示は確かめない
   async accessStepTwoDirectly() {
     await this.stepTwo.goto();
   }
 
   // 再読み込みでログイン画面へ戻された場合などに、別の画面のまま確認を続けないよう、
-  // Checkout Step Two画面であることを確かめる
+  // Checkout-Step-Two画面であることを確かめる
   async reloadStepTwo() {
 
     await this.stepTwo.reload();
     await this.stepTwo.expectOnPage();
   }
 
-  // Finish を押して購入を確定する
+  // Finishを押して購入を確定する
   async completePurchase() {
     await this.stepTwo.clickFinish();
   }
@@ -150,7 +150,7 @@ export class CheckoutFlow {
     await this.stepTwo.expectOnPage();
   }
 
-  // 画面の項目を確かめる。商品の行と金額、バッジは含まない（それぞれ別の確認で行う）
+  // 画面の項目を確認する。商品の行と金額、バッジは、それぞれ別の確認で行うため、ここでは含まない
   async expectStepTwoPageLayout() {
     await this.stepTwo.expectPageLayout();
   }
@@ -174,7 +174,7 @@ export class CheckoutFlow {
     await this.stepTwo.expectItemCount(count);
   }
 
-  // 渡した商品の行があることを確かめる（並び順は問わない）
+  // 渡した商品の行があることを確認する。並び順は問わない
   async expectStepTwoItemListed(productName: string) {
     await this.stepTwo.expectItemListed(productName);
   }
@@ -183,8 +183,8 @@ export class CheckoutFlow {
     await this.stepTwo.expectAmounts(itemTotal, tax, total);
   }
 
-  // 渡した商品がカートに入った状態から、Step One・Step Two を経て購入を完了し、Checkout Complete画面を開く。
-  // Complete の URL を直接開けることは、意図された仕様か不具合かを判断できない挙動のため、前提づくりでは使わない
+  // 渡した商品がカートに入った状態から、Step-One・Step-Twoを経て購入を完了し、Checkout-Complete画面を開く。
+  // CompleteのURLを直接開けることは、意図された仕様か不具合かを判断できない挙動のため、前提づくりでは使わない
   async openCompleteWith(products: readonly Product[], checkoutInfo: CheckoutInfo) {
 
     await this.openStepTwoWith(products, checkoutInfo);
@@ -192,8 +192,8 @@ export class CheckoutFlow {
     await this.complete.expectOnPage();
   }
 
-  // Checkout Complete画面の URL を開く。ログインしていない状態で開こうとしたときの確認に使う。
-  // Checkout Complete画面が表示されるとは限らないため、表示は確かめない
+  // Checkout-Complete画面のURLを開く。ログインしていない状態で開こうとしたときの確認に使う。
+  // Checkout-Complete画面が表示されるとは限らないため、表示は確かめない
   async accessCompleteDirectly() {
     await this.complete.goto();
   }
@@ -206,7 +206,7 @@ export class CheckoutFlow {
     await this.complete.expectOnPage();
   }
 
-  // 画面の項目を確かめる。バッジは含まない（ヘッダーの確認で行う）
+  // 画面の項目を確認する。バッジはヘッダーの確認で行うため、ここでは含まない
   async expectCompletePageLayout() {
     await this.complete.expectPageLayout();
   }
@@ -227,7 +227,7 @@ export class CheckoutFlow {
     await this.cart.expectItemCount(count);
   }
 
-  // カートに、渡した商品の行があることを確かめる（並び順は問わない）
+  // カートに、渡した商品の行があることを確認する。並び順は問わない
   async expectInCart(productName: string) {
     await this.cart.expectItemListed(productName);
   }

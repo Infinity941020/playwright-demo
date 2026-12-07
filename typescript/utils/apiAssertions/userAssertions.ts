@@ -1,7 +1,7 @@
 import { APIResponse, expect } from '@playwright/test';
 import { expectStatus } from './commonAssertions';
 
-// User の API の返事を確かめる
+// UserのAPIの返事を確かめる
 
 const STATUS = {
   OK: 200,
@@ -18,7 +18,7 @@ export async function expectSingleUserResponse(response: APIResponse, user: Reco
   expect(body.data).toEqual(user);
 }
 
-// 存在しないユーザーとして、404 と空のオブジェクトが返ったこと
+// 存在しないユーザーとして、404と空のオブジェクトが返ったこと
 export async function expectUserNotFound(response: APIResponse) {
 
   expectStatus(response, STATUS.NOT_FOUND);

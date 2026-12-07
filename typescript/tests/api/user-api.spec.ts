@@ -1,4 +1,4 @@
-// User の API のテスト
+// UserのAPIのテスト
 import { test } from '../../fixtures/apiFixture';
 import { expectSingleUserResponse, expectUserNotFound } from '../../utils/apiAssertions/userAssertions';
 

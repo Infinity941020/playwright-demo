@@ -3,7 +3,8 @@ import { urls } from '../utils/urls';
 import { exactText } from '../utils/regExp';
 
 // カート画面の操作と、画面の表示の確認をまとめる。
-// - 商品ごとの部分（ボタン・価格など）は、商品名でカートの行を探してから、その中で探す
+// - 商品ごとの部分は、商品名でカートの行を探してから、その中で探す
+//   例：ボタン・価格
 // - 画面を開く操作は表示を確かめないので、確かめるときは呼び出す側で表示を確かめる処理も呼ぶ
 export class CartPage {
 
@@ -55,9 +56,9 @@ export class CartPage {
     await this.page.reload();
   }
 
-  // カートの中身を、ブラウザの保存領域に直接書き込む（テストの前提の状態を作るために使う）。
-  // SauceDemo が中で使っている保存名（cart-contents）と形（商品の番号の配列）に頼るため、書き込む処理はここだけに置く。
-  // 保存領域はサイトごとに分かれるため、SauceDemo の画面を開いた状態で呼ぶ
+  // テストの前提の状態を作るために、カートの中身を、ブラウザの保存領域に直接書き込む。
+  // SauceDemoが中で使っている保存名（cart-contents）と形（商品の番号の配列）に頼るため、書き込む処理はここだけに置く。
+  // 保存領域はサイトごとに分かれるため、SauceDemoの画面を開いた状態で呼ぶ
   async setCartContents(productIds: number[]) {
     await this.page.evaluate(
       (value) => localStorage.setItem('cart-contents', value),
@@ -82,7 +83,7 @@ export class CartPage {
   }
 
   // カート画面が表示されていることを確かめる。
-  // 画面の描画を待つため、この画面にしかない Continue Shopping ボタンが見えることも確かめる
+  // 画面の描画を待つため、この画面にしかないContinue Shoppingボタンが見えることも確かめる
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.cart);
@@ -103,7 +104,7 @@ export class CartPage {
     await expect(this.cartItems).toHaveCount(count);
   }
 
-  // すべての行に、数量（1）・商品名・説明・価格・Remove ボタンが表示されていることを確かめる
+  // すべての行に、数量（1）・商品名・説明・価格・Removeボタンが表示されていることを確かめる
   async expectAllItemElementsVisible() {
 
     // 行がまだ表示されていないと、何も確かめずに終わってしまうため、最初の行が表示されるのを待つ

@@ -1,4 +1,4 @@
-"""Checkout Step One画面からの画面遷移のテスト"""
+"""Checkout-Step-One画面からの画面遷移のテスト"""
 
 from collections.abc import Callable
 

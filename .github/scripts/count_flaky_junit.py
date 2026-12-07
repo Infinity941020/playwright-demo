@@ -1,9 +1,9 @@
-"""pytest の結果のファイル（JUnit XML）から、再実行で成功したテスト（flaky）を数え、CI のジョブの出力と要約に書く。
+"""pytestの結果のファイル（JUnit XML）から、再実行で成功したテスト（flaky）を数え、CIのジョブの出力と要約に書く。
 
 使い方：python count_flaky_junit.py <結果のファイル>
-同じテストの記録が2つ以上あり、最後の記録が成功のものを flaky として数える。
-結果のファイルを読めなかったとき・動いたテストが1件もないときは、件数を unknown とする（0件と区別するため）。
-動いたテストは、最後の記録が成功か失敗（failure）のもの（エラーとスキップだけのときは、動いていないとみなす）。
+同じテストの記録が2つ以上あり、最後の記録が成功のものをflakyとして数える。
+0件と区別するため、結果のファイルを読めなかったとき・動いたテストが1件もないときは、件数を「unknown」とする。
+動いたテストは、最後の記録が成功か失敗（failure）のものとする。エラーとスキップだけのときは、動いていないと判定する。
 """
 
 import os
@@ -20,7 +20,7 @@ class UnknownCountError(Exception):
 
 
 def find_flaky(path: Path) -> list[str]:
-    """flaky のテストの名前を返す。件数を決められなければ UnknownCountError を出す。"""
+    """flakyのテストの名前を返す。件数を決められなければUnknownCountErrorを出す。"""
     try:
         root = ET.parse(path).getroot()
     except (OSError, ET.ParseError) as error:

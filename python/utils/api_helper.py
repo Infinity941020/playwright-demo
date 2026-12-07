@@ -1,7 +1,7 @@
-"""API ごとにリクエストを送る。
+"""APIごとにリクエストを送る。
 
 接続先のホストとポートは、テストごとに起動するモックのサーバーに合わせて、通信の部品の作成時に決める。
-送る値に None を渡すと、本文なしで送る（本文がないときの返事を確かめるため）。
+本文がないときの返事を確認するため、送る値にNoneを渡すと、本文なしで送る。
 """
 
 from playwright.sync_api import APIRequestContext, APIResponse
@@ -34,7 +34,7 @@ def execute_checkout_api(request: APIRequestContext, payload: dict | None) -> AP
 
 
 def execute_logout_api(request: APIRequestContext, body: dict | None = None, token: str | None = None) -> APIResponse:
-    """トークンを渡すと Authorization ヘッダーに付け、本文を渡さなければ本文なしで送る。"""
+    """トークンを渡すとAuthorizationヘッダーに付け、本文を渡さなければ本文なしで送る。"""
     return request.post(
         f"{_BASE_PATH}/logout",
         data=body,

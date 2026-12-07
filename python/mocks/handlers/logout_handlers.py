@@ -1,4 +1,4 @@
-"""ログアウトの API。トークンがあり、本文が空のときだけ成功する（JSON として読めない本文も、本文なしとみなす）。"""
+"""ログアウトのAPI。トークンがあり、本文が空のときだけ成功する。"""
 
 import json
 
@@ -13,7 +13,7 @@ def create_logout_handlers() -> list[Handler]:
         if not request.header("Authorization"):
             return MockResponse(401, {"error": _LOGOUT["unauthorized_error"]})
 
-        # JSON として読めない本文は、本文なしとみなす
+        # JSONとして読めない本文は、本文なしとみなす
         try:
             body = request.json()
         except json.JSONDecodeError:

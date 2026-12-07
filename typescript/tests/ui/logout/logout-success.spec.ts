@@ -47,7 +47,7 @@ test.describe('ログアウト', () => {
 
       await logoutFlow.logout();
 
-      // 期待結果の URL と表示を、テストの確認として明示する（ログアウトの操作の中でも確かめている）
+      // ログアウトの操作の中でも確認しているが、期待結果のURLと表示を、テストの確認として明示する
       await expectOnLoginPage(loginFlow);
       await expectLoginInputsEmpty(loginFlow);
       await expectNoLoginError(loginFlow);

@@ -1,4 +1,4 @@
-// Checkout Step One画面からの画面遷移のテスト
+// Checkout-Step-One画面からの画面遷移のテスト
 import { test } from '../../../fixtures/loginFixture';
 import { CheckoutFlow } from '../../../flows/CheckoutFlow';
 import {
@@ -22,7 +22,7 @@ test.describe('Checkout Step One画面からの画面遷移', () => {
     await expectOnCheckoutStepTwoPage(checkoutFlow);
   });
 
-  // Cancel とカートアイコンの2つで、押すものだけを切り替えて、同じ確かめ方をする
+  // Cancelとカートアイコンの2つで、押すものだけを切り替えて、同じ確かめ方をする
   const toCartCases = [
     {
       id: 'TC-CO1-009',

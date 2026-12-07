@@ -1,6 +1,6 @@
 """商品の追加から購入完了までを、1本で通すテスト。
 
-画面ごとのテストは前提の状態をブラウザの保存領域への書き込みや URL での直接表示で作り、
+画面ごとのテストは前提の状態をブラウザの保存領域への書き込みやURLでの直接表示で作り、
 画面と画面のつなぎ目の不具合を見つけられないため、ログイン済みの画面を用意した後は、すべて画面の操作でつなぐ。
 """
 
@@ -35,7 +35,8 @@ class TestPurchaseFlow:
         checkout_flow = CheckoutFlow(logged_page)
 
         # 商品名・商品の番号・価格のどの昇順・降順にもならない並びにして、
-        # 追加した順のまま引き継がれていることを区別できるようにする（商品の番号では 0→4→2）
+        # 追加した順のまま引き継がれていることを区別できるようにする。
+        # 追加する商品の番号は0→4→2
         added_order = [
             PRODUCTS["bike_light"]["name"],
             PRODUCTS["backpack"]["name"],
@@ -67,7 +68,7 @@ class TestPurchaseFlow:
 
         checkout_flow.complete_purchase()
 
-        # バッジがないことは、Finish の後に Checkout Complete画面以外のバッジのない画面へ移っても成り立つため、
-        # 先に Checkout Complete画面であることを確かめる
+        # バッジがないことは、Finishの後にCheckout-Complete画面以外のバッジのない画面へ移っても成り立つため、
+        # 先にCheckout-Complete画面であることを確かめる
         expect_on_checkout_complete_page(checkout_flow)
         expect_badge_count(checkout_flow, 0)

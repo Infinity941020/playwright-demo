@@ -13,7 +13,7 @@ export class LogoutFlow {
   // ログアウトした後に移るログイン画面の表示を確かめるためと、ブラウザの「戻る」を押すために使う
   private readonly loginPage: LoginPage;
 
-  // All Items を押した後に移る、商品一覧画面の表示を確かめるために使う
+  // All Itemsを押した後に移る、商品一覧画面の表示を確かめるために使う
   private readonly inventoryPage: InventoryPage;
 
   constructor(page: Page) {

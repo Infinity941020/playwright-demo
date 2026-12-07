@@ -20,17 +20,17 @@ class InventoryFlow:
         self._cart_page = CartPage(page)
 
     def access_inventory_directly(self) -> None:
-        """商品一覧画面の URL を開く。
+        """商品一覧画面のURLを開く。
 
         ログインしていないときやログアウトした後の確認と、購入した後に商品一覧画面を開くときに使う。
-        ログインしていないと Login画面が出るため、表示は確かめない（表示の確認は、呼び出す側で別に行う）。
+        ログインしていないとLogin画面が出るため、表示は確認しない。表示の確認は、呼び出す側で別に行う。
         """
         self._inventory_page.goto()
 
     def access_product_detail_directly(self, product_id: int) -> None:
-        """商品詳細画面の URL を開く。
+        """商品詳細画面のURLを開く。
 
-        ログアウトした後の確認に使う。ログインしていないと Login画面が出るため、表示は確かめない。
+        ログアウトした後の確認に使う。ログインしていないとLogin画面が出るため、表示は確かめない。
         """
         self._inventory_page.goto_product_detail(product_id)
 
@@ -76,11 +76,11 @@ class InventoryFlow:
         self._inventory_page.expect_selected_sort(option_label)
 
     def expect_remove_button_shown(self, product_name: str) -> None:
-        """渡した商品のボタンが Remove と表示されていることを確かめる（カートに追加済みの状態）。"""
+        """渡した商品のボタンがRemoveと表示されていることを確かめる（カートに追加済みの状態）。"""
         self._inventory_page.expect_remove_button(product_name)
 
     def expect_add_to_cart_button_shown(self, product_name: str) -> None:
-        """渡した商品のボタンが Add to cart と表示されていることを確かめる（カートに追加していない状態）。"""
+        """渡した商品のボタンがAdd to cartと表示されていることを確かめる（カートに追加していない状態）。"""
         self._inventory_page.expect_add_to_cart_button(product_name)
 
     def expect_badge_count(self, count: int) -> None:

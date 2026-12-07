@@ -1,4 +1,4 @@
-"""Checkout の API のテスト"""
+"""CheckoutのAPIのテスト"""
 
 import pytest
 from playwright.sync_api import APIRequestContext
@@ -15,7 +15,7 @@ _INVALID_PAYLOAD_MESSAGE = "invalid payload"
 
 
 class TestCheckoutApi:
-    """Checkout の API を確かめる。"""
+    """CheckoutのAPIを確かめる。"""
 
     def test_checkout_success(self, api_request_context: APIRequestContext) -> None:
         """TC-API-CHECKOUT-001: 正しい内容で購入すると、送った内容が返ること。"""
@@ -42,7 +42,7 @@ class TestCheckoutApi:
     )
     def test_checkout_bad_request(self, api_request_context: APIRequestContext, payload: dict | None) -> None:
         """TC-API-CHECKOUT-002〜005: 必須項目のどれかがない、または本文がないと、400 とエラーが返ること。"""
-        # 送る値が None のときは、本文なしで送る
+        # 送る値がNoneのときは、本文なしで送る
         response = execute_checkout_api(api_request_context, payload)
 
         expect_checkout_bad_request(response, _INVALID_PAYLOAD_MESSAGE)

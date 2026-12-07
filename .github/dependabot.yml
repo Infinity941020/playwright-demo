@@ -1,6 +1,6 @@
 # 依存の更新を、週に1回、プルリクエストで知らせる。
 # 小さな更新（マイナー・パッチ）は種類ごとに1つのプルリクエストにまとめ、メジャーは1つずつ別のプルリクエストにする。
-# npm と pip のまとめだけを、CI が成功したら自動マージのワークフローがマージする。
+# npmとpipのまとめだけを、CIが成功したら自動マージのワークフローがマージする。
 # マイナー・パッチの更新は、プルリクエスト作成時に「〜-minor-patch」という名称でまとめられる。
 # 自動マージ判定時、未マージのプルリクエストの週次通知時、CI結果通知判定時にも使用される。
 # 名称変更時は「-minor-patch」で検索し、使用箇所すべてを修正する。
@@ -29,7 +29,7 @@ updates:
       prefix: chore
     ignore:
       - dependency-name: "@playwright/test"
-      # 間接の依存として上げる更新でも、上げないため
+      # 間接の依存として上げる更新も、対象外とする
       - dependency-name: playwright
       - dependency-name: playwright-core
     groups:
@@ -54,10 +54,10 @@ updates:
     groups:
       pip-minor-patch:
         update-types: [ minor, patch ]
-        # 0.x の間は、マイナーの更新でも規則や整形が変わるため、まとめに入れず、人が見る
+        # 0.xの間は、マイナーの更新でも規則や整形が変わるため、まとめに入れず、人が見る
         exclude-patterns: [ "ruff" ]
 
-  # Actions のまとめは、ワークフローのファイルを書き換えるため、自動ではマージせず、人がマージする
+  # Actionsのまとめは、ワークフローのファイルを書き換えるため、自動ではマージせず、人がマージする
   - package-ecosystem: github-actions
     directory: /
     schedule:

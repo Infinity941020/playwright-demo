@@ -1,4 +1,4 @@
-"""Logout の API のテスト"""
+"""LogoutのAPIのテスト"""
 
 from playwright.sync_api import APIRequestContext
 
@@ -9,12 +9,12 @@ from utils.api_assertions.logout_assertions import (
 )
 from utils.api_helper import execute_logout_api
 
-# Authorization ヘッダーに付ける値（モックは、ヘッダーがあるかどうかだけで判断する）
+# Authorizationヘッダーに付ける値。モックは、ヘッダーがあるかどうかだけで判定する
 _TOKEN = "Bearer mock-token"
 
 
 class TestLogoutApi:
-    """Logout の API を確かめる。"""
+    """LogoutのAPIを確かめる。"""
 
     def test_logout_success(self, api_request_context: APIRequestContext) -> None:
         """TC-API-LOGOUT-001: トークンがあり本文が空なら、ログアウトできること。"""

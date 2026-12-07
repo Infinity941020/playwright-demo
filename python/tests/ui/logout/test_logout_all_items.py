@@ -1,7 +1,7 @@
-"""左上のメニューの All Items のテスト。
+"""左上のメニューのAll Itemsのテスト。
 
-メニューが閉じたことを確かめる前に、開いたことを確かめる
-（開かなかったときにも、閉じていると判定されて成功してしまうため）。
+開かなかったときにも、閉じていると判定されて成功してしまうため、
+メニューが閉じたことを確認する前に、開いたことを確認する。
 """
 
 from playwright.sync_api import Page
@@ -15,7 +15,7 @@ from utils.ui_assertions.logout_assertions import expect_menu_closed, expect_on_
 
 
 class TestLogoutAllItems:
-    """All Items の動作を確かめる。"""
+    """All Itemsの動作を確かめる。"""
 
     def test_all_items_from_cart(self, logged_page: Page) -> None:
         """TC-LOGOUT-010: Cart画面で All Items を押すと、Products画面へ遷移し、カートが変わらないこと。"""

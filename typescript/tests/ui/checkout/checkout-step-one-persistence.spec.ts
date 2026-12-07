@@ -1,4 +1,4 @@
-// Checkout Step One画面で、入力値が保たれること・消えることのテスト
+// Checkout-Step-One画面で、入力値が保たれること・消えることのテスト
 import { test } from '../../../fixtures/loginFixture';
 import { CheckoutFlow } from '../../../flows/CheckoutFlow';
 import {

@@ -10,7 +10,8 @@ import { products } from '../../../data/products';
 // URLの定義の誤りに気付けるように、期待値のパスはURLの定義から作らず直接入力する
 const inventoryNotLoggedInMessage = messages.login.notLoggedIn.replace('{path}', '/inventory.html');
 
-// エラーの文言には、商品の番号（?id=4）は含まれない
+// エラーの文言には、商品の番号は含まれない
+// 例：?id=4
 const productDetailNotLoggedInMessage = messages.login.notLoggedIn.replace('{path}', '/inventory-item.html');
 
 test.describe('ログアウトした後のアクセス', () => {

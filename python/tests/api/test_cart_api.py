@@ -1,4 +1,4 @@
-"""Cart の API のテスト"""
+"""CartのAPIのテスト"""
 
 import pytest
 from playwright.sync_api import APIRequestContext
@@ -21,7 +21,7 @@ _INVALID_PAYLOAD_MESSAGE = "invalid payload"
 
 
 class TestCartApi:
-    """Cart の API を確かめる。"""
+    """CartのAPIを確かめる。"""
 
     def test_add_cart(self, api_request_context: APIRequestContext) -> None:
         """TC-API-CART-001: カートに追加すると、送った内容で行が作られること。"""
@@ -38,7 +38,7 @@ class TestCartApi:
     )
     def test_add_cart_bad_request(self, api_request_context: APIRequestContext, payload: dict | None) -> None:
         """TC-API-CART-002/003: productId がない、または本文がないと、400 とエラーが返ること。"""
-        # 送る値が None のときは、本文なしで送る
+        # 送る値がNoneのときは、本文なしで送る
         response = execute_add_cart_api(api_request_context, payload)
 
         expect_cart_bad_request(response, _INVALID_PAYLOAD_MESSAGE)

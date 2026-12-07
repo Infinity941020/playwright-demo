@@ -1,7 +1,7 @@
 import { APIResponse, expect } from '@playwright/test';
 import { expectStatus } from './commonAssertions';
 
-// Cart の API の返事を確かめる
+// CartのAPIの返事を確かめる
 
 const STATUS = {
   OK: 200,
@@ -9,7 +9,7 @@ const STATUS = {
   BAD_REQUEST: 400,
 } as const;
 
-// カートに追加できたこと（201、id が整数、productId・quantity が期待値と同じ）
+// カートに追加できたこと（201、idが整数、productId・quantityが期待値と同じ）
 export async function expectAddCartSuccess(response: APIResponse, productId: number, quantity: number) {
 
   expectStatus(response, STATUS.CREATED);
@@ -32,7 +32,8 @@ export async function expectCartBadRequest(response: APIResponse, error: string)
 }
 
 // カートの一覧を取得できたこと（200、行の数と、各行の指定した項目の値が期待値と同じ）。
-// 期待値の各行には、確かめたい項目だけを書く（例：{ productId: 1 }）。行は追加した順に並ぶ
+// 期待値の各行には、確認したい項目だけを書く。行は追加した順に並ぶ
+// 例：{ productId: 1 }
 export async function expectGetCartListSuccess(
   response: APIResponse,
   expectedItems: readonly Record<string, unknown>[],
@@ -53,7 +54,7 @@ export async function expectGetCartListSuccess(
   });
 }
 
-// カートから削除できたこと（200、success が true）
+// カートから削除できたこと（200、successがtrue）
 export async function expectDeleteCartSuccess(response: APIResponse) {
 
   expectStatus(response, STATUS.OK);

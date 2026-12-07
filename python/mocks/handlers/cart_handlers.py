@@ -1,6 +1,6 @@
-"""カートの API（一覧・追加・削除）。
+"""カートのAPI（一覧・追加・削除）。
 
-カートの中身と id の連番は、ハンドラーを作るたびに新しく作る。
+カートの中身とidの連番は、ハンドラーを作るたびに新しく作る。
 サーバーはテストごとに新しく立てるため、状態はテストをまたがない。
 """
 
@@ -24,7 +24,7 @@ def create_cart_handlers() -> list[Handler]:
         if body is None:
             return MockResponse(400, {"error": _INVALID_PAYLOAD_ERROR})
 
-        # productId が指定されていないときは 400 を返す
+        # productIdが指定されていないときは400を返す
         # productIdが「0」になった場合も、「値なし」と判定して、「400」を返す
         if not isinstance(body, dict) or not body.get("productId"):
             return MockResponse(400, {"error": _INVALID_PAYLOAD_ERROR})
@@ -32,7 +32,7 @@ def create_cart_handlers() -> list[Handler]:
         item = {
             "id": next_id,
             "productId": body["productId"],
-            # quantity が指定されていなければ 1 にする（null も指定なしとみなす）
+            # quantityが指定されていなければ「1」にする。「null」も指定なしと判定する
             "quantity": body["quantity"] if body.get("quantity") is not None else 1,
         }
         next_id += 1

@@ -1,6 +1,6 @@
 import type { APIRequestContext, APIResponse } from '@playwright/test';
 
-// API ごとにリクエストを送る。
+// APIごとにリクエストを送る。
 // 接続先のホストとポートは、テストごとに起動するモックのサーバーに合わせて、通信の部品の作成時に決める。
 const BASE_PATH = '/api';
 
@@ -15,7 +15,7 @@ export function executeGetUserApi(request: APIRequestContext, userId: number): P
   return request.get(`${BASE_PATH}/users/${userId}`);
 }
 
-// 本文に null を渡すと、本文なしで送る（本文がないときの返事を確かめるため）
+// 本文がないときの返事を確認するため、本文に「null」を渡すと、本文なしで送る
 export function executeAddCartApi(request: APIRequestContext, payload: ApiPayload | null): Promise<APIResponse> {
   return request.post(`${BASE_PATH}/cart`, { data: payload ?? undefined });
 }
@@ -28,12 +28,12 @@ export function executeDeleteCartApi(request: APIRequestContext, cartId: number)
   return request.delete(`${BASE_PATH}/cart/${cartId}`);
 }
 
-// 本文に null を渡すと、本文なしで送る（本文がないときの返事を確かめるため）
+// 本文がないときの返事を確認するため、本文に「null」を渡すと、本文なしで送る
 export function executeCheckoutApi(request: APIRequestContext, payload: ApiPayload | null): Promise<APIResponse> {
   return request.post(`${BASE_PATH}/checkout`, { data: payload ?? undefined });
 }
 
-// ログアウトで送るもの。トークンを渡すと Authorization ヘッダーに付け、本文を渡さなければ本文なしで送る
+// ログアウトで送るもの。トークンを渡すとAuthorizationヘッダーに付け、本文を渡さなければ本文なしで送る
 export type LogoutPayload = {
   body?: ApiPayload;
   token?: string;

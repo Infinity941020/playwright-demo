@@ -1,4 +1,4 @@
-// Checkout Step Two画面の小計・税・合計のテスト。
+// Checkout-Step-Two画面の小計・税・合計のテスト。
 // 商品選択時の小計・税・合計値の誤りに気付けるように、期待値の金額は計算せず直接入力する
 import { test } from '../../../fixtures/loginFixture';
 import { CheckoutFlow } from '../../../flows/CheckoutFlow';

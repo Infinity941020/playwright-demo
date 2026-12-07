@@ -1,4 +1,4 @@
-// Checkout Complete画面からの画面遷移のテスト
+// Checkout-Complete画面からの画面遷移のテスト
 import { test } from '../../../fixtures/loginFixture';
 import { CheckoutFlow } from '../../../flows/CheckoutFlow';
 import {

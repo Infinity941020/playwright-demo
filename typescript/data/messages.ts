@@ -25,11 +25,12 @@ export const messages: {
     credentialsMismatch: sharedMessages.login.credentials_mismatch,
     lockedOut: sharedMessages.login.locked_out,
 
-    // ログインせずに画面を開いたときの文言。{path} の部分に、開いた画面のパス（例：/inventory.html）を入れて使う
+    // ログインせずに画面を開いたときの文言。{path}の部分に、開いた画面のパスを入れて使う。
+    // 例：/inventory.html
     notLoggedIn: sharedMessages.login.not_logged_in,
   },
 
-  // Checkout Step One画面で、入力が足りないときの文言
+  // Checkout-Step-One画面で、入力が足りないときの文言
   checkout: {
     firstNameRequired: sharedMessages.checkout.first_name_required,
     lastNameRequired: sharedMessages.checkout.last_name_required,

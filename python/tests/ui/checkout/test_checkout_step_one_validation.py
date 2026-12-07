@@ -1,4 +1,4 @@
-"""Checkout Step One画面の入力チェックのテスト"""
+"""Checkout-Step-One画面の入力チェックのテスト"""
 
 import pytest
 from playwright.sync_api import Page

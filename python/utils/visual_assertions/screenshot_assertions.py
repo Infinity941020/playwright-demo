@@ -1,12 +1,12 @@
 """画面の見た目を、基準画像と比べて確かめる。
 
-- 両版で共通の1組の基準画像を使う
+- 1組の基準画像だけを使い、どの環境でもそれと比べる
 - 画面の表示の確認は、呼び出す側（前提を作る部品）で済ませておく
 - 撮る前に、フォントと、ページの中の画像の要素（背景として描く絵は含まない）の読み込みが終わるのを待つ。
   画面によっては、見出しが出た後も画像の読み込みが続くため
-- 固定の時間の待ちは使わない（環境によって足りなかったり無駄だったりするため）
+- 環境によって足りなかったり無駄だったりするため、固定の時間の待機は使わない
 - 失敗したときは、画像をファイルに保存する
-- pytest に --update-snapshots を付けたときは、比べずに撮って基準画像の場所に書き、成功にする。
+- pytestに--update-snapshotsを付けたときは、比べずに撮って基準画像の場所に書き、成功にする。
   撮る前の待ちと塗りつぶしは、比べるときと同じ
 """
 
@@ -26,7 +26,7 @@ RESULT_DIR = _PYTHON_ROOT / "test-results" / "visual"
 _VIEWPORT = {"width": 1280, "height": 720}
 
 # 画面の下の帯の著作権の文（「© 〈年〉 Sauce Labs. …」）を、ピンク（#FF00FF）で塗りつぶして撮る。
-# 年はブラウザの時計で決まり、年が変わると画像が変わるため。年だけの要素はないので、文の全体を隠す
+# 年はブラウザの時計で決まり、年が変わると画像が変わるため、塗りつぶす。年だけの要素はないので、文の全体を隠す
 _FOOTER_COPY_SELECTOR = '[data-test="footer-copy"]'
 _MASK_COLOR = "#FF00FF"
 
@@ -34,7 +34,7 @@ _update_snapshots = False
 
 
 def set_update_snapshots(enabled: bool) -> None:
-    """撮影のオプション（--update-snapshots）を指定したかを受け取る。pytest の設定を読み込むときに呼ぶ。"""
+    """撮影のオプション（--update-snapshots）を指定したかを受け取る。pytestの設定を読み込むときに呼ぶ。"""
     global _update_snapshots
     _update_snapshots = enabled
 
@@ -42,7 +42,8 @@ def set_update_snapshots(enabled: bool) -> None:
 def expect_screenshot_matches(page: Page, snapshot_name: str, max_diff_ratio: float) -> None:
     """表示している範囲を撮り、基準画像と違う画素の割合が上限以下であることを確かめる。
 
-    基準画像のファイル名（例：〈画面の名前〉.png）と、違う画素の割合の上限（例：0.01 = 1%）を受け取る。
+    基準画像のファイル名と、違う画素の割合の上限を受け取る。
+    例：〈画面の名前〉.png、0.01 = 1%
     """
     name = Path(snapshot_name).stem
     actual = _take_screenshot(page)

@@ -7,8 +7,8 @@ type CartItem = {
   quantity: unknown;
 };
 
-// カートの API（一覧・追加・削除）。
-// カートの中身と id の連番は、この関数を呼ぶたびに新しく作る。
+// カートのAPI（一覧・追加・削除）。
+// カートの中身とidの連番は、この関数を呼ぶたびに新しく作る。
 // サーバーはテストごとに新しく立てるため、状態はテストをまたがない
 export function createCartHandlers(): Handler[] {
 
@@ -36,7 +36,7 @@ export function createCartHandlers(): Handler[] {
       id: nextId,
       productId: body.productId,
 
-      // 指定されていないとき（null も含む）は 1 にする
+      // 指定されていないときは「1」にする。「null」も指定なしと判定する
       quantity: body.quantity !== undefined && body.quantity !== null ? body.quantity : 1,
     };
 

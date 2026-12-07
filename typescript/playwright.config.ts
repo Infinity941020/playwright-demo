@@ -4,7 +4,7 @@ import { EXPECT_TIMEOUT_MS, TEST_TIMEOUT_MS } from './utils/timeouts';
 const isCI = !!process.env.CI;
 
 // テストの実行のしかた（テストの種類ごとのブラウザ、並列の数、再実行、制限時間、記録の残し方）を、
-// CI と手元のそれぞれについて決める
+// CIと手元のそれぞれについて決める
 
 export default defineConfig({
 
@@ -21,12 +21,11 @@ export default defineConfig({
   },
 
 
-  // 両版で共通の1組の基準画像だけを使い、どの環境でもそれと比べる。
-  // そのため、ファイル名に OS やブラウザの名前を付けない
+  // 1組の基準画像だけを使い、どの環境でもそれと比べるため、ファイル名にOSやブラウザの名前を付けない
   snapshotPathTemplate:
     '{testDir}/../../shared/visual/{arg}{ext}',
 
-  // CI では基準画像を書き換えない（基準画像は、撮影用の実行で撮り、プルリクエストで入れるため）
+  // 基準画像は、撮影用の実行で撮り、プルリクエストで入れるため、CIでは基準画像を書き換えない
   updateSnapshots: isCI ? 'none' : 'default',
 
 
@@ -47,15 +46,15 @@ export default defineConfig({
 
     screenshot: 'off',
 
+    // すべて残すと、実行が遅くなるおそれがあるため、
     // 失敗したテストの記録（トレース）と録画だけを残し、成功したテストの分は残さない
-    // （すべて残すと、実行が遅くなるおそれがあるため）
     trace: 'retain-on-failure',
     video: 'retain-on-failure',
 
   },
 
 
-  // CI では、再実行で成功したテスト（flaky）を数えるため、結果を JSON でも残す
+  // CIでは、再実行で成功したテスト（flaky）を数えるため、結果をJSONでも残す
   reporter: isCI
     ? [
         ['github'],

@@ -1,7 +1,7 @@
 import { type Handler, type MockRequest, type MockResponse, toNumber } from '../handlerTypes';
 import { mockData } from '../mockData';
 
-// ユーザーの情報を返す API。登録しているユーザーは1人だけで、それ以外の id は存在しないユーザーとして 404 を返す
+// ユーザーの情報を返すAPI。登録しているユーザーは1人だけで、それ以外のidは存在しないユーザーとして404を返す
 export function createUserHandlers(): Handler[] {
 
   function getUser(request: MockRequest): MockResponse {

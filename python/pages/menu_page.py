@@ -1,7 +1,7 @@
 """左上のメニューの操作と、メニューの開閉・項目の確認をまとめる。
 
-URL で開いた直後は、メニューが閉じる動きが終わるまで、閉じている項目も表示されていると判定されるため、
-開閉はメニュー領域の aria-hidden 属性で判定する。
+URLで開いた直後は、メニューが閉じる動きが終わるまで、閉じている項目も表示されていると判定されるため、
+開閉はメニュー領域のaria-hidden属性で判定する。
 """
 
 from playwright.sync_api import Locator, Page, expect
@@ -10,13 +10,13 @@ from playwright.sync_api import Locator, Page, expect
 class MenuPage:
     def __init__(self, page: Page) -> None:
         self.page: Page = page
-        # 開くボタンと閉じるボタンには data-test 属性がないため、id 属性で探す
+        # 開くボタンと閉じるボタンにはdata-test属性がないため、id属性で探す
         self.menu_button: Locator = page.locator("#react-burger-menu-btn")
         self.close_button: Locator = page.locator("#react-burger-cross-btn")
-        # メニュー領域には id 属性も data-test 属性もないため、class 属性の値で探す
+        # メニュー領域にはid属性もdata-test属性もないため、class属性の値で探す
         self.menu_area: Locator = page.locator(".bm-menu-wrap")
-        # Dynamic Catalog を開くと出る子の項目を含めないように、
-        # data-test 属性の値が「-sidebar-link」で終わる項目だけを探す
+        # Dynamic Catalogを開くと出る子の項目を含めないように、
+        # data-test属性の値が「-sidebar-link」で終わる項目だけを探す
         self.menu_items: Locator = page.locator('[data-test$="-sidebar-link"]')
         self.all_items_link: Locator = page.locator('[data-test="inventory-sidebar-link"]')
         self.logout_link: Locator = page.locator('[data-test="logout-sidebar-link"]')
@@ -43,9 +43,9 @@ class MenuPage:
         self.logout_link.click()
 
     def expect_menu_opened(self) -> None:
-        """メニューが開いていることを、aria-hidden 属性と最初の項目の表示の両方で確かめる。
+        """メニューが開いていることを、aria-hidden属性と最初の項目の表示の両方で確かめる。
 
-        開いた扱い（aria-hidden 属性が false）でも、項目が隠れたままのことがあるため。
+        aria-hidden属性が「false」で開いた判定でも、項目が隠れたままのことがあるため。
         """
         expect(self.menu_area).to_have_attribute("aria-hidden", "false")
         expect(

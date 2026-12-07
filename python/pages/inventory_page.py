@@ -1,9 +1,9 @@
 """商品一覧画面の操作と、画面の表示の確認をまとめる。
 
-- 商品ごとの部分（ボタン・価格など）は、商品名で商品のカードを探してから、その中で探す
-  （並び順や位置に頼らずに商品を決めるため）
-- 画面を開く操作は、表示までは確かめない（ログインしていないときに開くと、その画面ではなく Login画面が出るため）。
-  表示の確認は、呼び出す側で別に行う
+- 並び順や位置に頼らずに商品を決めるため、商品ごとの部分は、商品名で商品のカードを探してから、その中で探す。
+  例：ボタン・価格
+- ログインしていないときに開くと、その画面ではなくLogin画面が出るため、
+  画面を開く操作は、表示までは確認しない。表示の確認は、呼び出す側で別に行う
 """
 
 import re
@@ -69,7 +69,7 @@ class InventoryPage:
         expect(self.inventory_items).to_have_count(count)
 
     def expect_all_product_elements_visible(self) -> None:
-        """すべての商品に、画像・商品名・説明・価格・Add to cart ボタンが表示されていることを確かめる。"""
+        """すべての商品に、画像・商品名・説明・価格・Add to cartボタンが表示されていることを確かめる。"""
         expect(self.inventory_items.first).to_be_visible()
         for item in self.inventory_items.all():
             expect(item.locator('img[data-test$="-img"]')).to_be_visible()
@@ -99,5 +99,5 @@ class InventoryPage:
         expect(self._remove_button(product_name)).to_be_visible()
 
     def expect_on_product_detail_page(self, product_id: int) -> None:
-        """商品詳細画面へ移ったことを確かめる（画面の中身は確かめない）。"""
+        """商品詳細画面へ移ったことを確認する。画面の中身は確認しない。"""
         expect(self.page).to_have_url(f"{URLS['inventory_item']}?id={product_id}")

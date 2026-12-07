@@ -1,6 +1,6 @@
 """ログアウトした後に、ログインが必要な画面へ戻れないことのテスト。
 
-ログアウトした直後も Login画面のため、画面の確認より先に、戻された後に出るエラーの文言を確かめる。
+ログアウトした直後もLogin画面のため、画面の確認より先に、戻された後に出るエラーの文言を確かめる。
 """
 
 from collections.abc import Callable
@@ -16,7 +16,8 @@ from flows.logout_flow import LogoutFlow
 from utils.ui_assertions.login_assertions import expect_login_error_message, expect_on_login_page
 
 _INVENTORY_NOT_LOGGED_IN_MESSAGE = MESSAGES["login"]["not_logged_in"].format(path="/inventory.html")
-# エラーの文言には、商品の番号（?id=4）は含まれない
+# エラーの文言には、商品の番号は含まれない
+# 例：?id=4
 _PRODUCT_DETAIL_NOT_LOGGED_IN_MESSAGE = MESSAGES["login"]["not_logged_in"].format(path="/inventory-item.html")
 
 

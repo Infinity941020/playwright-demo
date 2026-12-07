@@ -1,4 +1,4 @@
-"""Checkout Step Two画面の表示のテスト"""
+"""Checkout-Step-Two画面の表示のテスト"""
 
 from playwright.sync_api import Page
 
@@ -14,7 +14,7 @@ from utils.ui_assertions.checkout_assertions import (
 
 
 class TestCheckoutStepTwoDisplay:
-    """Checkout Step Two画面の表示を確かめる。"""
+    """Checkout-Step-Two画面の表示を確かめる。"""
 
     def test_page_displayed_as_spec(self, logged_page: Page) -> None:
         """TC-CO2-001: 画面が仕様どおりに表示されること。"""

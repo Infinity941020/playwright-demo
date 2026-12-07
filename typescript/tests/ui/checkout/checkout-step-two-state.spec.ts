@@ -1,4 +1,4 @@
-// Checkout Step Two画面で Finish・Cancel・再読み込みをした後の状態のテスト
+// Checkout-Step-Two画面でFinish・Cancel・再読み込みをした後の状態のテスト
 import { test } from '../../../fixtures/loginFixture';
 import { CheckoutFlow } from '../../../flows/CheckoutFlow';
 import { InventoryFlow } from '../../../flows/InventoryFlow';
@@ -30,11 +30,11 @@ test.describe('Checkout Step Two画面の状態', () => {
     await checkoutFlow.completePurchase();
 
     // 要素がないことの確認は、画面の切り替わりの途中で一瞬バッジがないときにも成功してしまうため、
-    // 先に Complete画面であることを確かめる
+    // 先にComplete画面であることを確かめる
     await expectOnCheckoutCompletePage(checkoutFlow);
     await expectBadgeCount(checkoutFlow, 0);
 
-    // Complete画面での操作は Complete画面のテストで確かめるため、ここでは使わずに URL で開く
+    // Complete画面での操作はComplete画面のテストで確かめるため、ここでは使わずにURLで開く
     await inventoryFlow.accessInventoryDirectly();
 
     // 失敗したときに、画面が開けなかったのか、ボタンの表示が戻っていないのかを区別できるように、

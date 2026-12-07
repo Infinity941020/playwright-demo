@@ -1,4 +1,4 @@
-"""User の API のテスト"""
+"""UserのAPIのテスト"""
 
 from playwright.sync_api import APIRequestContext
 
@@ -16,7 +16,7 @@ _EXPECTED_USER = {
 
 
 class TestUserApi:
-    """User の API を確かめる。"""
+    """UserのAPIを確かめる。"""
 
     def test_get_existing_user(self, api_request_context: APIRequestContext) -> None:
         """TC-API-USER-001: 存在するユーザーの情報が返ること。"""

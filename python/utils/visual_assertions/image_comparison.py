@@ -1,14 +1,14 @@
 """画面の画像を、基準画像と比べる。
 
 違う画素の割合を求め、違う画素を目立つ色にした画像（差分の画像）を作る。
-Python 用の Playwright には、画面を基準画像と比べる機能がないため、Pillow で作る。
+Python用のPlaywrightには、画面を基準画像と比べる機能がないため、Pillowで作る。
 """
 
 from dataclasses import dataclass
 
 from PIL import Image, ImageChops
 
-# 色の差がこの閾値（0〜255 の 51）を超えた画素を、違う画素とする。
+# 色の差がこの閾値（0〜255の51）を超えた画素を、違う画素とする。
 # 色の差は、赤・緑・青の差の最大値で測る
 PIXEL_THRESHOLD = 51
 
@@ -20,7 +20,7 @@ _DIFF_COLOR = (255, 0, 0)
 class ComparisonResult:
     """比べた結果。
 
-    大きさが違うときは、違う画素の割合を 1.0 とし、差分の画像は作らない。
+    大きさが違うときは、違う画素の割合を1.0とし、差分の画像は作らない。
     """
 
     sizes_match: bool
@@ -40,7 +40,7 @@ def compare_images(expected: Image.Image, actual: Image.Image) -> ComparisonResu
     red, green, blue = ImageChops.difference(expected_rgb, actual_rgb).split()
     max_channel_diff = ImageChops.lighter(ImageChops.lighter(red, green), blue)
 
-    # 違う画素を 255、それ以外を 0 にした画像を作る
+    # 違う画素を255、それ以外を0にした画像を作る
     diff_mask = max_channel_diff.point(lambda value: 255 if value > PIXEL_THRESHOLD else 0)
     diff_pixel_count = diff_mask.histogram()[255]
 

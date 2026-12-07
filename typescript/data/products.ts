@@ -42,7 +42,7 @@ export const productsInDisplayOrder: readonly Product[] = [
   products.redTShirt,
 ];
 
-// ソートの選択肢（画面に表示される文言）
+// 画面に表示されるソートの選択肢の文言
 export const sortOptions: {
   readonly nameAsc: string;
   readonly nameDesc: string;

@@ -10,7 +10,7 @@ import { products } from '../../../data/products';
 
 test.describe('カート画面からの画面遷移', () => {
 
-  // Continue Shopping と Checkout の2つのボタンで、押すボタンと移る先の画面だけを切り替えて、同じ確かめ方をする
+  // Continue ShoppingとCheckoutの2つのボタンで、押すボタンと移る先の画面だけを切り替えて、同じ確かめ方をする
   const buttonCases = [
     {
       id: 'TC-CART-006',

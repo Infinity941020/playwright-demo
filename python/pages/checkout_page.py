@@ -1,9 +1,9 @@
-"""Checkout の3つの画面（Step One・Step Two・Complete）の操作と、画面の表示の確認をまとめる。
+"""Checkoutの3つの画面（Step-One・Step-Two・Complete）の操作と、画面の表示の確認をまとめる。
 
-- クラスは画面ごとに分ける（ほかの画面と同じく、1画面1クラスにするため）
-- 商品ごとの部分は、商品名で商品の行を探してから、その中で探す（並び順や位置に頼らずに商品を決めるため）
-- 画面を開く操作は、表示までは確かめない（ログインしていないときに開くと、その画面ではなく Login画面が出るため）。
-  表示の確認は、呼び出す側で別に行う
+- ほかの画面と同じく1画面1クラスにするため、クラスは画面ごとに分ける
+- 並び順や位置に頼らずに商品を決めるため、商品ごとの部分は、商品名で商品の行を探してから、その中で探す
+- ログインしていないときに開くと、その画面ではなくLogin画面が出るため、
+  画面を開く操作は、表示までは確認しない。表示の確認は、呼び出す側で別に行う
 """
 
 import re
@@ -32,15 +32,15 @@ class CheckoutStepOnePage:
         self.page.reload()
 
     def fill_info(self, first_name: str, last_name: str, postal_code: str) -> None:
-        """購入者情報を入力する（空文字を渡すと、その欄は空になる）。"""
+        """購入者情報を入力する。空文字を渡すと、その欄は空になる。"""
         self.first_name_input.fill(first_name)
         self.last_name_input.fill(last_name)
         self.postal_code_input.fill(postal_code)
 
     def click_continue(self) -> None:
-        """Continue を押す。
+        """Continueを押す。
 
-        入力欄で Enter キーを押すと Continue ではなく Cancel が動くため、必ずボタンを押す。
+        入力欄でEnterキーを押すとContinueではなくCancelが動くため、必ずボタンを押す。
         """
         self.continue_button.click()
 
@@ -51,7 +51,7 @@ class CheckoutStepOnePage:
         self.error_close_button.click()
 
     def expect_on_page(self) -> None:
-        """Checkout Step One画面が表示されていることを確かめる。"""
+        """Checkout-Step-One画面が表示されていることを確かめる。"""
         expect(self.page).to_have_url(URLS["checkout_step_one"])
         expect(self.continue_button).to_be_visible()
 
@@ -122,7 +122,7 @@ class CheckoutStepTwoPage:
         self._item(product_name).locator('[data-test="inventory-item-name"]').click()
 
     def expect_on_page(self) -> None:
-        """Checkout Step Two画面が表示されていることを確かめる。"""
+        """Checkout-Step-Two画面が表示されていることを確かめる。"""
         expect(self.page).to_have_url(URLS["checkout_step_two"])
         expect(self.finish_button).to_be_visible()
 
@@ -188,7 +188,7 @@ class CheckoutCompletePage:
         self.back_home_button.click()
 
     def expect_on_page(self) -> None:
-        """Checkout Complete画面が表示されていることを確かめる。"""
+        """Checkout-Complete画面が表示されていることを確かめる。"""
         expect(self.page).to_have_url(URLS["complete"])
         expect(self.back_home_button).to_be_visible()
 

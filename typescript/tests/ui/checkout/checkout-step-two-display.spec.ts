@@ -1,4 +1,4 @@
-// Checkout Step Two画面の表示のテスト
+// Checkout-Step-Two画面の表示のテスト
 import { test } from '../../../fixtures/loginFixture';
 import { CheckoutFlow } from '../../../flows/CheckoutFlow';
 import {

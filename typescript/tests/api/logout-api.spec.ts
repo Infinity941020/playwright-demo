@@ -1,4 +1,4 @@
-// Logout の API のテスト
+// LogoutのAPIのテスト
 import { test } from '../../fixtures/apiFixture';
 import {
   expectLogoutBadRequest,
@@ -6,7 +6,7 @@ import {
   expectLogoutUnauthorized,
 } from '../../utils/apiAssertions/logoutAssertions';
 
-// Authorization ヘッダーの値（モックはヘッダーの有無だけを見る）
+// Authorizationヘッダーの値。モックはヘッダーの有無だけで判定する
 const TOKEN = 'Bearer mock-token';
 
 test.describe('Logout API', () => {

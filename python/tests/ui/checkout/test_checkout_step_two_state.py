@@ -1,4 +1,4 @@
-"""Checkout Step Two画面で Finish・Cancel・再読み込みをした後の状態のテスト"""
+"""Checkout-Step-Two画面でFinish・Cancel・再読み込みをした後の状態のテスト"""
 
 from playwright.sync_api import Page
 
@@ -33,12 +33,12 @@ class TestCheckoutStepTwoState:
         checkout_flow.open_step_two_with([backpack, bike_light], CHECKOUT_DATA)
 
         checkout_flow.complete_purchase()
-        # バッジがないことは、バッジのないほかの画面でも成り立つため、先に Complete画面であることを確かめる
+        # バッジがないことは、バッジのないほかの画面でも成り立つため、先にComplete画面であることを確かめる
         expect_on_checkout_complete_page(checkout_flow)
 
         expect_badge_count(checkout_flow, 0)
 
-        # Complete画面での操作は Complete画面のテストで確かめるため、ここでは使わずに、Products画面を URL で開く
+        # Complete画面での操作はComplete画面のテストで確かめるため、ここでは使わずに、Products画面をURLで開く
         inventory_flow.access_inventory_directly()
         expect_on_inventory_page(checkout_flow)
 

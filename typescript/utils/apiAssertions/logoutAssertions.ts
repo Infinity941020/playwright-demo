@@ -1,7 +1,7 @@
 import { APIResponse, expect } from '@playwright/test';
 import { expectStatus } from './commonAssertions';
 
-// Logout の API の返事を確かめる
+// LogoutのAPIの返事を確かめる
 
 const STATUS = {
   OK: 200,
@@ -9,7 +9,7 @@ const STATUS = {
   UNAUTHORIZED: 401,
 } as const;
 
-// ログアウトできたこと（200、success が true）
+// ログアウトできたこと（200、successがtrue）
 export async function expectLogoutSuccess(response: APIResponse) {
 
   expectStatus(response, STATUS.OK);

@@ -14,14 +14,15 @@ import {
   executeLogoutApi,
 } from '../utils/apiHelper';
 
-// API のテストに、モックのサーバーと、そこにつながる通信の部品を渡す。
-// - サーバーはテストごとに新しく立てて、テストの終わりに止める。
-//   状態（カートの中身、id の連番、購入の呼び出し回数）がテストをまたがないようにするため
+// APIのテストに、モックのサーバーと、そこにつながる通信の部品を渡す。
+// - 状態がテストをまたがないように、サーバーはテストごとに新しく立てて、テストの終わりに止める。
+//   例：カートの中身、idの連番、購入の呼び出し回数
 // - 通信の部品は、そのサーバーを接続先にして作る。ブラウザは使わない
 
 type ApiFixture = {
 
-  // 立てたサーバーの接続先（例：http://127.0.0.1:50123）
+  // 立てたサーバーの接続先
+  // 例：http://127.0.0.1:50123
   mockApiBaseUrl: string;
 
   apiRequestContext: APIRequestContext;
@@ -34,14 +35,14 @@ type ApiFixture = {
     };
 
     cart: {
-      // 本文に null を渡すと、本文なしで送る
+      // 本文にnullを渡すと、本文なしで送る
       add: (payload: ApiPayload | null) => Promise<APIResponse>;
       get: () => Promise<APIResponse>;
       delete: (cartId: number) => Promise<APIResponse>;
     };
 
     checkout: {
-      // 本文に null を渡すと、本文なしで送る
+      // 本文にnullを渡すと、本文なしで送る
       create: (payload: ApiPayload | null) => Promise<APIResponse>;
     };
 

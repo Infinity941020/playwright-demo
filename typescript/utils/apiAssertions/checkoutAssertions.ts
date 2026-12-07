@@ -1,14 +1,14 @@
 import { APIResponse, expect } from '@playwright/test';
 import { expectStatus } from './commonAssertions';
 
-// Checkout の API の返事を確かめる
+// CheckoutのAPIの返事を確かめる
 
 const STATUS = {
   CREATED: 201,
   BAD_REQUEST: 400,
 } as const;
 
-// 購入できたこと（201、success が true、checkoutId が整数、送った値が返る）
+// 購入できたこと（201、successがtrue、checkoutIdが整数、送った値が返る）
 export async function expectCheckoutSuccess(
   response: APIResponse,
   cartId: number,
