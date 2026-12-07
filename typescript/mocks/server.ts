@@ -79,7 +79,7 @@ export class MockServer {
 
         server.listen(0, '127.0.0.1', () => {
 
-          // 起動の失敗を受け取るための登録のため、起動した後は外す
+          // 起動の失敗を受け取る登録のため、起動した後は外す
           server.off('error', reject);
           resolve();
         });
