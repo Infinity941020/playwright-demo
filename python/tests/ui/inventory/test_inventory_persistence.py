@@ -27,7 +27,7 @@ class TestInventoryPersistence:
         expect_badge_count(inventory_flow, 1)
 
     def test_sort_reset_after_reload(self, logged_page: Page) -> None:
-        """TC-PROD-013: 再読み込み後、ソートが Name (A to Z) に戻ること。"""
+        """TC-PROD-013: 再読み込み後、ソートがName (A to Z)に戻ること。"""
         inventory_flow = InventoryFlow(logged_page)
 
         inventory_flow.sort_by(SORT_OPTIONS["price_desc"])

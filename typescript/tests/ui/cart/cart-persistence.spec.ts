@@ -30,7 +30,7 @@ test.describe('カート画面の状態保持', () => {
 
     await cartFlow.reloadCart();
 
-    // 並び順は TC-CART-003 で確かめるため、ここでは問わない
+    // 並び順は別のテストで確認するため、ここでは確認しない
     await expectCartItemCount(cartFlow, 2);
     await expectInCart(cartFlow, backpack.name);
     await expectInCart(cartFlow, bikeLight.name);

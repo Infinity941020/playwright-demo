@@ -76,12 +76,12 @@ class TestCheckoutStepOneValidation:
         expect_on_checkout_step_one_page(checkout_flow)
 
     def test_error_switches_until_all_fields_filled(self, logged_page: Page) -> None:
-        """TC-CO1-006: 再度 Continue を押すと、エラーが切り替わり、すべて入力すれば次の画面へ進めること。"""
+        """TC-CO1-006: 再度Continueを押すと、エラーが切り替わり、すべて入力すれば次の画面へ進めること。"""
         checkout_flow = CheckoutFlow(logged_page)
 
         checkout_flow.open_step_one_with([PRODUCTS["backpack"]])
 
-        # 3項目とも空欄のときのエラーは、このテストでは確かめない（TC-CO1-002 で確かめるため）
+        # 3項目とも空欄のときのエラーは、別のテストで確認するため、このテストでは確認しない
         checkout_flow.proceed_to_overview_step()
 
         checkout_flow.fill_checkout_info(CHECKOUT_DATA["first_name"], "", "")

@@ -14,7 +14,7 @@ class TestCheckoutStepOneVisual:
     """Checkout-Step-One画面の見た目を確かめる。"""
 
     def test_checkout_step_one_page_matches_snapshot(self, logged_page: Page) -> None:
-        """TC-VIS-004: Checkout Step One画面の見た目が、基準画像と一致すること。"""
+        """TC-VIS-004: Checkout-Step-One画面の見た目が、基準画像と一致すること。"""
         checkout_flow = CheckoutFlow(logged_page)
 
         checkout_flow.open_step_one_with([PRODUCTS["backpack"]])

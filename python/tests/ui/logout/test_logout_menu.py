@@ -33,7 +33,7 @@ class TestLogoutMenu:
         ids=["TC-LOGOUT-002", "TC-LOGOUT-003"],
     )
     def test_menu_closed(self, logged_page: Page, close_menu: Callable[[LogoutFlow], None]) -> None:
-        """TC-LOGOUT-002/003: ×ボタン・Esc キーを押すと、メニューが閉じること。"""
+        """TC-LOGOUT-002/003: ×ボタン・Escキーを押すと、メニューが閉じること。"""
         logout_flow = LogoutFlow(logged_page)
 
         logout_flow.open_menu()

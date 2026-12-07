@@ -78,8 +78,8 @@ export function hasValue(value: unknown): boolean {
   return true;
 }
 
-// 10進の数の書き方（符号、小数点、指数、桁の間の _、inf・infinity・nanを含む）だけを数とみなす。
-// 16進などの書き方を数とみなさないことで、両版のモックが同じパスに同じ返事をするようにする
+// 10進の数の書き方だけを数と判定し、16進などの書き方は数と判定しない。
+// 符号、小数点、指数、桁の間の「_」、inf・infinity・nanは、10進の数の書き方に含める
 const DECIMAL_PATTERN = /^[+-]?(\d(_?\d)*(\.(\d(_?\d)*)?)?|\.\d(_?\d)*)([eE][+-]?\d(_?\d)*)?$/;
 const SPECIAL_PATTERN = /^([+-]?)(inf|infinity|nan)$/i;
 

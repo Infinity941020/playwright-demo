@@ -37,14 +37,14 @@ class TestCartApi:
         ids=["TC-API-CART-002", "TC-API-CART-003"],
     )
     def test_add_cart_bad_request(self, api_request_context: APIRequestContext, payload: dict | None) -> None:
-        """TC-API-CART-002/003: productId がない、または本文がないと、400 とエラーが返ること。"""
+        """TC-API-CART-002/003: productIdがない、または本文がないと、400とエラーが返ること。"""
         # 送る値がNoneのときは、本文なしで送る
         response = execute_add_cart_api(api_request_context, payload)
 
         expect_cart_bad_request(response, _INVALID_PAYLOAD_MESSAGE)
 
     def test_add_cart_without_quantity(self, api_request_context: APIRequestContext) -> None:
-        """TC-API-CART-004: quantity を省略すると、quantity が 1 になること。"""
+        """TC-API-CART-004: quantityを省略すると、quantityが1になること。"""
         payload = API_CARTS["input_patterns"]["missing_quantity"]
 
         response = execute_add_cart_api(api_request_context, payload)

@@ -79,7 +79,7 @@ test.describe('Checkout Step One画面の入力チェック', () => {
 
       await checkoutFlow.openStepOneWith([products.backpack]);
 
-      // 最初のエラーは、このテストでは確かめない（TC-CO1-002 で確かめる）
+      // 最初のエラーは、別のテストで確認するため、このテストでは確認しない
       await checkoutFlow.proceedToOverviewStep();
 
       await checkoutFlow.fillCheckoutInfo(checkoutData.firstName, '', '');

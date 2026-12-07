@@ -73,7 +73,7 @@ test.describe('Checkout Step Two画面の状態', () => {
 
     await checkoutFlow.reloadStepTwo();
 
-    // 並び順は TC-CO2-003 で確かめるため、ここでは問わない
+    // 並び順は別のテストで確認するため、ここでは確認しない
     await expectStepTwoItemCount(checkoutFlow, 2);
     await expectStepTwoItemListed(checkoutFlow, backpack.name);
     await expectStepTwoItemListed(checkoutFlow, bikeLight.name);

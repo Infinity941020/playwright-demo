@@ -27,7 +27,7 @@ class TestInventorySort:
     """ソートを確かめる。"""
 
     def test_default_sort_is_name_a_to_z(self, logged_page: Page) -> None:
-        """TC-PROD-002: 初期表示のソートが Name (A to Z) であること。"""
+        """TC-PROD-002: 初期表示のソートがName (A to Z)であること。"""
         inventory_flow = InventoryFlow(logged_page)
 
         expect_selected_sort(inventory_flow, SORT_OPTIONS["name_asc"])

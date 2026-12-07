@@ -25,7 +25,7 @@ class TestUserApi:
         expect_single_user_response(response, _EXPECTED_USER)
 
     def test_get_missing_user(self, api_request_context: APIRequestContext) -> None:
-        """TC-API-USER-002: 存在しないユーザーで 404 が返ること。"""
+        """TC-API-USER-002: 存在しないユーザーで404が返ること。"""
         response = execute_get_user_api(api_request_context, 9999)
 
         expect_user_not_found(response)

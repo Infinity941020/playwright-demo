@@ -337,7 +337,7 @@ jobs:
           uv venv --python 3.14 .venv
           uv pip install --python .venv/bin/python -r requirements-dev.txt
 
-      # 基準画像を撮るときに使うスクリプトも、Python版の環境で動かすため一緒に確かめる。
+      # 基準画像を撮るときに使うスクリプトも、Pythonのテストの環境で動かすため、一緒に確認する。
       # 指摘は、プルリクエストの差分の画面にも出す
       - name: Run Lint
         working-directory: python

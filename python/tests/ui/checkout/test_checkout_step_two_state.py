@@ -24,7 +24,7 @@ class TestCheckoutStepTwoState:
     """Finish・Cancel・再読み込みの後の状態を確かめる。"""
 
     def test_cart_emptied_after_finish(self, logged_page: Page) -> None:
-        """TC-CO2-011: Finish を押すと、カートが空になること。"""
+        """TC-CO2-011: Finishを押すと、カートが空になること。"""
         checkout_flow = CheckoutFlow(logged_page)
         inventory_flow = InventoryFlow(logged_page)
         backpack = PRODUCTS["backpack"]
@@ -46,7 +46,7 @@ class TestCheckoutStepTwoState:
         expect_add_to_cart_button_shown(inventory_flow, bike_light["name"])
 
     def test_cart_unchanged_after_cancel(self, logged_page: Page) -> None:
-        """TC-CO2-012: Cancel を押しても、カートの中身が変わらないこと。"""
+        """TC-CO2-012: Cancelを押しても、カートの中身が変わらないこと。"""
         checkout_flow = CheckoutFlow(logged_page)
         inventory_flow = InventoryFlow(logged_page)
         backpack = PRODUCTS["backpack"]
@@ -71,7 +71,7 @@ class TestCheckoutStepTwoState:
 
         checkout_flow.reload_step_two()
 
-        # 並び順は TC-CO2-003 で確かめるため、ここでは問わない
+        # 並び順は別のテストで確認するため、ここでは確認しない
         expect_step_two_item_count(checkout_flow, 2)
         expect_step_two_item_listed(checkout_flow, backpack["name"])
         expect_step_two_item_listed(checkout_flow, bike_light["name"])

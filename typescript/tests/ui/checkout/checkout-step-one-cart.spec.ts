@@ -26,7 +26,7 @@ test.describe('Checkout Step One画面とカートの関係', () => {
     // 先にカート画面であることを確かめる
     await expectOnCartPage(checkoutFlow);
 
-    // 並び順は TC-CART-003 で確かめるため、ここでは問わない
+    // 並び順は別のテストで確認するため、ここでは確認しない
     await expectCartItemCount(checkoutFlow, 2);
     await expectInCart(checkoutFlow, backpack.name);
     await expectInCart(checkoutFlow, bikeLight.name);

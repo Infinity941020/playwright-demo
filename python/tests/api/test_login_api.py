@@ -17,7 +17,7 @@ class TestLoginApi:
         expect_login_success(response, "mock-token")
 
     def test_login_failure(self, api_request_context: APIRequestContext) -> None:
-        """TC-API-LOGIN-002: 誤った認証情報でログインすると、400 とエラーが返ること。"""
+        """TC-API-LOGIN-002: 誤った認証情報でログインすると、400とエラーが返ること。"""
         response = execute_login_api(api_request_context, API_USERS["invalid_user"])
 
         expect_login_bad_request(response, "user not found")

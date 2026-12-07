@@ -18,7 +18,7 @@ class TestCheckoutStepOneNavigation:
     """画面遷移を確かめる。"""
 
     def test_continue_to_step_two(self, logged_page: Page) -> None:
-        """TC-CO1-008: 3項目を入力して Continue を押すと、Step Two画面へ遷移すること。"""
+        """TC-CO1-008: 3項目を入力してContinueを押すと、Checkout-Step-Two画面へ遷移すること。"""
         checkout_flow = CheckoutFlow(logged_page)
 
         checkout_flow.open_step_one_with([PRODUCTS["backpack"]])

@@ -23,13 +23,13 @@ class TestLogoutApi:
         expect_logout_success(response)
 
     def test_logout_without_token(self, api_request_context: APIRequestContext) -> None:
-        """TC-API-LOGOUT-002: トークンがないと、401 とエラーが返ること。"""
+        """TC-API-LOGOUT-002: トークンがないと、401とエラーが返ること。"""
         response = execute_logout_api(api_request_context)
 
         expect_logout_unauthorized(response, "unauthorized")
 
     def test_logout_with_body(self, api_request_context: APIRequestContext) -> None:
-        """TC-API-LOGOUT-003: 本文が空でないと、400 とエラーが返ること。"""
+        """TC-API-LOGOUT-003: 本文が空でないと、400とエラーが返ること。"""
         response = execute_logout_api(api_request_context, body={"invalid": "data"}, token=_TOKEN)
 
         expect_logout_bad_request(response, "invalid request")

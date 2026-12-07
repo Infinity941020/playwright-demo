@@ -39,7 +39,7 @@ class TestLogoutSuccess:
         ids=["TC-LOGOUT-004", "TC-LOGOUT-005", "TC-LOGOUT-006"],
     )
     def test_logout_to_empty_login_page(self, logged_page: Page, open_start_page: Callable[[Page], None]) -> None:
-        """TC-LOGOUT-004/005/006: 各画面からログアウトすると、空の Login画面へ遷移すること。"""
+        """TC-LOGOUT-004/005/006: 各画面からログアウトすると、空のLogin画面へ遷移すること。"""
         logout_flow = LogoutFlow(logged_page)
         login_flow = LoginFlow(logged_page)
 

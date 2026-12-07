@@ -41,7 +41,7 @@ class TestCheckoutApi:
         ],
     )
     def test_checkout_bad_request(self, api_request_context: APIRequestContext, payload: dict | None) -> None:
-        """TC-API-CHECKOUT-002〜005: 必須項目のどれかがない、または本文がないと、400 とエラーが返ること。"""
+        """TC-API-CHECKOUT-002〜005: 必須項目のどれかがない、または本文がないと、400とエラーが返ること。"""
         # 送る値がNoneのときは、本文なしで送る
         response = execute_checkout_api(api_request_context, payload)
 

@@ -22,7 +22,7 @@ class TestCheckoutCompleteState:
     """Complete画面から移った後のカートの状態を確かめる。"""
 
     def test_cart_empty_after_back_home(self, logged_page: Page) -> None:
-        """TC-CO3-004: Back Home で Products画面へ移っても、カートが空のままであること。"""
+        """TC-CO3-004: Back HomeでProducts画面へ移っても、カートが空のままであること。"""
         checkout_flow = CheckoutFlow(logged_page)
         inventory_flow = InventoryFlow(logged_page)
         backpack = PRODUCTS["backpack"]
@@ -38,7 +38,7 @@ class TestCheckoutCompleteState:
         expect_badge_count(checkout_flow, 0)
 
     def test_cart_empty_after_cart_icon(self, logged_page: Page) -> None:
-        """TC-CO3-005: カートアイコンで Cart画面へ移っても、カートが空のままであること。"""
+        """TC-CO3-005: カートアイコンでCart画面へ移っても、カートが空のままであること。"""
         checkout_flow = CheckoutFlow(logged_page)
 
         checkout_flow.open_complete_with([PRODUCTS["backpack"], PRODUCTS["bike_light"]], CHECKOUT_DATA)

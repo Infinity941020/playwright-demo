@@ -35,7 +35,7 @@ class TestCartPersistence:
 
         cart_flow.reload_cart()
 
-        # 並び順は TC-CART-003 で確かめるため、ここでは問わない
+        # 並び順は別のテストで確認するため、ここでは確認しない
         expect_cart_item_count(cart_flow, 2)
         expect_in_cart(cart_flow, backpack["name"])
         expect_in_cart(cart_flow, bike_light["name"])

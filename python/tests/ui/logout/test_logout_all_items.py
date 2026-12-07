@@ -18,7 +18,7 @@ class TestLogoutAllItems:
     """All Itemsの動作を確かめる。"""
 
     def test_all_items_from_cart(self, logged_page: Page) -> None:
-        """TC-LOGOUT-010: Cart画面で All Items を押すと、Products画面へ遷移し、カートが変わらないこと。"""
+        """TC-LOGOUT-010: Cart画面でAll Itemsを押すと、Products画面へ遷移し、カートが変わらないこと。"""
         logout_flow = LogoutFlow(logged_page)
         cart_flow = CartFlow(logged_page)
         inventory_flow = InventoryFlow(logged_page)

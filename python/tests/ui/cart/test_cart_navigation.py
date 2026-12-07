@@ -31,7 +31,7 @@ class TestCartNavigation:
         press_button: Callable[[CartFlow], None],
         expect_destination: Callable[[CartFlow], None],
     ) -> None:
-        """TC-CART-006/007: Continue Shopping・Checkout を押すと、それぞれの画面へ遷移すること。"""
+        """TC-CART-006/007: Continue Shopping・Checkoutを押すと、それぞれの画面へ遷移すること。"""
         cart_flow = CartFlow(logged_page)
 
         cart_flow.open_cart_with([PRODUCTS["backpack"]])
