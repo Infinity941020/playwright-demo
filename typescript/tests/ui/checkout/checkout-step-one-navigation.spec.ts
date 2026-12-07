@@ -22,7 +22,7 @@ test.describe('Checkout Step One画面からの画面遷移', () => {
     await expectOnCheckoutStepTwoPage(checkoutFlow);
   });
 
-  // Cancelとカートアイコンの2つで、押すものだけを切り替えて、同じ確かめ方をする
+  // Cancelとカートアイコンの2つで、押すものだけを切り替えて、同じ方法で確認する
   const toCartCases = [
     {
       id: 'TC-CO1-009',

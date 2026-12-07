@@ -73,7 +73,7 @@ export class MenuPage {
     await expect(this.menuArea).toHaveAttribute('aria-hidden', 'true');
   }
 
-  // メニューの「項目」の並び順と表示を確認する
+  // メニューの「項目」が決めた順に並び、表示されていることを確認する
   async expectMenuItems() {
 
     await expect(this.menuItems).toHaveText(['All Items', 'Dynamic Catalog', 'About', 'Logout', 'Reset App State']);

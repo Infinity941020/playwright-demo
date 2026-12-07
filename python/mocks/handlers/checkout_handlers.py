@@ -1,7 +1,7 @@
 """購入のAPI。
 
 呼び出し回数は、ハンドラーを作るたびに0から数え直す。
-サーバーはテストごとに新しく立てるため、回数はテストをまたがない。
+サーバーはテストごとに新しく立てるため、テスト間で回数が引き継がれない。
 """
 
 import time
@@ -31,7 +31,7 @@ def create_checkout_handlers() -> list[Handler]:
         if body is None:
             return MockResponse(400, {"error": _CHECKOUT["invalid_payload_error"]})
 
-        # cartId・userId・totalPriceのどれかが「0」になった場合も、「値なし」と判定して、「400」を返す
+        # cartId・userId・totalPriceのどれかが「0」の場合も、「値なし」と判定して、「400」を返す
         if not isinstance(body, dict) or not body.get("cartId") or not body.get("userId") or not body.get("totalPrice"):
             return MockResponse(400, {"error": _CHECKOUT["invalid_payload_error"]})
 

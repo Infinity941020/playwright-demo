@@ -1,4 +1,4 @@
-// カート画面での削除が、Products画面の表示に反映されることのテスト
+// Cart画面での削除が、Products画面の表示に反映されることのテスト
 import { test } from '../../../fixtures/loginFixture';
 import { CartFlow } from '../../../flows/CartFlow';
 import { InventoryFlow } from '../../../flows/InventoryFlow';
@@ -23,7 +23,7 @@ test.describe('カート画面とProducts画面の連動', () => {
     await cartFlow.continueShopping();
 
     // 失敗したときに、画面が移らなかったのか、ボタンの表示が戻っていないのかを区別できるように、
-    // 先に商品一覧画面であることを確かめる
+    // 先にProducts画面であることを確認する
     await expectOnInventoryPage(inventoryFlow);
 
     await expectAddToCartButtonShown(inventoryFlow, backpack.name);

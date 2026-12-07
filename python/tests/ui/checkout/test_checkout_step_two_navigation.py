@@ -17,7 +17,7 @@ from utils.ui_assertions.checkout_assertions import (
 
 
 class TestCheckoutStepTwoNavigation:
-    """画面遷移を確かめる。"""
+    """画面遷移を確認する。"""
 
     @pytest.mark.parametrize(
         ("press_button", "expect_destination"),

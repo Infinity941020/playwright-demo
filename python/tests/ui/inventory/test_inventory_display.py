@@ -8,7 +8,7 @@ from utils.ui_assertions.inventory_assertions import expect_products_displayed
 
 
 class TestInventoryDisplay:
-    """商品一覧の表示を確かめる。"""
+    """商品一覧の表示を確認する。"""
 
     def test_products_displayed_as_spec(self, logged_page: Page) -> None:
         """TC-PROD-001: 商品一覧が仕様どおりに表示されること。"""

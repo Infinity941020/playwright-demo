@@ -1,4 +1,4 @@
-"""商品一覧画面の操作と、画面の表示の確認をまとめる。
+"""Products画面の操作と、画面の表示の確認をまとめる。
 
 - 並び順や位置に頼らずに商品を決めるため、商品ごとの部分は、商品名で商品のカードを探してから、その中で探す。
   例：ボタン・価格
@@ -61,7 +61,7 @@ class InventoryPage:
         self._item(product_name).locator('a[data-test$="-img-link"]').click()
 
     def expect_on_page(self) -> None:
-        """商品一覧画面が表示されていることを確かめる。"""
+        """Products画面が表示されていることを確認する。"""
         expect(self.page).to_have_url(URLS["inventory"])
         expect(self.inventory_list).to_be_visible()
 
@@ -69,7 +69,7 @@ class InventoryPage:
         expect(self.inventory_items).to_have_count(count)
 
     def expect_all_product_elements_visible(self) -> None:
-        """すべての商品に、画像・商品名・説明・価格・Add to cartボタンが表示されていることを確かめる。"""
+        """すべての商品に、画像・商品名・説明・価格・Add to cartボタンが表示されていることを確認する。"""
         expect(self.inventory_items.first).to_be_visible()
         for item in self.inventory_items.all():
             expect(item.locator('img[data-test$="-img"]')).to_be_visible()
@@ -82,11 +82,11 @@ class InventoryPage:
         expect(self._item(product_name).locator('[data-test="inventory-item-price"]')).to_have_text(price)
 
     def expect_product_names(self, product_names: list[str]) -> None:
-        """商品名が、渡した順に並んでいることを確かめる。"""
+        """商品名が、渡した順に並んでいることを確認する。"""
         expect(self.item_names).to_have_text(product_names)
 
     def expect_product_prices(self, prices: list[str]) -> None:
-        """価格が、渡した順に並んでいることを確かめる。"""
+        """価格が、渡した順に並んでいることを確認する。"""
         expect(self.item_prices).to_have_text(prices)
 
     def expect_selected_sort(self, option_label: str) -> None:

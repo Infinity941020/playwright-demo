@@ -42,7 +42,7 @@ class MockServer:
         return f"http://{host}:{port}"
 
     def start(self) -> None:
-        """ポートに0を指定して、空いているポートを割り当ててもらって起動する。"""
+        """ポートに「0」を指定して、空いているポートを割り当ててもらって起動する。"""
         # 状態の読み書きが重ならないように、リクエストを1つずつ順に処理するサーバーを使う
         self._server = HTTPServer(("127.0.0.1", 0), self._create_request_handler())
         self._thread = threading.Thread(target=self._server.serve_forever, daemon=True)
@@ -65,7 +65,7 @@ class MockServer:
                 try:
                     return handler.resolver(request)
                 except Exception as error:
-                    # ハンドラーの中で起きた例外は、「500」を返す
+                    # ハンドラーの中で起きた例外は、「500」を返す。
                     # 例：JSONとして読めない本文
                     return MockResponse(500, {"error": f"{type(error).__name__}: {error}"})
         # 登録されていないメソッド・パスには、「404」を返す。外の通信には流さない
@@ -108,7 +108,7 @@ class MockServer:
 
 
 def _match_path(pattern: str, path: str) -> dict[str, str] | None:
-    """パスがパターンに当てはまれば、{名前}の部分の値を返す。当てはまらなければNoneを返す。
+    """パスがパターンに当てはまれば、{名前}の部分の値を返す。当てはまらなければ「None」を返す。
 
     例：/api/cart/{id}
     """

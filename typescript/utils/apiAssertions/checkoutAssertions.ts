@@ -1,7 +1,7 @@
 import { APIResponse, expect } from '@playwright/test';
 import { expectStatus } from './commonAssertions';
 
-// CheckoutのAPIの返事を確かめる
+// CheckoutのAPIの返事を確認する
 
 const STATUS = {
   CREATED: 201,

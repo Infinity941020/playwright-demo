@@ -13,7 +13,7 @@ from utils.ui_assertions.inventory_assertions import (
     expect_selected_sort,
 )
 
-# Products画面の初期表示における表示順はName (A to Z)である。
+# 商品のデータは初期表示の順に並ぶため、その並びを、そのまま初期表示の期待値に使う
 _PRODUCT_NAMES = [product["name"] for product in PRODUCTS.values()]
 _PRICES = [product["price"] for product in PRODUCTS.values()]
 
@@ -24,7 +24,7 @@ def _price_value(price: str) -> float:
 
 
 class TestInventorySort:
-    """ソートを確かめる。"""
+    """ソートを確認する。"""
 
     def test_default_sort_is_name_a_to_z(self, logged_page: Page) -> None:
         """TC-PROD-002: 初期表示のソートがName (A to Z)であること。"""

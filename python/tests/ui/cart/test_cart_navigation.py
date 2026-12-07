@@ -1,4 +1,4 @@
-"""カート画面からの画面遷移のテスト"""
+"""Cart画面からの画面遷移のテスト"""
 
 from collections.abc import Callable
 
@@ -15,7 +15,7 @@ from utils.ui_assertions.cart_assertions import (
 
 
 class TestCartNavigation:
-    """画面遷移を確かめる。"""
+    """画面遷移を確認する。"""
 
     @pytest.mark.parametrize(
         ("press_button", "expect_destination"),

@@ -13,7 +13,7 @@ from utils.ui_assertions.checkout_assertions import expect_step_two_amounts
 
 
 class TestCheckoutStepTwoAmounts:
-    """小計・税・合計を確かめる。"""
+    """小計・税・合計を確認する。"""
 
     @pytest.mark.parametrize(
         ("products", "item_total", "tax", "total"),

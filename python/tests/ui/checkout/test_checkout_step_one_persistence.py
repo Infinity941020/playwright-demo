@@ -16,7 +16,7 @@ _POSTAL_CODE_REQUIRED_MESSAGE = MESSAGES["checkout"]["postal_code_required"]
 
 
 class TestCheckoutStepOnePersistence:
-    """入力値が保持されることを確かめる。"""
+    """入力値が保持されることを確認する。"""
 
     def test_values_kept_after_error_and_close(self, logged_page: Page) -> None:
         """TC-CO1-007: エラー表示後、入力値が保持され、エラー表示を閉じても保持されること。"""
@@ -29,7 +29,7 @@ class TestCheckoutStepOnePersistence:
         checkout_flow.fill_checkout_info(first_name, last_name, "")
         checkout_flow.proceed_to_overview_step()
 
-        # 入力欄の値はContinueを押す前から同じため、先にエラーの文言で、先へ進めなかったことを確かめる
+        # 入力欄の値はContinueを押す前から同じため、先にエラーの文言で、先へ進めなかったことを確認する
         expect_checkout_error_message(checkout_flow, _POSTAL_CODE_REQUIRED_MESSAGE)
         expect_checkout_info_values(checkout_flow, first_name, last_name, "")
 

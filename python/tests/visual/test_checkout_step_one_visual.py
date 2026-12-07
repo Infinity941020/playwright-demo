@@ -11,7 +11,7 @@ pytestmark = pytest.mark.visual
 
 
 class TestCheckoutStepOneVisual:
-    """Checkout-Step-One画面の見た目を確かめる。"""
+    """Checkout-Step-One画面の見た目を確認する。"""
 
     def test_checkout_step_one_page_matches_snapshot(self, logged_page: Page) -> None:
         """TC-VIS-004: Checkout-Step-One画面の見た目が、基準画像と一致すること。"""

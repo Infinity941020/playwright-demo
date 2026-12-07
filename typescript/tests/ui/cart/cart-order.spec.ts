@@ -1,5 +1,5 @@
-// カート画面の並び順のテスト。
-// 追加の操作そのものを確かめるため、前提の状態はブラウザの保存領域への書き込みではなく、商品一覧画面での操作で作る
+// Cart画面の並び順のテスト。
+// 追加の操作そのものを確認するため、前提の状態はブラウザの保存領域への書き込みではなく、Products画面での操作で作る
 import { test } from '../../../fixtures/loginFixture';
 import { CartFlow } from '../../../flows/CartFlow';
 import { InventoryFlow } from '../../../flows/InventoryFlow';
@@ -24,7 +24,7 @@ test.describe('カート画面の並び順', () => {
     }
     await inventoryFlow.openCart();
 
-    // 失敗したときに、画面が移らなかったのかを区別できるように、先にカート画面であることを確かめる
+    // 失敗したときに、画面が移らなかったのかを区別できるように、先にCart画面であることを確認する
     await expectOnCartPage(inventoryFlow);
 
     await expectCartItemNamesInOrder(cartFlow, addedOrder);

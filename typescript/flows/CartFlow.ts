@@ -5,14 +5,14 @@ import { InventoryPage } from '../pages/InventoryPage';
 import { CheckoutStepOnePage } from '../pages/CheckoutPage';
 import { Product } from '../data/products';
 
-// カート画面での操作と、その結果の確認を、利用者の操作の単位でまとめる。
+// Cart画面での操作と、その結果の確認を、利用者の操作の単位でまとめる。
 // テストから画面の細かい操作を直接扱わずに済むようにする
 export class CartFlow {
 
   private readonly cartPage: CartPage;
   private readonly header: HeaderComponent;
 
-  // 操作の後に移る画面（商品一覧画面・商品詳細画面・Checkout-Step-One画面）の表示を確かめるために使う
+  // 操作の後に移る画面（Products画面・商品詳細画面・Checkout-Step-One画面）の表示を確認するために使う
   private readonly inventoryPage: InventoryPage;
   private readonly checkoutStepOnePage: CheckoutStepOnePage;
 
@@ -24,8 +24,8 @@ export class CartFlow {
     this.checkoutStepOnePage = new CheckoutStepOnePage(page);
   }
 
-  // 渡した商品が、渡した順にカートに入った状態で、カート画面を開く。
-  // 商品一覧画面での追加の不具合でカート画面のテストまで失敗しないように、ブラウザの保存領域へ直接書き込んで作る。
+  // 渡した商品が、渡した順にカートに入った状態で、Cart画面を開く。
+  // Products画面での追加の不具合でCart画面のテストまで失敗しないように、ブラウザの保存領域へ直接書き込んで作る。
   // 保存領域はサイトごとに分かれるため、ログイン済みの画面（SauceDemoの画面を開いた状態）から呼ぶ
   async openCartWith(products: readonly Product[]) {
 
@@ -33,17 +33,17 @@ export class CartFlow {
     await this.cartPage.goto();
     await this.cartPage.expectOnPage();
 
-    // 書き込みが効かずに空のカートのままテストが進まないように、行の数が入れた件数と同じことを確かめる
+    // 書き込みが効かずに空のカートのままテストが進まないように、行の数が入れた件数と同じことを確認する
     await this.cartPage.expectItemCount(products.length);
   }
 
-  // カート画面のURLを開く。ログインしていない状態で開こうとしたときの確認に使う。
-  // カート画面が表示されるとは限らないため、表示は確かめない
+  // Cart画面のURLを開く。ログインしていない状態で開こうとしたときの確認に使う。
+  // Cart画面が表示されるとは限らないため、表示は確認しない
   async accessCartDirectly() {
     await this.cartPage.goto();
   }
 
-  // 再読み込みでログイン画面へ戻された場合などに、別の画面のまま確認を続けないよう、カート画面であることを確かめる
+  // 再読み込みでLogin画面へ戻された場合などに、別の画面のまま確認を続けないよう、Cart画面であることを確認する
   async reloadCart() {
 
     await this.cartPage.reload();
@@ -66,7 +66,7 @@ export class CartFlow {
     await this.cartPage.clickProductName(productName);
   }
 
-  // タイトル・一覧の見出し・Continue Shopping・Checkoutが表示されていることを確かめる
+  // タイトル・一覧の見出し・Continue Shopping・Checkoutが表示されていることを確認する
   async expectCartPageLayout() {
     await this.cartPage.expectPageLayout();
   }
@@ -75,7 +75,7 @@ export class CartFlow {
     await this.cartPage.expectItemCount(count);
   }
 
-  // カートの表示を確かめる（行数、各行の表示項目、商品名と価格の組み合わせ）
+  // カートの表示を確認する（行数、各行の表示項目、商品名と価格の組み合わせ）
   async expectItemsDisplayed(products: readonly Product[]) {
 
     await this.cartPage.expectItemCount(products.length);

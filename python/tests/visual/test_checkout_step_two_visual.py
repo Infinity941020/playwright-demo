@@ -12,7 +12,7 @@ pytestmark = pytest.mark.visual
 
 
 class TestCheckoutStepTwoVisual:
-    """Checkout-Step-Two画面の見た目を確かめる。"""
+    """Checkout-Step-Two画面の見た目を確認する。"""
 
     def test_checkout_step_two_page_matches_snapshot(self, logged_page: Page) -> None:
         """TC-VIS-005: Checkout-Step-Two画面の見た目が、基準画像と一致すること。"""

@@ -8,7 +8,7 @@ export class LoginFlow {
 
   private readonly loginPage: LoginPage;
 
-  // ログインに成功した後に移る、商品一覧画面の表示を確かめるために使う
+  // ログインに成功した後に移る、Products画面の表示を確認するために使う
   private readonly inventoryPage: InventoryPage;
 
   constructor(page: Page) {
@@ -17,7 +17,7 @@ export class LoginFlow {
     this.inventoryPage = new InventoryPage(page);
   }
 
-  // ログイン画面を開いて、表示を確認する。ログインはしない。ログイン画面そのものを確認するテストの前提に使う
+  // Login画面を開いて、表示を確認する。ログインはしない。Login画面そのものを確認するテストの前提に使う
   async openLoginPage() {
 
     await this.loginPage.goto();
@@ -28,7 +28,7 @@ export class LoginFlow {
 
     await this.loginPage.goto();
 
-    // 画面が開けていないことを、ログインの失敗と取り違えないように、先に表示を確かめる
+    // 画面が開けていないことを、ログインの失敗と取り違えないように、先に表示を確認する
     await this.loginPage.expectOnPage();
 
     await this.loginPage.login(username, password);
@@ -38,12 +38,12 @@ export class LoginFlow {
     await this.loginPage.expectErrorMessage(message);
   }
 
-  // ログインに失敗した後も、ユーザー名の入力値が残っていることを確かめる
+  // ログインに失敗した後も、ユーザー名の入力値が残っていることを確認する
   async expectUsernameRetained(username: string) {
     await this.loginPage.expectUsernameValue(username);
   }
 
-  // ログインに成功し、商品一覧画面へ移っていることを確かめる
+  // ログインに成功し、Products画面へ移っていることを確認する
   async expectLoginSuccess() {
     await this.inventoryPage.expectOnPage();
   }

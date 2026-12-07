@@ -30,15 +30,15 @@ test.describe('Checkout Step Two画面の状態', () => {
     await checkoutFlow.completePurchase();
 
     // 要素がないことの確認は、画面の切り替わりの途中で一瞬バッジがないときにも成功してしまうため、
-    // 先にComplete画面であることを確かめる
+    // 先にComplete画面であることを確認する
     await expectOnCheckoutCompletePage(checkoutFlow);
     await expectBadgeCount(checkoutFlow, 0);
 
-    // Complete画面での操作はComplete画面のテストで確かめるため、ここでは使わずにURLで開く
+    // Complete画面での操作はComplete画面のテストで確認するため、ここでは使わずにURLで開く
     await inventoryFlow.accessInventoryDirectly();
 
     // 失敗したときに、画面が開けなかったのか、ボタンの表示が戻っていないのかを区別できるように、
-    // 先に商品一覧画面であることを確かめる
+    // 先にProducts画面であることを確認する
     await expectOnInventoryPage(checkoutFlow);
 
     await expectAddToCartButtonShown(inventoryFlow, backpack.name);
@@ -56,7 +56,7 @@ test.describe('Checkout Step Two画面の状態', () => {
     await checkoutFlow.cancelFromStepTwo();
 
     // 失敗したときに、画面が移らなかったのか、カートの中身が変わったのかを区別できるように、
-    // 先に商品一覧画面であることを確かめる
+    // 先にProducts画面であることを確認する
     await expectOnInventoryPage(checkoutFlow);
 
     await expectRemoveButtonShown(inventoryFlow, backpack.name);

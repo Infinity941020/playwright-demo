@@ -19,7 +19,7 @@ _POSTAL_CODE_REQUIRED_MESSAGE = MESSAGES["checkout"]["postal_code_required"]
 
 
 class TestCheckoutStepOneValidation:
-    """入力チェックを確かめる。"""
+    """入力チェックを確認する。"""
 
     def test_all_fields_blank(self, logged_page: Page) -> None:
         """TC-CO1-002: 3項目すべて未入力のとき、名のエラーだけが表示されること。"""

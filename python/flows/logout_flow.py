@@ -1,7 +1,7 @@
 """左上のメニューでの操作（開閉・ログアウト・All Items）と、その結果の確認を、利用者の操作の単位でまとめる。
 
-- メニューの項目を押す操作は、必ずメニューを開き、開いたことを確かめてから押す
-- ログアウトする操作は、ログイン画面へ戻ったことまで確かめる。ほかの押す操作は、移った先の画面までは確認しない。
+- メニューの項目を押す操作は、必ずメニューを開き、開いたことを確認してから押す
+- ログアウトする操作は、Login画面へ戻ったことまで確認する。ほかの押す操作は、移った先の画面までは確認しない。
   移った先の確認は、呼び出す側で別に行う
 """
 
@@ -16,11 +16,11 @@ class LogoutFlow:
     def __init__(self, page: Page) -> None:
         self._menu_page = MenuPage(page)
         self._login_page = LoginPage(page)
-        # All Itemsを押した後に移る、商品一覧画面の表示を確かめるために使う
+        # All Itemsを押した後に移る、Products画面の表示を確認するために使う
         self._inventory_page = InventoryPage(page)
 
     def open_menu(self) -> None:
-        """メニューを開き、開いたことを確かめる。"""
+        """メニューを開き、開いたことを確認する。"""
         self._menu_page.wait_until_menu_closed()
         self._menu_page.click_menu_button()
         self._menu_page.expect_menu_opened()
@@ -34,7 +34,7 @@ class LogoutFlow:
         self._menu_page.press_escape()
 
     def logout(self) -> None:
-        """メニューを開いてLogoutを押し、ログイン画面へ戻ったことを確かめる。"""
+        """メニューを開いてLogoutを押し、Login画面へ戻ったことを確認する。"""
         self.open_menu()
         self._menu_page.click_logout()
         self._login_page.expect_on_login_page()

@@ -1,4 +1,4 @@
-"""商品一覧画面での操作と、その結果の確認を、利用者の操作の単位でまとめる。
+"""Products画面での操作と、その結果の確認を、利用者の操作の単位でまとめる。
 
 テストから画面の細かい操作を直接扱わずに済むようにする。
 """
@@ -16,13 +16,13 @@ class InventoryFlow:
     def __init__(self, page: Page) -> None:
         self._inventory_page = InventoryPage(page)
         self._header = HeaderComponent(page)
-        # 操作の後に移るカート画面の表示を確かめるために使う
+        # 操作の後に移るCart画面の表示を確認するために使う
         self._cart_page = CartPage(page)
 
     def access_inventory_directly(self) -> None:
-        """商品一覧画面のURLを開く。
+        """Products画面のURLを開く。
 
-        ログインしていないときやログアウトした後の確認と、購入した後に商品一覧画面を開くときに使う。
+        ログインしていないときやログアウトした後の確認と、購入した後にProducts画面を開くときに使う。
         ログインしていないとLogin画面が出るため、表示は確認しない。表示の確認は、呼び出す側で別に行う。
         """
         self._inventory_page.goto()
@@ -30,12 +30,12 @@ class InventoryFlow:
     def access_product_detail_directly(self, product_id: int) -> None:
         """商品詳細画面のURLを開く。
 
-        ログアウトした後の確認に使う。ログインしていないとLogin画面が出るため、表示は確かめない。
+        ログアウトした後の確認に使う。ログインしていないとLogin画面が出るため、表示は確認しない。
         """
         self._inventory_page.goto_product_detail(product_id)
 
     def reload_inventory(self) -> None:
-        """再読み込みして、商品一覧画面のままであることを確かめる。"""
+        """再読み込みして、Products画面のままであることを確認する。"""
         self._inventory_page.reload()
         self._inventory_page.expect_on_page()
 
@@ -56,11 +56,11 @@ class InventoryFlow:
             self._inventory_page.click_product_image(product_name)
 
     def open_cart(self) -> None:
-        """カートアイコンからカート画面を開く。"""
+        """カートアイコンからCart画面を開く。"""
         self._header.click_cart_icon()
 
     def expect_products_displayed(self, products: list[dict]) -> None:
-        """商品一覧の表示を確かめる（件数、各商品の表示項目、商品名と価格の組み合わせ）。"""
+        """商品一覧の表示を確認する（件数、各商品の表示項目、商品名と価格の組み合わせ）。"""
         self._inventory_page.expect_product_count(len(products))
         self._inventory_page.expect_all_product_elements_visible()
         for product in products:
@@ -76,11 +76,11 @@ class InventoryFlow:
         self._inventory_page.expect_selected_sort(option_label)
 
     def expect_remove_button_shown(self, product_name: str) -> None:
-        """渡した商品のボタンがRemoveと表示されていることを確かめる（カートに追加済みの状態）。"""
+        """渡した商品のボタンがRemoveと表示されていることを確認する（カートに追加済みの状態）。"""
         self._inventory_page.expect_remove_button(product_name)
 
     def expect_add_to_cart_button_shown(self, product_name: str) -> None:
-        """渡した商品のボタンがAdd to cartと表示されていることを確かめる（カートに追加していない状態）。"""
+        """渡した商品のボタンがAdd to cartと表示されていることを確認する（カートに追加していない状態）。"""
         self._inventory_page.expect_add_to_cart_button(product_name)
 
     def expect_badge_count(self, count: int) -> None:

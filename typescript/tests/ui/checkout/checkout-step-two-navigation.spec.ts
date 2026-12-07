@@ -12,7 +12,7 @@ import { products } from '../../../data/products';
 
 test.describe('Checkout Step Two画面からの画面遷移', () => {
 
-  // Finish・Cancel・カートアイコンの3通りで、押すものと移る先の画面だけを切り替えて、同じ確かめ方をする
+  // Finish・Cancel・カートアイコンの3通りで、押すものと移る先の画面だけを切り替えて、同じ方法で確認する
   const buttonCases = [
     {
       id: 'TC-CO2-007',

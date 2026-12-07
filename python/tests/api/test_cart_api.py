@@ -21,7 +21,7 @@ _INVALID_PAYLOAD_MESSAGE = "invalid payload"
 
 
 class TestCartApi:
-    """CartのAPIを確かめる。"""
+    """CartのAPIを確認する。"""
 
     def test_add_cart(self, api_request_context: APIRequestContext) -> None:
         """TC-API-CART-001: カートに追加すると、送った内容で行が作られること。"""
@@ -38,7 +38,7 @@ class TestCartApi:
     )
     def test_add_cart_bad_request(self, api_request_context: APIRequestContext, payload: dict | None) -> None:
         """TC-API-CART-002/003: productIdがない、または本文がないと、400とエラーが返ること。"""
-        # 送る値がNoneのときは、本文なしで送る
+        # 送る値が「None」のときは、本文なしで送る
         response = execute_add_cart_api(api_request_context, payload)
 
         expect_cart_bad_request(response, _INVALID_PAYLOAD_MESSAGE)
@@ -59,7 +59,7 @@ class TestCartApi:
             execute_add_cart_api(api_request_context, item)
         response = execute_get_cart_api(api_request_context)
 
-        # 追加していない行が一覧に混ざらないことも、行の数で確かめる
+        # 追加していない行が一覧に混ざらないことも、行の数で確認する
         expect_get_cart_list_success(response, items)
 
     def test_delete_cart(self, api_request_context: APIRequestContext) -> None:

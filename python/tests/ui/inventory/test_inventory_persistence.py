@@ -13,7 +13,7 @@ from utils.ui_assertions.inventory_assertions import (
 
 
 class TestInventoryPersistence:
-    """再読み込みした後も、状態が保持されることを確かめる。"""
+    """再読み込みした後も、状態が保持されることを確認する。"""
 
     def test_cart_kept_after_reload(self, logged_page: Page) -> None:
         """TC-PROD-012: 再読み込み後も、カートの内容が保持されること。"""

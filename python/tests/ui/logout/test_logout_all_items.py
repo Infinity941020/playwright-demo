@@ -15,7 +15,7 @@ from utils.ui_assertions.logout_assertions import expect_menu_closed, expect_on_
 
 
 class TestLogoutAllItems:
-    """All Itemsの動作を確かめる。"""
+    """All Itemsの動作を確認する。"""
 
     def test_all_items_from_cart(self, logged_page: Page) -> None:
         """TC-LOGOUT-010: Cart画面でAll Itemsを押すと、Products画面へ遷移し、カートが変わらないこと。"""

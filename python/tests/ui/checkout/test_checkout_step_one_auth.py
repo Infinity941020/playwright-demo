@@ -14,7 +14,7 @@ _NOT_LOGGED_IN_MESSAGE = MESSAGES["login"]["not_logged_in"].format(path="/checko
 
 
 class TestCheckoutStepOneAuth:
-    """未ログイン時のアクセスを確かめる。"""
+    """未ログイン時のアクセスを確認する。"""
 
     def test_redirect_to_login_when_not_logged_in(self, page: Page) -> None:
         """TC-CO1-013: 未ログインで直接アクセスすると、Login画面へ戻されること。"""

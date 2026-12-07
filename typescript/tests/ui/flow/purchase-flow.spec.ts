@@ -30,7 +30,7 @@ test.describe('通しの購入', () => {
     const checkoutFlow = new CheckoutFlow(loggedPage);
 
     // 商品名・商品の番号・価格のどの昇順・降順にもならない並びにして、
-    // 追加した順のまま引き継がれていることを区別できるようにする
+    // 追加した順のまま引き継がれていることを区別できるようにする。
     // 追加する商品の番号は0→4→2
     const addedOrder = [products.bikeLight.name, products.backpack.name, products.onesie.name];
 
@@ -40,7 +40,7 @@ test.describe('通しの購入', () => {
     await expectBadgeCount(checkoutFlow, 3);
 
     // 失敗したときに、画面が移らなかったのか、移った先の中身が違うのかを区別できるように、
-    // 画面が移るたびに、中身より先に、移った先の画面であることを確かめる
+    // 画面が移るたびに、中身より先に、移った先の画面であることを確認する
     await inventoryFlow.openCart();
     await expectOnCartPage(inventoryFlow);
     await expectCartItemNamesInOrder(cartFlow, addedOrder);
@@ -59,7 +59,7 @@ test.describe('通しの購入', () => {
     await checkoutFlow.completePurchase();
 
     // バッジがないことは、Finishの後にCheckout-Complete画面以外のバッジのない画面へ移っても成り立つため、
-    // 先にCheckout-Complete画面であることを確かめる
+    // 先にCheckout-Complete画面であることを確認する
     await expectOnCheckoutCompletePage(checkoutFlow);
     await expectBadgeCount(checkoutFlow, 0);
   });

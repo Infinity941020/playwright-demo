@@ -9,7 +9,7 @@ type CartItem = {
 
 // カートのAPI（一覧・追加・削除）。
 // カートの中身とidの連番は、この関数を呼ぶたびに新しく作る。
-// サーバーはテストごとに新しく立てるため、状態はテストをまたがない
+// サーバーはテストごとに新しく立てるため、テスト間で状態が引き継がれない
 export function createCartHandlers(): Handler[] {
 
   const cart: CartItem[] = [];
@@ -27,7 +27,7 @@ export function createCartHandlers(): Handler[] {
       return { status: 400, body: { error: mockData.cart.invalidPayloadError } };
     }
 
-    // productIdが「0」になった場合も、「値なし」と判定して、「400」を返す
+    // productIdが「0」の場合も、「値なし」と判定して、「400」を返す
     if (!isObject(body) || !hasValue(body.productId)) {
       return { status: 400, body: { error: mockData.cart.invalidPayloadError } };
     }

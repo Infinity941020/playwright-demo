@@ -25,7 +25,7 @@ test.describe('Checkout Complete画面から移った後の状態', () => {
     await checkoutFlow.backHome();
 
     // 失敗したときに、画面が移らなかったのか、カートが空になっていないのかを区別できるように、
-    // 先に商品一覧画面であることを確かめる
+    // 先にProducts画面であることを確認する
     await expectOnInventoryPage(checkoutFlow);
 
     await expectAddToCartButtonShown(inventoryFlow, backpack.name);
@@ -42,7 +42,7 @@ test.describe('Checkout Complete画面から移った後の状態', () => {
     await checkoutFlow.openCart();
 
     // 行が0件であることとバッジがないことは、画面が移る前のComplete画面でも成り立つため、
-    // 先にカート画面であることを確かめる
+    // 先にCart画面であることを確認する
     await expectOnCartPage(checkoutFlow);
 
     await expectCartItemCount(checkoutFlow, 0);

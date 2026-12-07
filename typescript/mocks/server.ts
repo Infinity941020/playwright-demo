@@ -23,7 +23,7 @@ export class MockServer {
 
   private server: Server | undefined;
 
-  // 接続先。起動した後に使う
+  // 接続先。起動した後に使う。
   // 例：http://127.0.0.1:50123
   get baseUrl(): string {
 
@@ -38,7 +38,7 @@ export class MockServer {
     return `http://${address.address}:${port}`;
   }
 
-  // ポートに0を指定して、空いているポートを割り当ててもらう。
+  // ポートに「0」を指定して、空いているポートを割り当ててもらう。
   // 1つのサーバーを2回起動すると、前に立てたサーバーを止められなくなるため、例外にする。
   // 起動を待っているあいだに呼ばれたときも例外にできるよう、作った直後に覚えておき、起動に失敗したら戻す
   async start(): Promise<void> {
@@ -50,7 +50,7 @@ export class MockServer {
     const server = createServer((request, response) => {
 
       // リクエストの受け取りや返事の組み立ての失敗を、ここで受け止めてテストの実行を止めないようにする。
-      // - 返事をまだ送っていなければ、ハンドラーの中の例外と同じ形で500を返す
+      // - 返事をまだ送っていなければ、ハンドラーの中の例外と同じ形で「500」を返す
       // - 返事を送り始めていたり、接続が切れていたりすれば、返事を送れないため、接続を閉じるだけにする
       this.handle(request, response).catch((error: unknown) => {
 
@@ -123,7 +123,7 @@ export class MockServer {
           return handler.resolver(request);
         } catch (error) {
 
-          // ハンドラーの中で起きた例外は、「500」を返す
+          // ハンドラーの中で起きた例外は、「500」を返す。
           // 例：JSONとして読めない本文
           return { status: 500, body: { error: describeError(error) } };
         }
@@ -176,7 +176,7 @@ function describeError(error: unknown): string {
   return `${name}: ${message}`;
 }
 
-// パスがパターンに当てはまれば、{名前}の部分の値を返す。当てはまらなければnullを返す
+// パスがパターンに当てはまれば、{名前}の部分の値を返す。当てはまらなければ「null」を返す。
 // 例：/api/cart/{id}
 function matchPath(pattern: string, path: string): Record<string, string> | null {
 

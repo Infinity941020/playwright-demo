@@ -15,7 +15,7 @@ from utils.ui_assertions.checkout_assertions import (
 
 
 class TestCheckoutStepOneNavigation:
-    """画面遷移を確かめる。"""
+    """画面遷移を確認する。"""
 
     def test_continue_to_step_two(self, logged_page: Page) -> None:
         """TC-CO1-008: 3項目を入力してContinueを押すと、Checkout-Step-Two画面へ遷移すること。"""

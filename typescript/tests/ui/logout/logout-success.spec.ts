@@ -15,13 +15,13 @@ import { products } from '../../../data/products';
 
 test.describe('ログアウト', () => {
 
-  // ログアウトを始める画面（Products・Cart・Complete）だけを切り替えて、同じ確かめ方をする
+  // ログアウトを始める画面（Products・Cart・Complete）だけを切り替えて、同じ方法で確認する
   const startPageCases = [
     {
       id: 'TC-LOGOUT-004',
       title: 'Products画面からログアウトすると、空の Login画面へ遷移すること',
 
-      // ログイン済みの画面は、商品一覧画面を開いた状態で始まるため、何もしない
+      // ログイン済みの画面は、Products画面を開いた状態で始まるため、何もしない
       openStartPage: async (_page: Page) => {},
     },
     {

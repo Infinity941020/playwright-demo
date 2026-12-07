@@ -23,7 +23,7 @@ test.describe('Checkout Step One画面とカートの関係', () => {
     await checkoutFlow.cancelFromStepOne();
 
     // 失敗したときに、画面が移らなかったのか、カートの内容が変わったのかを区別できるように、
-    // 先にカート画面であることを確かめる
+    // 先にCart画面であることを確認する
     await expectOnCartPage(checkoutFlow);
 
     // 並び順は別のテストで確認するため、ここでは確認しない

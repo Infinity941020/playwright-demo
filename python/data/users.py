@@ -2,7 +2,7 @@
 
 from data.shared_data import load_shared_data
 
-# 次の4つの組を持つ。左はJSONの鍵の名前
+# 次の4つの組を持つ。左はJSONのキーの名前。
 # - standard：ログインに成功するユーザー
 # - locked：ロックされていて、ログインできないユーザー
 # - wrong_username_only：ユーザー名だけが誤っている組（存在しないユーザー名と、正しいパスワード）

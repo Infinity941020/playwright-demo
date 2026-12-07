@@ -1,7 +1,7 @@
 """カートのAPI（一覧・追加・削除）。
 
 カートの中身とidの連番は、ハンドラーを作るたびに新しく作る。
-サーバーはテストごとに新しく立てるため、状態はテストをまたがない。
+サーバーはテストごとに新しく立てるため、テスト間で状態が引き継がれない。
 """
 
 from mocks.handler_types import Handler, MockRequest, MockResponse, to_number
@@ -24,8 +24,8 @@ def create_cart_handlers() -> list[Handler]:
         if body is None:
             return MockResponse(400, {"error": _INVALID_PAYLOAD_ERROR})
 
-        # productIdが指定されていないときは400を返す
-        # productIdが「0」になった場合も、「値なし」と判定して、「400」を返す
+        # productIdが指定されていないときは「400」を返す。
+        # productIdが「0」の場合も、「値なし」と判定して、「400」を返す
         if not isinstance(body, dict) or not body.get("productId"):
             return MockResponse(400, {"error": _INVALID_PAYLOAD_ERROR})
 

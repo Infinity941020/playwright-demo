@@ -14,7 +14,7 @@ from utils.ui_assertions.checkout_assertions import (
 
 
 class TestCheckoutStepOneCart:
-    """カートとの関係を確かめる。"""
+    """カートとの関係を確認する。"""
 
     def test_cart_unchanged_after_cancel(self, logged_page: Page) -> None:
         """TC-CO1-012: CancelでCart画面へ戻っても、カートの内容とバッジが変わらないこと。"""

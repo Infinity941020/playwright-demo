@@ -1,5 +1,5 @@
 // モックのリクエスト・レスポンス・ハンドラーの形と、ハンドラーが共通で使う値の判定。
-// ハンドラーごとに値の扱いがずれないように、値の判定はここにまとめる
+// 値の判定は、ハンドラーごとに書かず、ここにまとめる
 
 export class MockRequest {
 
@@ -27,7 +27,7 @@ export class MockRequest {
     return this.headers[name.toLowerCase()];
   }
 
-  // 本文をJSONとして読む。本文が空のときは、値がないとしてnullを返す。
+  // 本文をJSONとして読む。本文が空のときは、値がないとして「null」を返す。
   // JSONとして読めないときは例外になる。
   // Logout以外のハンドラーのように、例外をハンドラーの中で受け止めないときは、サーバーが「500」を返す
   json(): unknown {
@@ -48,7 +48,7 @@ export type MockResponse = {
 export type Handler = {
   method: string;
 
-  // {名前}の部分は、リクエストのparamsに入る
+  // {名前}の部分は、リクエストのparamsに入る。
   // 例：/api/cart/{id}
   path: string;
 
@@ -78,12 +78,12 @@ export function hasValue(value: unknown): boolean {
   return true;
 }
 
-// 10進の数の書き方だけを数と判定し、16進などの書き方は数と判定しない。
-// 符号、小数点、指数、桁の間の「_」、inf・infinity・nanは、10進の数の書き方に含める
+// Number()は16進などの書き方も数にするため、10進の書き方だけを数と判定する。
+// 符号、小数点、指数、桁の間の「_」、inf・infinity・nanは、10進の書き方に含める
 const DECIMAL_PATTERN = /^[+-]?(\d(_?\d)*(\.(\d(_?\d)*)?)?|\.\d(_?\d)*)([eE][+-]?\d(_?\d)*)?$/;
 const SPECIAL_PATTERN = /^([+-]?)(inf|infinity|nan)$/i;
 
-// パスの値を数にする。数でなければnullを返す
+// パスの値を数にする。数でなければ「null」を返す
 export function toNumber(value: string): number | null {
 
   const text = value.trim();

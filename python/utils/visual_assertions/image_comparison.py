@@ -20,7 +20,7 @@ _DIFF_COLOR = (255, 0, 0)
 class ComparisonResult:
     """比べた結果。
 
-    大きさが違うときは、違う画素の割合を1.0とし、差分の画像は作らない。
+    大きさが違うときは、違う画素の割合を「1.0」とし、差分の画像は作らない。
     """
 
     sizes_match: bool
@@ -40,7 +40,7 @@ def compare_images(expected: Image.Image, actual: Image.Image) -> ComparisonResu
     red, green, blue = ImageChops.difference(expected_rgb, actual_rgb).split()
     max_channel_diff = ImageChops.lighter(ImageChops.lighter(red, green), blue)
 
-    # 違う画素を255、それ以外を0にした画像を作る
+    # 違う画素を「255」、それ以外を「0」にした画像を作る
     diff_mask = max_channel_diff.point(lambda value: 255 if value > PIXEL_THRESHOLD else 0)
     diff_pixel_count = diff_mask.histogram()[255]
 

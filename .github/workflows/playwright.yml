@@ -53,7 +53,7 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/ui
 
-      # 再実行で成功したテストの件数は報告用のため、集計に失敗してもテストの合否には影響させない
+      # 再実行で成功したテスト（flaky）の件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -99,7 +99,7 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/api
 
-      # 再実行で成功したテストの件数は報告用のため、集計に失敗してもテストの合否には影響させない
+      # 再実行で成功したテスト（flaky）の件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -145,7 +145,7 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/visual
 
-      # 再実行で成功したテストの件数は報告用のため、集計に失敗してもテストの合否には影響させない
+      # 再実行で成功したテスト（flaky）の件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -214,7 +214,7 @@ jobs:
           .venv/bin/python -m pytest tests/ui --tracing retain-on-failure --screenshot only-on-failure
           --reruns 2 --junitxml=test-results/junit.xml
 
-      # 再実行で成功したテストの件数は報告用のため、集計に失敗してもテストの合否には影響させない
+      # 再実行で成功したテスト（flaky）の件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -257,7 +257,7 @@ jobs:
         working-directory: python
         run: .venv/bin/python -m pytest tests/api --reruns 2 --junitxml=test-results/junit.xml
 
-      # 再実行で成功したテストの件数は報告用のため、集計に失敗してもテストの合否には影響させない
+      # 再実行で成功したテスト（flaky）の件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -300,7 +300,7 @@ jobs:
         working-directory: python
         run: .venv/bin/python -m pytest tests/visual -m visual --reruns 2 --junitxml=test-results/junit.xml
 
-      # 再実行で成功したテストの件数は報告用のため、集計に失敗してもテストの合否には影響させない
+      # 再実行で成功したテスト（flaky）の件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -337,7 +337,7 @@ jobs:
           uv venv --python 3.14 .venv
           uv pip install --python .venv/bin/python -r requirements-dev.txt
 
-      # 基準画像を撮るときに使うスクリプトも、Pythonのテストの環境で動かすため、一緒に確認する。
+      # CIで使うPythonのスクリプトも、同じ決まりで、一緒に確認する。
       # 指摘は、プルリクエストの差分の画面にも出す
       - name: Run Lint
         working-directory: python
@@ -390,12 +390,12 @@ jobs:
           LINT_PY_RESULT: ${{ needs.python-lint.result }}
         run: |
           # 待つジョブの結果から、見出しを決める。
-          # failure：どれかが失敗。
+          # 「failure」：どれかが失敗。
           # not_completed：失敗はないが、全部は成功していない。
           #   例：キャンセル・スキップ
-          # success：全部が成功。
+          # 「success」：全部が成功。
           # 自動マージは全部が成功したときだけ進むので、下の ⚠️ も同じ判定を使う。
-          # 見出しも同じ判定にして、キャンセルされた実行が ✅ と出ないようにするため
+          # キャンセルされた実行が ✅ と出ないように、見出しも同じ判定にする
           CI_STATE=success
           for result in "${UI_TS_RESULT}" "${API_TS_RESULT}" "${VISUAL_TS_RESULT}" "${TYPECHECK_TS_RESULT}" \
                         "${UI_PY_RESULT}" "${API_PY_RESULT}" "${VISUAL_PY_RESULT}" "${LINT_PY_RESULT}"; do
@@ -423,7 +423,7 @@ jobs:
             fi
           }
 
-          # 所要時間が取れなかった場合でも通知は送り、時間の部分だけunknownにする
+          # 所要時間が取れなかった場合でも通知は送り、時間の部分だけ「unknown」にする
           RUN_API="repos/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
           # CI全体：この実行が始まった時刻から、notifyのジョブが動いた今の時刻まで
@@ -449,7 +449,7 @@ jobs:
             local started="" completed="" start_epoch end_epoch
             IFS=$'\t' read -r _ started completed \
               < <(awk -F '\t' -v name="$1" '$1 == name' <<< "${JOB_TIMES}" | head -n 1) || true
-            # 時刻を読めなかったときは、dateに渡さずにunknownにする
+            # 時刻を読めなかったときは、dateに渡さずに「unknown」にする
             if [[ -z "${started}" || -z "${completed}" ]]; then
               echo "unknown"
               return
@@ -492,11 +492,12 @@ jobs:
 
           # DependabotのプルリクエストのBranchに印を付ける。
           # 🔴：npmとpipの小さな更新のまとめ以外。
+          #   自動でマージせず、人のマージを待つため、🔴を付ける。
           #   例：Actionsのまとめ・メジャー・ruff・脆弱性の修正
-          #   自動でマージせず、人のマージを待つため。
           # ⚠️：npmとpipの小さな更新のまとめで、全部は成功していないもの。
+          #   自動マージは全部が成功したときだけ進むので、成功しなかったときも、
+          #   残ることをその場で知らせるため、⚠️を付ける。
           #   例：失敗・キャンセル
-          #   自動マージは全部が成功したときだけ進むので、成功しなかったときも、残ることをその場で知らせるため。
           BRANCH_TEXT="${CI_BRANCH}"
           if [[ "${CI_BRANCH}" == dependabot/* ]]; then
             case "${CI_BRANCH}" in
@@ -509,8 +510,8 @@ jobs:
             esac
           fi
 
-          # Slackで特別な意味を持つ < > & を置き換えてから、JSONの文字列として逃がして入れる。
-          # ブランチ名に < や " などが入っても、Slackの表示と送る中身が崩れないようにするため。
+          # ブランチ名に「<」や「"」などが入っても、Slackの表示と送る中身が崩れないように、
+          # Slackで特別な意味を持つ「<」「>」「&」を置き換えてから、JSONの文字列として逃がして入れる。
           # 逃がせなかったときも、通知は送る
           SLACK_ESC='gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;")'
           if ! BRANCH_ESC=$(jq -rn --arg s "${BRANCH_TEXT}" "\$s | ${SLACK_ESC} | @json | .[1:-1]"); then

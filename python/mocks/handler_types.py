@@ -21,7 +21,7 @@ class MockRequest:
         return self.headers.get(name.lower())
 
     def json(self) -> Any:
-        """本文をJSONとして読む。本文が空のときは、値がないとしてNoneを返す。
+        """本文をJSONとして読む。本文が空のときは、値がないとして「None」を返す。
 
         JSONとして読めないときは例外になる。
         Logout以外のハンドラーのように、例外をハンドラーの中で受け止めないときは、サーバーが「500」を返す。
@@ -40,14 +40,14 @@ class MockResponse:
 @dataclass
 class Handler:
     method: str
-    # {名前}の部分に当てはまった値は、名前ごとにリクエストへ渡す
+    # {名前}の部分に当てはまった値は、名前ごとにリクエストへ渡す。
     # 例：/api/cart/{id}
     path: str
     resolver: Callable[[MockRequest], MockResponse]
 
 
 def to_number(value: str) -> float | None:
-    """パスの値を数にする。数でなければNoneを返す。"""
+    """パスの値を数にする。数でなければ「None」を返す。"""
     try:
         return float(value)
     except ValueError:

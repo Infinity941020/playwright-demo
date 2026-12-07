@@ -9,7 +9,7 @@ pytestmark = pytest.mark.visual
 
 
 class TestInventoryVisual:
-    """Products画面の見た目を確かめる。"""
+    """Products画面の見た目を確認する。"""
 
     def test_inventory_page_matches_snapshot(self, logged_page: Page) -> None:
         """TC-VIS-002: Products画面の見た目が、基準画像と一致すること。

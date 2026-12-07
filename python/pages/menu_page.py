@@ -22,8 +22,9 @@ class MenuPage:
         self.logout_link: Locator = page.locator('[data-test="logout-sidebar-link"]')
 
     def wait_until_menu_closed(self) -> None:
-        """閉じる動きの途中で開くと、開いた判定でも項目が隠れたままになるため、
-        閉じたメニューの項目が表示されなくなるまで待機する。
+        """閉じたメニューの項目が表示されなくなるまで待機する。
+
+        閉じる動きの途中で開くと、開いた判定でも項目が隠れたままになるため、閉じ終わるまで待機する。
         """
         expect(self.menu_items.first).to_be_hidden()
 
@@ -43,9 +44,9 @@ class MenuPage:
         self.logout_link.click()
 
     def expect_menu_opened(self) -> None:
-        """メニューが開いていることを、aria-hidden属性と最初の項目の表示の両方で確かめる。
+        """メニューが開いていることを、aria-hidden属性と最初の項目の表示の両方で確認する。
 
-        aria-hidden属性が「false」で開いた判定でも、項目が隠れたままのことがあるため。
+        aria-hidden属性が「false」で開いた判定でも、項目が隠れたままのことがあるため、両方を確認する。
         """
         expect(self.menu_area).to_have_attribute("aria-hidden", "false")
         expect(
@@ -57,7 +58,7 @@ class MenuPage:
         expect(self.menu_area).to_have_attribute("aria-hidden", "true")
 
     def expect_menu_items(self, item_names: list[str]) -> None:
-        """メニューの「項目」の並び順と表示を確認する。"""
+        """メニューの「項目」が渡した順に並び、表示されていることを確認する。"""
         expect(self.menu_items).to_have_text(item_names)
         for item in self.menu_items.all():
             expect(item).to_be_visible()

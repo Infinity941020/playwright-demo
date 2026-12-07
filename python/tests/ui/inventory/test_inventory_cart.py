@@ -12,7 +12,7 @@ from utils.ui_assertions.inventory_assertions import (
 
 
 class TestInventoryCart:
-    """カートへの追加と削除を確かめる。"""
+    """カートへの追加と削除を確認する。"""
 
     def test_add_to_cart_changes_button_and_badge(self, logged_page: Page) -> None:
         """TC-PROD-006: Add to cartを押すと、ボタンがRemoveに変わり、バッジが1になること。"""

@@ -22,7 +22,7 @@ test.describe('All Items', () => {
 
       await logoutFlow.openAllItems();
 
-      // メニューが閉じていることは、画面が移る前でも成り立ちうるため、先に商品一覧画面であることを確かめる
+      // メニューが閉じていることは、画面が移る前でも成り立ちうるため、先にProducts画面であることを確認する
       await expectOnInventoryPage(logoutFlow);
 
       await expectMenuClosed(logoutFlow);

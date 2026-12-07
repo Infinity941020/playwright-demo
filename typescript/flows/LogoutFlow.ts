@@ -4,16 +4,16 @@ import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 
 // 左上のメニューでの操作（開閉・ログアウト・All Items）と、その結果の確認を、利用者の操作の単位でまとめる。
-// - メニューの項目を押す操作は、必ずメニューを開き、開いたことを確かめてから押す
-// - ログアウトする操作は、ログイン画面へ戻ったことまで確かめる。ほかの押す操作は、移った先の画面を確かめない
+// - メニューの項目を押す操作は、必ずメニューを開き、開いたことを確認してから押す
+// - ログアウトする操作は、Login画面へ戻ったことまで確認する。ほかの押す操作は、移った先の画面を確認しない
 export class LogoutFlow {
 
   private readonly menu: MenuPage;
 
-  // ログアウトした後に移るログイン画面の表示を確かめるためと、ブラウザの「戻る」を押すために使う
+  // ログアウトした後に移るLogin画面の表示を確認するためと、ブラウザの「戻る」を押すために使う
   private readonly loginPage: LoginPage;
 
-  // All Itemsを押した後に移る、商品一覧画面の表示を確かめるために使う
+  // All Itemsを押した後に移る、Products画面の表示を確認するために使う
   private readonly inventoryPage: InventoryPage;
 
   constructor(page: Page) {
@@ -23,7 +23,7 @@ export class LogoutFlow {
     this.inventoryPage = new InventoryPage(page);
   }
 
-  // メニューを開く。閉じたことを確かめるテストが、開かなかったときにも成功してしまわないように、開いたことを確かめる
+  // メニューを開く。閉じたことを確認するテストが、開かなかったときにも成功してしまわないように、開いたことを確認する
   async openMenu() {
 
     await this.menu.waitUntilMenuClosed();
@@ -39,7 +39,7 @@ export class LogoutFlow {
     await this.menu.pressEscape();
   }
 
-  // ログアウトした後の確認が、ログアウトできていない画面のまま進まないように、ログイン画面へ戻ったことまで確かめる
+  // ログアウトした後の確認が、ログアウトできていない画面のまま進まないように、Login画面へ戻ったことまで確認する
   async logout() {
 
     await this.openMenu();

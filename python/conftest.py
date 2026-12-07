@@ -12,8 +12,9 @@ from playwright.sync_api import expect
 from utils.timeouts import EXPECT_TIMEOUT_MS
 from utils.visual_assertions.screenshot_assertions import set_update_snapshots
 
-# APIの返事の確認は、値を直接比べて確かめる。
-# 失敗したときに、比べた2つの値を表示させるため、読み込まれる前に対象に加える
+# APIの返事の確認は、assertで値を直接比べる。
+# pytestは、自分で読み込むテストのファイル以外では、assertの失敗時に比べた値を表示しないため、
+# 読み込まれる前に、書き換えの対象に加える
 pytest.register_assert_rewrite("utils.api_assertions")
 
 pytest_plugins = ["fixtures.login_fixture", "fixtures.api_fixture"]

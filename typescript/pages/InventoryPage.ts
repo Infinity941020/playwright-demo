@@ -2,11 +2,11 @@ import { Page, Locator, expect } from '@playwright/test';
 import { urls } from '../utils/urls';
 import { exactText } from '../utils/regExp';
 
-// 商品一覧画面の操作と、画面の表示の確認をまとめる。
+// Products画面の操作と、画面の表示の確認をまとめる。
 // - 並べ替えで並び順が変わっても同じ商品を操作できるように、
-//   商品ごとの部分は、商品名で商品のカードを探してから、その中で探す
+//   商品ごとの部分は、商品名で商品のカードを探してから、その中で探す。
 //   例：ボタン・価格
-// - 画面を開く操作は表示を確かめないので、確かめるときは呼び出す側で表示を確かめる処理も呼ぶ
+// - 画面を開く操作は表示を確認しないので、確認するときは呼び出す側で表示を確認する処理も呼ぶ
 export class InventoryPage {
 
   private readonly page: Page;
@@ -83,7 +83,7 @@ export class InventoryPage {
     await this.item(productName).locator(this.itemImageLinks).click();
   }
 
-  // 商品一覧画面が表示されていることを、URLの完全な一致と、商品一覧の表示で確認する
+  // Products画面が表示されていることを、URLの完全な一致と、商品一覧の表示で確認する
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.inventory);
@@ -94,10 +94,10 @@ export class InventoryPage {
     await expect(this.inventoryItems).toHaveCount(count);
   }
 
-  // すべての商品に、画像・商品名・説明・価格・Add to cartボタンが表示されていることを確かめる
+  // すべての商品に、画像・商品名・説明・価格・Add to cartボタンが表示されていることを確認する
   async expectAllProductElementsVisible() {
 
-    // 商品がまだ表示されていないと、何も確かめずに終わってしまうため、最初の商品が表示されるのを待つ
+    // 商品がまだ表示されていないと、何も確認せずに終わってしまうため、最初の商品が表示されるのを待つ
     await expect(this.inventoryItems.first()).toBeVisible();
 
     for (const item of await this.inventoryItems.all()) {
@@ -114,12 +114,12 @@ export class InventoryPage {
     await expect(this.item(productName).locator(this.itemPrices)).toHaveText(price);
   }
 
-  // 商品名が、渡した順に並んでいることを確かめる
+  // 商品名が、渡した順に並んでいることを確認する
   async expectProductNames(productNames: string[]) {
     await expect(this.itemNames).toHaveText(productNames);
   }
 
-  // 価格が、渡した順に並んでいることを確かめる
+  // 価格が、渡した順に並んでいることを確認する
   async expectProductPrices(prices: string[]) {
     await expect(this.itemPrices).toHaveText(prices);
   }

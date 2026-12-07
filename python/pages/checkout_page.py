@@ -1,6 +1,6 @@
 """Checkoutの3つの画面（Step-One・Step-Two・Complete）の操作と、画面の表示の確認をまとめる。
 
-- ほかの画面と同じく1画面1クラスにするため、クラスは画面ごとに分ける
+- 1画面1クラスにするため、クラスは画面ごとに分ける
 - 並び順や位置に頼らずに商品を決めるため、商品ごとの部分は、商品名で商品の行を探してから、その中で探す
 - ログインしていないときに開くと、その画面ではなくLogin画面が出るため、
   画面を開く操作は、表示までは確認しない。表示の確認は、呼び出す側で別に行う
@@ -51,7 +51,7 @@ class CheckoutStepOnePage:
         self.error_close_button.click()
 
     def expect_on_page(self) -> None:
-        """Checkout-Step-One画面が表示されていることを確かめる。"""
+        """Checkout-Step-One画面が表示されていることを確認する。"""
         expect(self.page).to_have_url(URLS["checkout_step_one"])
         expect(self.continue_button).to_be_visible()
 
@@ -73,7 +73,7 @@ class CheckoutStepOnePage:
         expect(self.error_message_locator).to_have_text(message)
 
     def expect_no_error(self) -> None:
-        """エラー表示の要素そのものが画面にないことを確かめる。"""
+        """エラー表示の要素そのものが画面にないことを確認する。"""
         expect(self.error_message_locator).to_have_count(0)
 
     def expect_info_values(self, first_name: str, last_name: str, postal_code: str) -> None:
@@ -122,13 +122,14 @@ class CheckoutStepTwoPage:
         self._item(product_name).locator('[data-test="inventory-item-name"]').click()
 
     def expect_on_page(self) -> None:
-        """Checkout-Step-Two画面が表示されていることを確かめる。"""
+        """Checkout-Step-Two画面が表示されていることを確認する。"""
         expect(self.page).to_have_url(URLS["checkout_step_two"])
         expect(self.finish_button).to_be_visible()
 
     def expect_page_layout(self) -> None:
-        """商品の行と金額を除く、「タイトル」・「一覧の見出し」・「支払いと配送の情報」・
-        「金額の見出し」・「ボタン」の表示を確認する。
+        """商品の行と金額を除く、画面の表示を確認する。
+
+        確認する表示：「タイトル」・「一覧の見出し」・「支払いと配送の情報」・「金額の見出し」・「ボタン」
         """
         expect(self.title).to_have_text("Checkout: Overview")
         expect(self.quantity_label).to_have_text("QTY")
@@ -147,7 +148,7 @@ class CheckoutStepTwoPage:
         expect(self.items).to_have_count(count)
 
     def expect_all_item_elements_visible(self) -> None:
-        """すべての行に、数量（1）・商品名・説明・価格が表示されていることを確かめる。"""
+        """すべての行に、数量（1）・商品名・説明・価格が表示されていることを確認する。"""
         for item in self.items.all():
             expect(item.locator('[data-test="item-quantity"]')).to_have_text("1")
             expect(item.locator('[data-test="inventory-item-name"]')).to_be_visible()
@@ -158,14 +159,14 @@ class CheckoutStepTwoPage:
         expect(self._item(product_name).locator('[data-test="inventory-item-price"]')).to_have_text(price)
 
     def expect_item_names(self, product_names: list[str]) -> None:
-        """商品名が、渡した順に並んでいることを確かめる。"""
+        """商品名が、渡した順に並んでいることを確認する。"""
         expect(self.item_names).to_have_text(product_names)
 
     def expect_item_listed(self, product_name: str) -> None:
         expect(self._item(product_name)).to_have_count(1)
 
     def expect_amounts(self, item_total: str, tax: str, total: str) -> None:
-        """小計・税・合計が、それぞれ渡した文言どおりに表示されていることを確かめる。"""
+        """小計・税・合計が、それぞれ渡した文言どおりに表示されていることを確認する。"""
         expect(self.item_total).to_have_text(item_total)
         expect(self.tax).to_have_text(tax)
         expect(self.total).to_have_text(total)
@@ -188,7 +189,7 @@ class CheckoutCompletePage:
         self.back_home_button.click()
 
     def expect_on_page(self) -> None:
-        """Checkout-Complete画面が表示されていることを確かめる。"""
+        """Checkout-Complete画面が表示されていることを確認する。"""
         expect(self.page).to_have_url(URLS["complete"])
         expect(self.back_home_button).to_be_visible()
 
@@ -196,7 +197,8 @@ class CheckoutCompletePage:
         """カートアイコンを除く、「タイトル」・「見出し」・「本文」・「画像」・「ボタン」の表示を確認する。
 
         画像読み込みの遅延については仕様か不具合か判断できないため、読み込みが完了したかどうかの確認はしない。
-        ただし、読み込む前の画像は表示されていないと判定されるため、表示確認時は読み込みが完了するまで待機する。
+        ただし、読み込む前の画像は表示されていないと判定されるため、
+        表示確認時は、確認の待ち時間の範囲で、読み込みの完了を待機する。
         """
         expect(self.title).to_have_text("Checkout: Complete!")
         expect(self.header).to_have_text("Thank you for your order!")

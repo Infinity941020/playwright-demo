@@ -2,7 +2,8 @@ import { type Handler, type MockRequest, type MockResponse, hasValue, isObject }
 import { mockData } from '../mockData';
 
 // 購入のAPI。
-// 呼び出し回数は、この関数を呼ぶたびに0から数え直す。サーバーはテストごとに新しく立てるため、回数はテストをまたがない
+// 呼び出し回数は、この関数を呼ぶたびに0から数え直す。
+// サーバーはテストごとに新しく立てるため、テスト間で回数が引き継がれない
 export function createCheckoutHandlers(): Handler[] {
 
   let checkoutCount = 0;
@@ -25,7 +26,7 @@ export function createCheckoutHandlers(): Handler[] {
       return { status: 400, body: { error: mockData.checkout.invalidPayloadError } };
     }
 
-    // cartId・userId・totalPriceのどれかが「0」になった場合も、「値なし」と判定して、「400」を返す
+    // cartId・userId・totalPriceのどれかが「0」の場合も、「値なし」と判定して、「400」を返す
     if (
       !isObject(body) ||
       !hasValue(body.cartId) ||

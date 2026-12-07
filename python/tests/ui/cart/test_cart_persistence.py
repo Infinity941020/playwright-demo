@@ -1,7 +1,7 @@
-"""カート画面を再読み込みした後も、カートの内容が保たれることのテスト。
+"""Cart画面を再読み込みした後も、カートの内容が保たれることのテスト。
 
 画面で追加した内容が保存されない不具合も見つけられるように、前提の状態はブラウザの保存領域への書き込みではなく、
-商品一覧画面での操作で作る。
+Products画面での操作で作る。
 """
 
 from playwright.sync_api import Page
@@ -18,7 +18,7 @@ from utils.ui_assertions.inventory_assertions import expect_on_cart_page
 
 
 class TestCartPersistence:
-    """再読み込みした後も、状態が保持されることを確かめる。"""
+    """再読み込みした後も、状態が保持されることを確認する。"""
 
     def test_cart_kept_after_reload(self, logged_page: Page) -> None:
         """TC-CART-010: 再読み込み後も、カートの内容が保持されること。"""

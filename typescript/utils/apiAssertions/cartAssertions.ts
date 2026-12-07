@@ -1,7 +1,7 @@
 import { APIResponse, expect } from '@playwright/test';
 import { expectStatus } from './commonAssertions';
 
-// CartのAPIの返事を確かめる
+// CartのAPIの返事を確認する
 
 const STATUS = {
   OK: 200,
@@ -32,7 +32,7 @@ export async function expectCartBadRequest(response: APIResponse, error: string)
 }
 
 // カートの一覧を取得できたこと（200、行の数と、各行の指定した項目の値が期待値と同じ）。
-// 期待値の各行には、確認したい項目だけを書く。行は追加した順に並ぶ
+// 期待値の各行には、確認したい項目だけを書く。行は追加した順に並ぶ。
 // 例：{ productId: 1 }
 export async function expectGetCartListSuccess(
   response: APIResponse,

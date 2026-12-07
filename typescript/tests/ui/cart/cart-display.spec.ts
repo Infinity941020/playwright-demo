@@ -1,4 +1,4 @@
-// カート画面の表示のテスト
+// Cart画面の表示のテスト
 import { test } from '../../../fixtures/loginFixture';
 import { CartFlow } from '../../../flows/CartFlow';
 import {

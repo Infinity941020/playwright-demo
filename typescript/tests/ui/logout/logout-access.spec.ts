@@ -10,13 +10,13 @@ import { products } from '../../../data/products';
 // URLの定義の誤りに気付けるように、期待値のパスはURLの定義から作らず直接入力する
 const inventoryNotLoggedInMessage = messages.login.notLoggedIn.replace('{path}', '/inventory.html');
 
-// エラーの文言には、商品の番号は含まれない
+// エラーの文言には、商品の番号は含まれない。
 // 例：?id=4
 const productDetailNotLoggedInMessage = messages.login.notLoggedIn.replace('{path}', '/inventory-item.html');
 
 test.describe('ログアウトした後のアクセス', () => {
 
-  // 開く画面と、期待するエラーの文言だけを切り替えて、同じ確かめ方をする
+  // 開く画面と、期待するエラーの文言だけを切り替えて、同じ方法で確認する
   const accessCases = [
     {
       id: 'TC-LOGOUT-007',
@@ -44,8 +44,8 @@ test.describe('ログアウトした後のアクセス', () => {
 
       await accessCase.accessDirectly(inventoryFlow);
 
-      // ログアウトした直後もログイン画面のため、画面の確認だけでは直接開いた結果を確かめられない。
-      // 戻された後に出るエラーの文言を先に確かめる
+      // ログアウトした直後もLogin画面のため、画面の確認だけでは直接開いた結果を確認できない。
+      // 戻された後に出るエラーの文言を先に確認する
       await expectLoginErrorMessage(loginFlow, accessCase.errorMessage);
       await expectOnLoginPage(loginFlow);
     });
@@ -62,8 +62,8 @@ test.describe('ログアウトした後のアクセス', () => {
 
       await logoutFlow.goBackInBrowser();
 
-      // ログアウトした直後もログイン画面のため、画面の確認だけでは「戻る」の結果を確かめられない。
-      // 戻された後に出るエラーの文言を先に確かめる
+      // ログアウトした直後もLogin画面のため、画面の確認だけでは「戻る」の結果を確認できない。
+      // 戻された後に出るエラーの文言を先に確認する
       await expectLoginErrorMessage(loginFlow, inventoryNotLoggedInMessage);
       await expectOnLoginPage(loginFlow);
     },

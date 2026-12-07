@@ -1,5 +1,5 @@
 // 左上のメニューの表示と開閉のテスト。
-// ログイン済みの画面は、商品一覧画面を開いた状態で始まる
+// ログイン済みの画面は、Products画面を開いた状態で始まる
 import { test } from '../../../fixtures/loginFixture';
 import { LogoutFlow } from '../../../flows/LogoutFlow';
 import { expectMenuClosed, expectMenuItems } from '../../../utils/uiAssertions/logoutAssertions';
@@ -15,7 +15,7 @@ test.describe('左上のメニューの表示と開閉', () => {
     await expectMenuItems(logoutFlow);
   });
 
-  // ×ボタン・Escキーの2通りで、閉じる操作だけを切り替えて、同じ確かめ方をする
+  // ×ボタン・Escキーの2通りで、閉じる操作だけを切り替えて、同じ方法で確認する
   const closeCases = [
     {
       id: 'TC-LOGOUT-002',

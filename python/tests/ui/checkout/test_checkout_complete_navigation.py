@@ -12,7 +12,7 @@ from utils.ui_assertions.checkout_assertions import expect_on_cart_page, expect_
 
 
 class TestCheckoutCompleteNavigation:
-    """画面遷移を確かめる。"""
+    """画面遷移を確認する。"""
 
     @pytest.mark.parametrize(
         ("press_button", "expect_destination"),

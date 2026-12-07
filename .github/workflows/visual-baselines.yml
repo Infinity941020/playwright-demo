@@ -3,7 +3,7 @@ name: Visual Baselines
 # 見た目の比較の基準画像を、TypeScriptのテストとPythonのテストで撮って比べる。手動で動かす。
 # 両方の画像が、名前の組と、大きさと全画素まで同じときだけ成功にし、コミットに使う画像を成果物として出す。
 # 両方の撮影が終わった後は、成功でも失敗でも、両方の画像とコミット済みの画像を、比べた結果と一緒に出す。
-# 撮影が失敗したときは、失敗したテストの記録を出す。
+# 撮影が失敗したときは、撮影に失敗した側のテストの記録を出す。
 # リポジトリには書き込まず、基準画像のコミットは、人がプルリクエストで行う
 on:
   workflow_dispatch:
@@ -50,7 +50,7 @@ jobs:
             })();
           " | tee -a "$GITHUB_STEP_SUMMARY"
 
-      # 撮れなかった画像が、コミット済みのまま残って撮れたように見えないよう、消してから撮る
+      # 撮れなかった画像が、コミット済みのまま残って撮れたと判定されないように、消してから撮る
       - name: Capture baselines (TS)
         working-directory: typescript
         run: |
@@ -118,7 +118,7 @@ jobs:
           mkdir -p visual-compare/committed
           git ls-files -z 'shared/visual/*.png' | xargs -0 -r cp -t visual-compare/committed/
 
-      # 撮れなかった画像が、コミット済みのまま残って撮れたように見えないよう、消してから撮る
+      # 撮れなかった画像が、コミット済みのまま残って撮れたと判定されないように、消してから撮る
       - name: Capture baselines (Python)
         id: capture
         working-directory: python

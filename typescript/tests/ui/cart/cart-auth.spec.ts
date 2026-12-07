@@ -1,4 +1,4 @@
-// カート画面を、ログインせずに開いたときのテスト。
+// Cart画面を、ログインせずに開いたときのテスト。
 // ログインした状態を引き継がないように、ログイン済みの画面を用意する部品は使わない
 import { test } from '@playwright/test';
 import { CartFlow } from '../../../flows/CartFlow';

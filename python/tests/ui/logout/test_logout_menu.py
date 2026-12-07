@@ -17,7 +17,7 @@ _MENU_ITEMS = ["All Items", "Dynamic Catalog", "About", "Logout", "Reset App Sta
 
 
 class TestLogoutMenu:
-    """メニューの表示と開閉を確かめる。"""
+    """メニューの表示と開閉を確認する。"""
 
     def test_menu_items_displayed_in_order(self, logged_page: Page) -> None:
         """TC-LOGOUT-001: メニューを開くと、5つの項目が仕様どおりの並び順で表示されること。"""

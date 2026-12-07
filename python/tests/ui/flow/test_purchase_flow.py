@@ -26,7 +26,7 @@ from utils.ui_assertions.inventory_assertions import expect_on_cart_page
 
 
 class TestPurchaseFlow:
-    """商品の追加から購入完了までを、1本で通して確かめる。"""
+    """商品の追加から購入完了までを、1本で通して確認する。"""
 
     def test_purchase_completed_through_screens(self, logged_page: Page) -> None:
         """TC-FLOW-001: 商品の追加から購入完了まで、画面の操作だけで通して購入できること。"""
@@ -48,7 +48,7 @@ class TestPurchaseFlow:
         expect_badge_count(checkout_flow, 3)
 
         # 失敗したときに、画面が移らなかったのか、移った先の中身が違うのかを区別できるように、
-        # 画面が移るたびに、中身より先に、移った先の画面であることを確かめる
+        # 画面が移るたびに、中身より先に、移った先の画面であることを確認する
         inventory_flow.open_cart()
         expect_on_cart_page(inventory_flow)
         expect_cart_item_names_in_order(cart_flow, added_order)
@@ -69,6 +69,6 @@ class TestPurchaseFlow:
         checkout_flow.complete_purchase()
 
         # バッジがないことは、Finishの後にCheckout-Complete画面以外のバッジのない画面へ移っても成り立つため、
-        # 先にCheckout-Complete画面であることを確かめる
+        # 先にCheckout-Complete画面であることを確認する
         expect_on_checkout_complete_page(checkout_flow)
         expect_badge_count(checkout_flow, 0)

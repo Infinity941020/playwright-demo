@@ -1,6 +1,6 @@
-"""カート画面の並び順のテスト。
+"""Cart画面の並び順のテスト。
 
-追加の操作そのものを確かめるため、前提の状態はブラウザの保存領域への書き込みではなく、商品一覧画面での操作で作る。
+追加の操作そのものを確認するため、前提の状態はブラウザの保存領域への書き込みではなく、Products画面での操作で作る。
 """
 
 from playwright.sync_api import Page
@@ -13,7 +13,7 @@ from utils.ui_assertions.inventory_assertions import expect_on_cart_page
 
 
 class TestCartOrder:
-    """並び順を確かめる。"""
+    """並び順を確認する。"""
 
     def test_items_listed_in_added_order(self, logged_page: Page) -> None:
         """TC-CART-003: カートに追加した順に表示されること。"""

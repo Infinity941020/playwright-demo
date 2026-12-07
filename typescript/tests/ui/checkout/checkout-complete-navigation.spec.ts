@@ -10,7 +10,7 @@ import { products } from '../../../data/products';
 
 test.describe('Checkout Complete画面からの画面遷移', () => {
 
-  // Back Home・カートアイコンの2通りで、押すものと移る先の画面だけを切り替えて、同じ確かめ方をする
+  // Back Home・カートアイコンの2通りで、押すものと移る先の画面だけを切り替えて、同じ方法で確認する
   const buttonCases = [
     {
       id: 'TC-CO3-002',

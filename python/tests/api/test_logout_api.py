@@ -14,7 +14,7 @@ _TOKEN = "Bearer mock-token"
 
 
 class TestLogoutApi:
-    """LogoutのAPIを確かめる。"""
+    """LogoutのAPIを確認する。"""
 
     def test_logout_success(self, api_request_context: APIRequestContext) -> None:
         """TC-API-LOGOUT-001: トークンがあり本文が空なら、ログアウトできること。"""

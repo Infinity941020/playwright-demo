@@ -14,7 +14,7 @@ from utils.ui_assertions.inventory_assertions import (
 
 
 class TestInventoryNavigation:
-    """画面遷移を確かめる。"""
+    """画面遷移を確認する。"""
 
     @pytest.mark.parametrize("via", ["name", "image"], ids=["TC-PROD-009", "TC-PROD-010"])
     def test_open_product_detail(self, logged_page: Page, via: Literal["name", "image"]) -> None:

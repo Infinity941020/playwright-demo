@@ -1,4 +1,4 @@
-"""カート画面での商品の削除のテスト"""
+"""Cart画面での商品の削除のテスト"""
 
 from playwright.sync_api import Page
 
@@ -13,7 +13,7 @@ from utils.ui_assertions.cart_assertions import (
 
 
 class TestCartRemove:
-    """カート内の商品の削除を確かめる。"""
+    """カート内の商品の削除を確認する。"""
 
     def test_remove_only_selected_item(self, logged_page: Page) -> None:
         """TC-CART-004: Removeを押すと、その商品の行だけが消え、バッジが1減ること。"""

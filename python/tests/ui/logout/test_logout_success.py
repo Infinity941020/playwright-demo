@@ -31,7 +31,7 @@ def _open_complete_page(page: Page) -> None:
 
 
 class TestLogoutSuccess:
-    """ログアウトを確かめる。"""
+    """ログアウトを確認する。"""
 
     @pytest.mark.parametrize(
         "open_start_page",

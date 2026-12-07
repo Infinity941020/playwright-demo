@@ -1,10 +1,10 @@
 import { Page, expect, test } from '@playwright/test';
 import { EXPECT_TIMEOUT_MS } from '../timeouts';
 
-// 画面の見た目を、基準画像と比べて確かめる。
+// 画面の見た目を、基準画像と比べて確認する。
 // - 画面の表示の確認は、呼び出す側（前提を作る部品）で済ませておく
-// - 撮る前に、フォントと、ページの中の画像の要素（背景として描く絵は含まない）の読み込みが終わるのを待つ。
-//   画面によっては、見出しが出た後も画像の読み込みが続くため
+// - 画面によっては、見出しが出た後も画像の読み込みが続くため、撮る前に、
+//   フォントと、ページの中の画像の要素（背景として描く絵は含まない）の読み込みの完了を待機する
 // - 環境によって足りなかったり無駄だったりするため、固定の時間の待機は使わない
 // - 比べる処理と、失敗したときの画像の保存は、Playwrightの比べる機能に任せる
 
@@ -28,7 +28,7 @@ export async function expectScreenshotMatches(page: Page, snapshotName: string, 
 
   await test.step(`見た目を基準画像と比べる（${snapshotName}）`, async () => {
 
-    // 大きさが違うときに、見た目の違いではなく、大きさの違いとして失敗が分かるよう、先に確かめる
+    // 大きさが違うときに、見た目の違いではなく、大きさの違いとして失敗が分かるよう、先に確認する
     expect(page.viewportSize(), '画面の大きさが設定どおりであること').toEqual(test.info().project.use.viewport);
 
     await page.evaluate(async () => {

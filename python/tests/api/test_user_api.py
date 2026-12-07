@@ -16,7 +16,7 @@ _EXPECTED_USER = {
 
 
 class TestUserApi:
-    """UserのAPIを確かめる。"""
+    """UserのAPIを確認する。"""
 
     def test_get_existing_user(self, api_request_context: APIRequestContext) -> None:
         """TC-API-USER-001: 存在するユーザーの情報が返ること。"""

@@ -10,7 +10,7 @@ from utils.ui_assertions.inventory_assertions import expect_on_inventory_page
 
 
 class TestLoggedPageFixture:
-    """ログイン済みの画面を用意する部品の動作を確かめる。"""
+    """ログイン済みの画面を用意する部品の動作を確認する。"""
 
     def test_logged_page_starts_on_inventory_page(self, logged_page: Page) -> None:
         """テストケースの件数に含めない: ログインの操作をしなくても、商品一覧画面が開いていること。"""

@@ -3,7 +3,7 @@ import { urls } from '../utils/urls';
 import { exactText } from '../utils/regExp';
 
 // Checkoutの3つの画面（Step-One・Step-Two・Complete）の操作と、画面の表示の確認を、画面ごとのクラスでまとめる。
-// 画面を開く操作は表示を確かめないので、確かめるときは呼び出す側で表示を確かめる処理も呼ぶ
+// 画面を開く操作は表示を確認しないので、確認するときは呼び出す側で表示を確認する処理も呼ぶ
 
 // Checkout-Step-One画面（購入者情報の入力）
 export class CheckoutStepOnePage {
@@ -61,8 +61,8 @@ export class CheckoutStepOnePage {
     await this.errorCloseButton.click();
   }
 
-  // Checkout-Step-One画面が表示されていることを確かめる。
-  // 画面の描画を待つため、この画面にしかないContinueボタンが見えることも確かめる
+  // Checkout-Step-One画面が表示されていることを確認する。
+  // 画面の描画を待つため、この画面にしかないContinueボタンが表示されていることも確認する
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.checkoutStepOne);
@@ -86,12 +86,12 @@ export class CheckoutStepOnePage {
     await expect(this.continueButton).toHaveValue('Continue');
   }
 
-  // エラー文言全体が、指定した文言と一致することを確認する。空白の数の違いは確認しない
+  // エラー文言全体が、指定した文言と一致することを確認する。空白の数や前後の空白の違いは区別しない
   async expectErrorMessage(message: string) {
     await expect(this.errorMessage).toHaveText(message);
   }
 
-  // エラー表示の要素そのものが画面にないことを確かめる
+  // エラー表示の要素そのものが画面にないことを確認する
   async expectNoError() {
     await expect(this.errorMessage).toHaveCount(0);
   }
@@ -176,8 +176,8 @@ export class CheckoutStepTwoPage {
     await this.item(productName).locator(this.itemNames).click();
   }
 
-  // Checkout-Step-Two画面が表示されていることを確かめる。
-  // 画面の描画を待つため、この画面にしかないFinishボタンが見えることも確かめる
+  // Checkout-Step-Two画面が表示されていることを確認する。
+  // 画面の描画を待つため、この画面にしかないFinishボタンが表示されていることも確認する
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.checkoutStepTwo);
@@ -206,10 +206,10 @@ export class CheckoutStepTwoPage {
     await expect(this.items).toHaveCount(count);
   }
 
-  // すべての行に、数量（1）・商品名・説明・価格が表示されていることを確かめる
+  // すべての行に、数量（1）・商品名・説明・価格が表示されていることを確認する
   async expectAllItemElementsVisible() {
 
-    // 行がまだ表示されていないと、何も確かめずに終わってしまうため、最初の行が表示されるのを待つ
+    // 行がまだ表示されていないと、何も確認せずに終わってしまうため、最初の行が表示されるのを待つ
     await expect(this.items.first()).toBeVisible();
 
     for (const item of await this.items.all()) {
@@ -225,7 +225,7 @@ export class CheckoutStepTwoPage {
     await expect(this.item(productName).locator(this.itemPrices)).toHaveText(price);
   }
 
-  // 商品名が、渡した順に並んでいることを確かめる
+  // 商品名が、渡した順に並んでいることを確認する
   async expectItemNames(productNames: readonly string[]) {
     await expect(this.items.locator(this.itemNames)).toHaveText(productNames);
   }
@@ -234,7 +234,7 @@ export class CheckoutStepTwoPage {
     await expect(this.item(productName)).toHaveCount(1);
   }
 
-  // 小計・税・合計の文言全体を確認する。空白の数の違いは確認しない
+  // 小計・税・合計の文言全体を確認する。空白の数や前後の空白の違いは区別しない
   async expectAmounts(itemTotal: string, tax: string, total: string) {
 
     await expect(this.itemTotal).toHaveText(itemTotal);
@@ -274,8 +274,8 @@ export class CheckoutCompletePage {
     await this.backHomeButton.click();
   }
 
-  // Checkout-Complete画面が表示されていることを確かめる。
-  // 画面の描画を待つため、この画面にしかないBack Homeボタンが見えることも確かめる
+  // Checkout-Complete画面が表示されていることを確認する。
+  // 画面の描画を待つため、この画面にしかないBack Homeボタンが表示されていることも確認する
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.complete);
@@ -292,7 +292,8 @@ export class CheckoutCompletePage {
     );
 
     // 画像読み込みの遅延については仕様か不具合か判断できないため、読み込みが完了したかどうかの確認はしない。
-    // ただし、読み込む前の画像は表示されていないと判定されるため、表示確認時は読み込みが完了するまで待機する
+    // ただし、読み込む前の画像は表示されていないと判定されるため、
+    // 表示確認時は、確認の待ち時間の範囲で、読み込みの完了を待機する
     await expect(this.image).toBeVisible();
     await expect(this.image).toHaveAttribute('alt', 'Pony Express');
     await expect(this.backHomeButton).toBeVisible();

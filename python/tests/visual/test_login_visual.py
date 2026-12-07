@@ -13,7 +13,7 @@ pytestmark = pytest.mark.visual
 
 
 class TestLoginVisual:
-    """Login画面の見た目を確かめる。"""
+    """Login画面の見た目を確認する。"""
 
     def test_login_page_matches_snapshot(self, page: Page) -> None:
         """TC-VIS-001: Login画面の見た目が、基準画像と一致すること。"""

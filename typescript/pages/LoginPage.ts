@@ -1,8 +1,8 @@
 import { Page, Locator, expect } from '@playwright/test';
 import { urls } from '../utils/urls';
 
-// ログイン画面の入力欄・ボタンへの操作と、画面の表示の確認をまとめる。
-// - 画面を開く操作は表示を確かめないので、確かめるときは呼び出す側で表示を確かめる処理も呼ぶ
+// Login画面の入力欄・ボタンへの操作と、画面の表示の確認をまとめる。
+// - 画面を開く操作は表示を確認しないので、確認するときは呼び出す側で表示を確認する処理も呼ぶ
 // - ログアウトした後のブラウザの「戻る」も、ここで押す
 export class LoginPage {
 
@@ -50,12 +50,12 @@ export class LoginPage {
     await this.clickLogin();
   }
 
-  // エラー文言全体が、指定した文言と一致することを確認する。空白の数の違いは確認しない
+  // エラー文言全体が、指定した文言と一致することを確認する。空白の数や前後の空白の違いは区別しない
   async expectErrorMessage(message: string) {
     await expect(this.errorMessage).toHaveText(message);
   }
 
-  // エラーがないときは、エラー表示の要素が作られないため、要素がないことで確かめる
+  // エラーがないときは、エラー表示の要素が作られないため、要素がないことで確認する
   async expectNoError() {
     await expect(this.errorMessage).toHaveCount(0);
   }
@@ -70,8 +70,8 @@ export class LoginPage {
     await expect(this.passwordInput).toHaveValue('');
   }
 
-  // ログイン画面が表示されていることを確かめる。
-  // 画面の描画を待つため、入力欄とボタンが見えることも確かめる
+  // Login画面が表示されていることを確認する。
+  // 画面の描画を待つため、入力欄とボタンが表示されていることも確認する
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.login);

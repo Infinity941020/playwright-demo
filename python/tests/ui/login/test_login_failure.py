@@ -19,7 +19,7 @@ _LOCKED_OUT_MESSAGE = MESSAGES["login"]["locked_out"]
 
 
 class TestLoginFailure:
-    """ログインの異常系を確かめる。"""
+    """ログインの異常系を確認する。"""
 
     def test_missing_username(self, page: Page) -> None:
         """TC-LOGIN-002: ユーザー名を入力せずにログインすると、失敗すること。"""
@@ -78,6 +78,6 @@ class TestLoginFailure:
 
         login_flow.login(username, "")
 
-        # 入力欄の値はボタンを押す前から同じため、先にエラーの文言で、ログインに失敗したことを確かめる
+        # 入力欄の値はボタンを押す前から同じため、先にエラーの文言で、ログインに失敗したことを確認する
         expect_login_error_message(login_flow, _PASSWORD_REQUIRED_MESSAGE)
         expect_username_retained(login_flow, username)

@@ -1,6 +1,6 @@
-"""ログイン画面の入力欄・ボタンへの操作と、画面の表示の確認をまとめる。
+"""Login画面の入力欄・ボタンへの操作と、画面の表示の確認をまとめる。
 
-- 画面を開く操作は、ほかの画面の開く操作とそろえて、表示までは確かめない。表示の確認は、呼び出す側で別に行う
+- 画面を開く操作は、ほかの画面の開く操作とそろえて、表示までは確認しない。表示の確認は、呼び出す側で別に行う
 - ログアウトした後のブラウザの「戻る」も、ここで押す
 """
 
@@ -42,19 +42,19 @@ class LoginPage:
         expect(self.error_message_locator).to_have_text(message)
 
     def expect_no_error(self) -> None:
-        """エラー表示の要素そのものが画面にないことを確かめる。"""
+        """エラー表示の要素そのものが画面にないことを確認する。"""
         expect(self.error_message_locator).to_have_count(0)
 
     def expect_username_value(self, username: str) -> None:
         expect(self.username_input).to_have_value(username)
 
     def expect_inputs_empty(self) -> None:
-        """ユーザー名・パスワードの入力欄が空であることを確かめる。"""
+        """ユーザー名・パスワードの入力欄が空であることを確認する。"""
         expect(self.username_input).to_have_value("")
         expect(self.password_input).to_have_value("")
 
     def expect_on_login_page(self) -> None:
-        """ログイン画面が表示されていることを確かめる。"""
+        """Login画面が表示されていることを確認する。"""
         expect(self.page).to_have_url(URLS["login"])
         expect(self.login_button).to_be_visible()
         expect(self.username_input).to_be_visible()
