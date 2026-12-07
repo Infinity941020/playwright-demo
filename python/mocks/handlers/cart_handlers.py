@@ -25,7 +25,7 @@ def create_cart_handlers() -> list[Handler]:
             return MockResponse(400, {"error": _INVALID_PAYLOAD_ERROR})
 
         # productId が指定されていないときは 400 を返す
-        # （0 も指定なしと見なす。API の仕様書の「モックにある、意図された仕様か判断できない挙動」）
+        # productIdが「0」になった場合も、「値なし」と判定して、「400」を返す
         if not isinstance(body, dict) or not body.get("productId"):
             return MockResponse(400, {"error": _INVALID_PAYLOAD_ERROR})
 
@@ -41,9 +41,7 @@ def create_cart_handlers() -> list[Handler]:
 
     def delete_cart(request: MockRequest) -> MockResponse:
         cart_id = to_number(request.params["id"])
-        # 存在しない id でも 200 を返す。意図された仕様か不具合か判断できないため、
-        # モックではそのまま再現し、テストでは確かめない
-        # （API の仕様書の「モックにある、意図された仕様か判断できない挙動」）
+        # 存在しないidを指定した場合も、「200」を返す
         cart[:] = [item for item in cart if item["id"] != cart_id]
         return MockResponse(200, {"success": True})
 

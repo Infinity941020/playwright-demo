@@ -1,5 +1,7 @@
-// Checkout Step One画面で入力する購入者情報（名・姓・郵便番号）。
-// 値は両版共通のテストデータ（JSON）にあり、ここでは項目名の書き方だけを TypeScript の書き方に直して渡す
+// Checkout-Step-One画面で入力する氏名や郵便番号等の購入者情報。
+// 購入者情報の項目名の表記は、
+// スネークケース形式からキャメルケース形式に変換する。
+// 例：first_name → firstName
 import sharedCheckout from '../../shared/data/checkout.json' with { type: 'json' };
 
 export type CheckoutInfo = {

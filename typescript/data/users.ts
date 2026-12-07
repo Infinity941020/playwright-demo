@@ -1,5 +1,7 @@
 // ログインに使うユーザー名とパスワード。
-// 値は両版共通のテストデータ（JSON）にあり、ここでは項目名の書き方だけを TypeScript の書き方に直して渡す
+// ユーザー名とパスワードの項目名の表記は、
+// スネークケース形式からキャメルケース形式に変換する。
+// 例：wrong_username_only → wrongUsernameOnly
 import sharedUsers from '../../shared/data/users.json' with { type: 'json' };
 
 type User = {

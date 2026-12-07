@@ -50,7 +50,7 @@ export class LoginPage {
     await this.clickLogin();
   }
 
-  // エラーの文言の全体が、渡した文言と一致することを確かめる
+  // エラー文言全体が、指定した文言と一致することを確認する。空白の数の違いは確認しない
   async expectErrorMessage(message: string) {
     await expect(this.errorMessage).toHaveText(message);
   }

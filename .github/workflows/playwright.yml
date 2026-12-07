@@ -53,7 +53,7 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/ui
 
-      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      # 再実行で成功したテストの件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -99,7 +99,7 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/api
 
-      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      # 再実行で成功したテストの件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -145,7 +145,7 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/visual
 
-      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      # 再実行で成功したテストの件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -198,7 +198,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # Python 3.14 は uv で準備する（準備にかかる時間を短く、一定にするため）
+      # 準備時間を短縮し、安定させるため、Python 3.14 は uv で準備する
       - name: Setup uv
         uses: astral-sh/setup-uv@v10.4.0
 
@@ -214,7 +214,7 @@ jobs:
           .venv/bin/python -m pytest tests/ui --tracing retain-on-failure --screenshot only-on-failure
           --reruns 2 --junitxml=test-results/junit.xml
 
-      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      # 再実行で成功したテストの件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -243,7 +243,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # Python 3.14 は uv で準備する（準備にかかる時間を短く、一定にするため）
+      # 準備時間を短縮し、安定させるため、Python 3.14 は uv で準備する
       - name: Setup uv
         uses: astral-sh/setup-uv@v10.4.0
 
@@ -257,7 +257,7 @@ jobs:
         working-directory: python
         run: .venv/bin/python -m pytest tests/api --reruns 2 --junitxml=test-results/junit.xml
 
-      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      # 再実行で成功したテストの件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -286,7 +286,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # Python 3.14 は uv で準備する（準備にかかる時間を短く、一定にするため）
+      # 準備時間を短縮し、安定させるため、Python 3.14 は uv で準備する
       - name: Setup uv
         uses: astral-sh/setup-uv@v10.4.0
 
@@ -300,7 +300,7 @@ jobs:
         working-directory: python
         run: .venv/bin/python -m pytest tests/visual -m visual --reruns 2 --junitxml=test-results/junit.xml
 
-      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      # 再実行で成功したテストの件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -326,7 +326,7 @@ jobs:
         uses: actions/checkout@v7
 
       # ブラウザを使わないため、コンテナのイメージは使わない。
-      # Python 3.14 は、ほかの Python版のジョブと同じく uv で準備する
+      # 準備時間を短縮し、安定させるため、Python 3.14 は uv で準備する
       - name: Setup uv
         uses: astral-sh/setup-uv@v10.4.0
 
@@ -390,10 +390,10 @@ jobs:
           LINT_PY_RESULT: ${{ needs.python-lint.result }}
         run: |
           # 待つジョブの結果から、見出しを決める。
-          # failure：どれかが失敗。not_completed：失敗はないが、全部は成功していない（取り消し・飛ばしなど）。
+          # failure：どれかが失敗。not_completed：失敗はないが、全部は成功していない（キャンセル・スキップなど）。
           # success：全部が成功。
           # 自動マージは全部が成功したときだけ進むので、下の ⚠️ も同じ判定を使う。
-          # 見出しも同じ判定にして、取り消された実行が ✅ と出ないようにするため
+          # 見出しも同じ判定にして、キャンセルされた実行が ✅ と出ないようにするため
           CI_STATE=success
           for result in "${UI_TS_RESULT}" "${API_TS_RESULT}" "${VISUAL_TS_RESULT}" "${TYPECHECK_TS_RESULT}" \
                         "${UI_PY_RESULT}" "${API_PY_RESULT}" "${VISUAL_PY_RESULT}" "${LINT_PY_RESULT}"; do
@@ -490,10 +490,8 @@ jobs:
           # Dependabot のプルリクエストの Branch に印を付ける。
           # 🔴：npm と pip の小さな更新のまとめ以外（Actions のまとめ・メジャー・ruff・脆弱性の修正）。
           #   自動でマージせず、人のマージを待つため。
-          # ⚠️：npm と pip の小さな更新のまとめで、全部は成功していないもの（失敗・取り消しなど）。
+          # ⚠️：npm と pip の小さな更新のまとめで、全部は成功していないもの（失敗・キャンセルなど）。
           #   自動マージは全部が成功したときだけ進むので、成功しなかったときも、残ることをその場で知らせるため。
-          # グループの名前は、自動マージと通知の見分けにも使っている。
-          # 名前を変えるときは、この名前で検索して、使っている所を一緒に直す
           BRANCH_TEXT="${CI_BRANCH}"
           if [[ "${CI_BRANCH}" == dependabot/* ]]; then
             case "${CI_BRANCH}" in

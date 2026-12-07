@@ -7,7 +7,7 @@ import { expectLoginErrorMessage, expectOnLoginPage } from '../../../utils/uiAss
 import { messages } from '../../../data/messages';
 import { products } from '../../../data/products';
 
-// 開く URL の定義が誤っていても気づけるように、パスは URL の定義から作らず、テストケースの期待結果と同じ値を書く
+// URLの定義の誤りに気付けるように、期待値のパスはURLの定義から作らず直接入力する
 const inventoryNotLoggedInMessage = messages.login.notLoggedIn.replace('{path}', '/inventory.html');
 
 // エラーの文言には、商品の番号（?id=4）は含まれない

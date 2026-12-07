@@ -1,5 +1,7 @@
 // テストで開く各画面の URL。
-// 値は両版共通のテストデータ（JSON）にあり、ここでは項目名の書き方だけを TypeScript の書き方に直して渡す
+// URLの画面名の表記は、
+// スネークケース形式からキャメルケース形式に変換する。
+// 例：inventory_item → inventoryItem
 import sharedUrls from '../../shared/data/urls.json' with { type: 'json' };
 
 export const urls: {

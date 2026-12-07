@@ -4,8 +4,7 @@ import { EXPECT_TIMEOUT_MS, TEST_TIMEOUT_MS } from './utils/timeouts';
 const isCI = !!process.env.CI;
 
 // テストの実行のしかた（テストの種類ごとのブラウザ、並列の数、再実行、制限時間、記録の残し方）を、
-// CI と手元のそれぞれについて決める。
-// 見た目の比較の撮影の条件は、見た目の比較の仕様書にある
+// CI と手元のそれぞれについて決める
 
 export default defineConfig({
 

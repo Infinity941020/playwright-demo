@@ -62,8 +62,7 @@ class TestPurchaseFlow:
         expect_on_checkout_step_two_page(checkout_flow)
         expect_step_two_item_names_in_order(checkout_flow, added_order)
 
-        # 期待する金額は、計算で作らず、テストケースと同じ値を書く
-        # （テストの計算が画面と同じ誤りをしても気づけるように）
+        # 商品選択時の小計・税・合計値の誤りに気付けるように、期待値の金額は計算せず直接入力する
         expect_step_two_amounts(checkout_flow, "Item total: $47.97", "Tax: $3.84", "Total: $51.81")
 
         checkout_flow.complete_purchase()

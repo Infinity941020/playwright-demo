@@ -6,7 +6,7 @@ import { LoginFlow } from '../../../flows/LoginFlow';
 import { expectLoginErrorMessage, expectOnLoginPage } from '../../../utils/uiAssertions/loginAssertions';
 import { messages } from '../../../data/messages';
 
-// 開く URL の定義が誤っていても気づけるように、パスは URL の定義から作らず、テストケースの期待結果と同じ値を書く
+// URLの定義の誤りに気付けるように、期待値のパスはURLの定義から作らず直接入力する
 const notLoggedInMessage = messages.login.notLoggedIn.replace('{path}', '/cart.html');
 
 test.describe('カート画面の認証', () => {

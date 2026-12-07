@@ -21,8 +21,7 @@ def create_checkout_handlers() -> list[Handler]:
 
         checkout_count += 1
 
-        # 呼び出し回数の上限。意図された仕様か不具合か判断できないため、モックではそのまま再現し、テストでは確かめない
-        # （API の仕様書の「モックにある、意図された仕様か判断できない挙動」）
+        # 呼び出し回数が上限に達した場合は、「401」を返す
         if checkout_count >= _CHECKOUT["call_limit"]:
             return MockResponse(
                 401,
@@ -32,7 +31,7 @@ def create_checkout_handlers() -> list[Handler]:
         if body is None:
             return MockResponse(400, {"error": _CHECKOUT["invalid_payload_error"]})
 
-        # 0 も指定なしと見なす（API の仕様書の「モックにある、意図された仕様か判断できない挙動」）
+        # cartId・userId・totalPriceのどれかが「0」になった場合も、「値なし」と判定して、「400」を返す
         if not isinstance(body, dict) or not body.get("cartId") or not body.get("userId") or not body.get("totalPrice"):
             return MockResponse(400, {"error": _CHECKOUT["invalid_payload_error"]})
 
@@ -40,8 +39,7 @@ def create_checkout_handlers() -> list[Handler]:
             201,
             {
                 "success": True,
-                # 呼び出した時刻をミリ秒で入れる
-                # （API の仕様書の「モックにある、意図された仕様か判断できない挙動」）
+                # checkoutIdには、呼び出した時刻をミリ秒で入れる
                 "checkoutId": int(time.time() * 1000),
                 "cartId": body["cartId"],
                 "userId": body["userId"],

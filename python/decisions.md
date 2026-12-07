@@ -852,12 +852,18 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   ・影響範囲（追加）：shared/visual/、.github/workflows/visual-baselines.yml、.github/scripts/compare_visual_baselines.py、
     typescript/playwright.config.ts、python/conftest.py、両版の見た目の比較の部品
     （typescript/utils/visualAssertions/screenshotAssertions.ts、python/utils/visual_assertions/screenshot_assertions.py）
-- 追記（2026-12-04）: Playwright の初期値に頼っていた2つの値（見た目の比較の閾値 0.2、確かめの待ち時間 5秒）を、
-  TS版の設定にはっきり書いた。閾値は見た目の比較の部品で比べるときの設定に、
-  確かめの待ち時間は制限時間の値をまとめた所に置き、テストの設定と、画像の読み込みを待つ上限の両方で使う。
-  理由：初期値が変わっても、両版の厳しさと、画像の読み込みを待つ上限がずれないようにするため。
+- 追記（2026-12-07）：Playwright の初期値に頼っていた値を、設定にはっきり書いた。
+  見た目の比較の閾値：TS版は 0.2（Playwright の比べ方での色の差の割合）を、見た目の比較の部品の比べ方の設定に書いた。
+  Python版と、基準画像を比べるスクリプトは、赤・緑・青の差の最大値に対する 51（255 × 0.2）を使い、
+  TS版の 0.2 に対応させている。
+  色の差の測り方が違うため、厳しさは近いが同じではない。
+  確認の待ち時間：両版とも 5秒を設定にはっきり書いた。この値は、見た目の比較だけでなく、すべての expect の確認に効く。
+  TS版の値は、すべての確認と、画像読み込みの待機上限に使う。
+  Python版の画像読み込みの待機上限は、ページの待ち時間（30秒）のままで、TS版と違う。そろえるかは別に決める。
+  理由：初期値が変わっても、対応させた値と確認の待ち時間がずれないようにするため。
   影響範囲（追記）：typescript/utils/visualAssertions/screenshotAssertions.ts、typescript/utils/timeouts.ts、
-  typescript/playwright.config.ts
+  typescript/playwright.config.ts、python/utils/timeouts.py、python/conftest.py、
+  python/utils/visual_assertions/image_comparison.py、.github/scripts/compare_visual_baselines.py
 
 ## 論点22: CI の OS を固定する
 

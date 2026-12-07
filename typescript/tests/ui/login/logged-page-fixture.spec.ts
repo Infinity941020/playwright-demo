@@ -1,4 +1,4 @@
-// ログイン済みの画面を用意する部品が、正しく動くことを確かめるテスト（テストケースの件数には含めない）。
+// ログイン済みの画面を用意する部品が、正しく動くことを確認するテスト。
 // ログイン済みの状態から始める各画面のテストは、この部品を使っている
 import { test } from '../../../fixtures/loginFixture';
 import { InventoryFlow } from '../../../flows/InventoryFlow';

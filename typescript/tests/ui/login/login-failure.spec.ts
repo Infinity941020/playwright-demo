@@ -91,7 +91,7 @@ test.describe('ログインの異常系', () => {
 
     await loginFlow.login(username, '');
 
-    // テストケースの手順どおり、エラーが出たことを確かめてから、ユーザー名の入力値を確かめる
+    // エラー表示を確認してから、ユーザー名の入力値を確認する
     await expectLoginErrorMessage(loginFlow, messages.login.passwordRequired);
     await expectUsernameRetained(loginFlow, username);
   });

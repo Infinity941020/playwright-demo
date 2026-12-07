@@ -69,7 +69,7 @@ export class CheckoutStepOnePage {
     await expect(this.continueButton).toBeVisible();
   }
 
-  // 仕様書の項目一覧のうち、画面タイトル・3つの入力欄のプレースホルダー・2つのボタンを確かめる
+  // 「タイトル」・「入力欄のプレースホルダー」・「ボタン」の表示を確認する
   async expectPageLayout() {
 
     await expect(this.title).toHaveText('Checkout: Your Information');
@@ -86,7 +86,7 @@ export class CheckoutStepOnePage {
     await expect(this.continueButton).toHaveValue('Continue');
   }
 
-  // エラーの文言の全体が、渡した文言と一致することを確かめる
+  // エラー文言全体が、指定した文言と一致することを確認する。空白の数の違いは確認しない
   async expectErrorMessage(message: string) {
     await expect(this.errorMessage).toHaveText(message);
   }
@@ -184,8 +184,8 @@ export class CheckoutStepTwoPage {
     await expect(this.finishButton).toBeVisible();
   }
 
-  // 仕様書の項目一覧のうち、商品の行と金額を除く項目
-  // （タイトル・一覧の見出し・支払いと配送の情報・金額の見出し・2つのボタン）を確かめる
+  // 商品の行と金額を除く、「タイトル」・「一覧の見出し」・「支払いと配送の情報」・
+  // 「金額の見出し」・「ボタン」の表示を確認する
   async expectPageLayout() {
 
     await expect(this.title).toHaveText('Checkout: Overview');
@@ -234,7 +234,7 @@ export class CheckoutStepTwoPage {
     await expect(this.item(productName)).toHaveCount(1);
   }
 
-  // 小計・税・合計の表示の文言の全体を確かめる
+  // 小計・税・合計の文言全体を確認する。空白の数の違いは確認しない
   async expectAmounts(itemTotal: string, tax: string, total: string) {
 
     await expect(this.itemTotal).toHaveText(itemTotal);
@@ -282,7 +282,7 @@ export class CheckoutCompletePage {
     await expect(this.backHomeButton).toBeVisible();
   }
 
-  // 仕様書の項目一覧のうち、カートアイコンを除く項目（タイトル・見出し・本文・画像・2つのボタン）を確かめる
+  // カートアイコンを除く、「タイトル」・「見出し」・「本文」・「画像」・「ボタン」の表示を確認する
   async expectPageLayout() {
 
     await expect(this.title).toHaveText('Checkout: Complete!');
@@ -291,8 +291,8 @@ export class CheckoutCompletePage {
       'Your order has been dispatched, and will arrive just as fast as the pony can get there!',
     );
 
-    // 画像の読み込みの遅れは判断できない挙動のため、読み込みが終わったかどうかは確かめない。
-    // 見えるかの確認は、確認の待ち時間の範囲で、読み込みを待つ
+    // 画像読み込みの遅延については仕様か不具合か判断できないため、読み込みが完了したかどうかの確認はしない。
+    // ただし、読み込む前の画像は表示されていないと判定されるため、表示確認時は読み込みが完了するまで待機する
     await expect(this.image).toBeVisible();
     await expect(this.image).toHaveAttribute('alt', 'Pony Express');
     await expect(this.backHomeButton).toBeVisible();

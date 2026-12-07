@@ -40,8 +40,7 @@ class CheckoutStepOnePage:
     def click_continue(self) -> None:
         """Continue を押す。
 
-        入力欄で Enter キーを押すと Continue ではなく Cancel が動くため、必ずボタンを押す
-        （Checkout Step One画面の仕様書の「実機で確認したが、意図された仕様か不具合かを判断できない挙動」）。
+        入力欄で Enter キーを押すと Continue ではなく Cancel が動くため、必ずボタンを押す。
         """
         self.continue_button.click()
 
@@ -57,7 +56,7 @@ class CheckoutStepOnePage:
         expect(self.continue_button).to_be_visible()
 
     def expect_page_layout(self) -> None:
-        """タイトル・3つの入力欄のプレースホルダー・2つのボタンを確かめる。"""
+        """「タイトル」・「入力欄のプレースホルダー」・「ボタン」の表示を確認する。"""
         expect(self.title).to_have_text("Checkout: Your Information")
         expect(self.first_name_input).to_be_visible()
         expect(self.first_name_input).to_have_attribute("placeholder", "First Name")
@@ -128,7 +127,9 @@ class CheckoutStepTwoPage:
         expect(self.finish_button).to_be_visible()
 
     def expect_page_layout(self) -> None:
-        """タイトル・一覧の見出し・支払いと配送の情報・金額の見出し・2つのボタンを確かめる。"""
+        """商品の行と金額を除く、「タイトル」・「一覧の見出し」・「支払いと配送の情報」・
+        「金額の見出し」・「ボタン」の表示を確認する。
+        """
         expect(self.title).to_have_text("Checkout: Overview")
         expect(self.quantity_label).to_have_text("QTY")
         expect(self.description_label).to_have_text("Description")
@@ -192,11 +193,10 @@ class CheckoutCompletePage:
         expect(self.back_home_button).to_be_visible()
 
     def expect_page_layout(self) -> None:
-        """タイトル・見出し・本文・画像・2つのボタンを確かめる。
+        """カートアイコンを除く、「タイトル」・「見出し」・「本文」・「画像」・「ボタン」の表示を確認する。
 
-        画像は、表示されていることと代替テキストで確かめる。読み込みの遅れは判断できない挙動のため、
-        読み込みが終わったかどうかは確かめない（Checkout Complete画面のテストケースの「実装時の注意」）。
-        見えるかの確認は、確認の待ち時間の範囲で、読み込みを待つ。
+        画像読み込みの遅延については仕様か不具合か判断できないため、読み込みが完了したかどうかの確認はしない。
+        ただし、読み込む前の画像は表示されていないと判定されるため、表示確認時は読み込みが完了するまで待機する。
         """
         expect(self.title).to_have_text("Checkout: Complete!")
         expect(self.header).to_have_text("Thank you for your order!")

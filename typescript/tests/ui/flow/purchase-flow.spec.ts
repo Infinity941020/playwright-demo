@@ -31,6 +31,7 @@ test.describe('通しの購入', () => {
 
     // 商品名・商品の番号・価格のどの昇順・降順にもならない並びにして、
     // 追加した順のまま引き継がれていることを区別できるようにする
+    // 追加する商品の番号は0→4→2
     const addedOrder = [products.bikeLight.name, products.backpack.name, products.onesie.name];
 
     for (const productName of addedOrder) {
@@ -52,8 +53,7 @@ test.describe('通しの購入', () => {
     await expectOnCheckoutStepTwoPage(checkoutFlow);
     await expectStepTwoItemNamesInOrder(checkoutFlow, addedOrder);
 
-    // 期待する金額は、画面の計算と同じ誤りを持たないように、
-    // 計算で作らず、画面で確かめた値（テストケースと同じ値）を書く
+    // 商品選択時の小計・税・合計値の誤りに気付けるように、期待値の金額は計算せず直接入力する
     await expectStepTwoAmounts(checkoutFlow, 'Item total: $47.97', 'Tax: $3.84', 'Total: $51.81');
 
     await checkoutFlow.completePurchase();

@@ -83,7 +83,7 @@ class CheckoutFlow:
         """渡した商品がカートに入った状態で、購入者情報を入れて Continue を押し、Checkout Step Two画面を開く。
 
         Step Two の URL を直接開けることは、意図された仕様か不具合かを判断できない挙動のため、
-        前提の状態を作るときには使わない（Checkout Step Two画面のテストケースの「前提状態の作り方」）。
+        前提の状態を作るときには使わない。
         購入者情報は、購入者情報のデータの値を渡す。
         """
         self.open_step_one_with(products)
@@ -144,7 +144,7 @@ class CheckoutFlow:
         """渡した商品がカートに入った状態から、Step One・Step Two を経て購入を完了し、Checkout Complete画面を開く。
 
         Complete の URL を直接開けることは、意図された仕様か不具合かを判断できない挙動のため、
-        前提の状態を作るときには使わない（Checkout Complete画面のテストケースの「前提状態の作り方」）。
+        前提の状態を作るときには使わない。
         購入者情報は、購入者情報のデータの値を渡す。
         """
         self.open_step_two_with(products, checkout_info)

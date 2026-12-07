@@ -13,11 +13,12 @@ import { EXPECT_TIMEOUT_MS } from '../timeouts';
 const FOOTER_COPY_SELECTOR = '[data-test="footer-copy"]';
 const MASK_COLOR = '#FF00FF';
 
-// 色の差の 20%（0〜1 では 0.2）を超えた画素を違う画素とする。両版で同じ厳しさにするため
+// 色の差がこの閾値（0〜1 の 0.2）を超えた画素を、違う画素とする。
+// 初期値が変わっても、比べ方が変わらないようにする
 const PIXEL_THRESHOLD = 0.2;
 
-// 画像の読み込みを待つ上限。読み込みが終わらないときに、テストの時間切れではなく
-// 画像の待ちとして失敗させるため、確かめの待ち時間（expect.timeout）と同じにする
+// 画像読み込みの待機上限。ほかの確認と同じ時間だけ待機し、完了しない場合は、
+// テストのタイムアウトより先に、画像読み込み待ちとして失敗させる
 const IMAGE_LOAD_TIMEOUT_MS = EXPECT_TIMEOUT_MS;
 
 // 基準画像のファイル名（例：〈画面の名前〉.png）と、違う画素の割合の上限（例：0.01 = 1%）を受け取る。

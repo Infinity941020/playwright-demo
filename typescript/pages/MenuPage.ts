@@ -31,7 +31,8 @@ export class MenuPage {
     this.logoutLink = page.locator('[data-test="logout-sidebar-link"]');
   }
 
-  // メニューが閉じきってから開くため、閉じたメニューの項目が見えなくなるまで待つ。
+  // 閉じる動きの途中で開くと、開いた判定でも項目が隠れたままになるため、
+  // 閉じたメニューの項目が表示されなくなるまで待機する。
   // メニューが閉じている前提で呼ぶ
   async waitUntilMenuClosed() {
     await expect(this.menuItems.first()).toBeHidden();
@@ -64,7 +65,7 @@ export class MenuPage {
     // 開いた扱いでも項目が隠れたままのことがあるため、最初の項目が見えることも確かめる
     await expect(
       this.menuItems.first(),
-      'メニューは開いた扱いだが項目が表示されない（logout_spec.md の判断できない挙動）',
+      'メニューは開いた判定だが、項目が表示されない。仕様か不具合か判断できない挙動',
     ).toBeVisible();
   }
 
@@ -72,7 +73,7 @@ export class MenuPage {
     await expect(this.menuArea).toHaveAttribute('aria-hidden', 'true');
   }
 
-  // メニューの項目が、仕様書の並び順のとおりに並び、すべて見えていることを確かめる
+  // メニューの「項目」の並び順と表示を確認する
   async expectMenuItems() {
 
     await expect(this.menuItems).toHaveText(['All Items', 'Dynamic Catalog', 'About', 'Logout', 'Reset App State']);

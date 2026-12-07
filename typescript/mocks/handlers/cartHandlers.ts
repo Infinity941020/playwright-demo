@@ -27,7 +27,7 @@ export function createCartHandlers(): Handler[] {
       return { status: 400, body: { error: mockData.cart.invalidPayloadError } };
     }
 
-    // 0 も指定なしと見なす（API の仕様書の「判断できない挙動」）
+    // productIdが「0」になった場合も、「値なし」と判定して、「400」を返す
     if (!isObject(body) || !hasValue(body.productId)) {
       return { status: 400, body: { error: mockData.cart.invalidPayloadError } };
     }
@@ -46,7 +46,7 @@ export function createCartHandlers(): Handler[] {
     return { status: 201, body: item };
   }
 
-  // 存在しない id でも 200 を返す（意図された仕様か不具合かを判断できない挙動。API の仕様書）
+  // 存在しないidを指定した場合も、「200」を返す
   function deleteCart(request: MockRequest): MockResponse {
 
     const cartId = toNumber(request.params.id);

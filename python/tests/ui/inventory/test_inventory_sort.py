@@ -13,7 +13,7 @@ from utils.ui_assertions.inventory_assertions import (
     expect_selected_sort,
 )
 
-# Products画面の仕様書の「表示商品（初期表示順）」の表の順（No.1→No.6）
+# Products画面の初期表示における表示順はName (A to Z)である。
 _PRODUCT_NAMES = [product["name"] for product in PRODUCTS.values()]
 _PRICES = [product["price"] for product in PRODUCTS.values()]
 
@@ -33,8 +33,7 @@ class TestInventorySort:
         expect_selected_sort(inventory_flow, SORT_OPTIONS["name_asc"])
         expect_product_names_in_order(inventory_flow, _PRODUCT_NAMES)
 
-    # 価格のソートは、価格の並びだけを確かめる
-    # （同じ価格どうしの並び順は、仕様として決めていない。Products画面の仕様書の「ソート」）
+    # 同じ価格どうしの並び順は仕様として決めていないため、価格のソートは、価格の並びだけを確認する
     @pytest.mark.parametrize(
         ("option_label", "expect_order", "expected"),
         [

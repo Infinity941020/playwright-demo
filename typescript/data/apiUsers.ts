@@ -1,5 +1,4 @@
-// Login の API のテストで送る認証情報。
-// 値は API のテストケースの操作の値と同じにする
+// LoginのAPIテスト時に、リクエストで送信する認証情報。
 export const apiUsers = {
 
   // 正しい認証情報（TC-API-LOGIN-001）

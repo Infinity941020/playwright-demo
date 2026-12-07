@@ -16,7 +16,7 @@ test.describe('カート画面の並び順', () => {
 
     // 商品名の順（昇順・降順）にも、商品の番号の順（昇順・降順）にもならない並びにして、
     // 追加した順で並んでいることを区別できるようにする。
-    // 追加する商品の番号は 0→4→2
+    // 追加する商品の番号は0→4→2
     const addedOrder = [products.bikeLight.name, products.backpack.name, products.onesie.name];
 
     for (const productName of addedOrder) {

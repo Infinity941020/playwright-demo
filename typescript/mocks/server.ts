@@ -10,8 +10,7 @@ import { createLogoutHandlers } from './handlers/logoutHandlers';
 
 // API のテストが通信する、モックのサーバー。
 // - 127.0.0.1 の空いているポートで立てるため、並列に動くテストどうしでポートがぶつからない
-// - テストの準備の部品が、このサーバーをテストごとに新しく作る。
-//   作るたびにハンドラーも新しい状態で作るため、状態がテストをまたがない
+// - テスト間で状態が引き継がれないように、テストごとにサーバーおよびハンドラーを新規作成する
 export class MockServer {
 
   private readonly handlers: Handler[] = [
