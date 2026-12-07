@@ -81,7 +81,7 @@ class TestCheckoutStepOneValidation:
 
         checkout_flow.open_step_one_with([PRODUCTS["backpack"]])
 
-        # 3項目とも空欄のときのエラーは、別のテストで確認するため、このテストでは確認しない
+        # 3項目とも空欄のときのエラーは、別のテストで確認するため、ここでは確認しない
         checkout_flow.proceed_to_overview_step()
 
         checkout_flow.fill_checkout_info(CHECKOUT_DATA["first_name"], "", "")

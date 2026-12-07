@@ -10,7 +10,7 @@ from utils.api_assertions.checkout_assertions import (
 )
 from utils.api_helper import execute_checkout_api
 
-# レスポンスで返ってくるエラー文言の誤りに気付けるように、期待値のエラー文言は直接入力する
+# レスポンスで返ってくるエラー文言の誤りに気付けるように、期待値のエラー文言は直接記述する
 _INVALID_PAYLOAD_MESSAGE = "invalid payload"
 
 

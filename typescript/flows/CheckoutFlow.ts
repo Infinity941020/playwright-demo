@@ -11,7 +11,7 @@ import { Product } from '../data/products';
 import { CheckoutInfo } from '../data/checkoutData';
 
 // Checkoutの画面での操作と、その結果の確認を、利用者の操作の単位でまとめる。
-// - ボタンやアイコンを押す操作は、移った先の画面を確認しないので、確認するときは呼び出す側で表示を確認する処理も呼ぶ
+// - ボタンやアイコンを押す操作は、移った先の画面を確認しないため、確認するときは呼び出す側で表示を確認する処理も呼ぶ
 // - 前提の状態を作る操作は、開いた画面が表示されたことまで確認する
 export class CheckoutFlow {
 
@@ -45,7 +45,8 @@ export class CheckoutFlow {
     await this.stepOne.goto();
     await this.stepOne.expectOnPage();
 
-    // この画面には商品の行がなく、カートが空でも先へ進めるため、書き込みが効いたことをバッジの件数で確認する
+    // Checkout-Step-One画面には商品の行がなく、カートが空でも先へ進めるため、
+    // 書き込みが効いたことをバッジの件数で確認する
     await this.header.expectBadgeCount(products.length);
   }
 

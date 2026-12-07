@@ -2,7 +2,7 @@ import { Page, Locator, expect } from '@playwright/test';
 import { urls } from '../utils/urls';
 
 // Login画面の入力欄・ボタンへの操作と、画面の表示の確認をまとめる。
-// - 画面を開く操作は表示を確認しないので、確認するときは呼び出す側で表示を確認する処理も呼ぶ
+// - 画面を開く操作は表示を確認しないため、確認するときは呼び出す側で表示を確認する処理も呼ぶ
 // - ログアウトした後のブラウザの「戻る」も、ここで押す
 export class LoginPage {
 

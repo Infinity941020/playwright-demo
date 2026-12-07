@@ -9,7 +9,7 @@ import { EXPECT_TIMEOUT_MS } from '../timeouts';
 // - 比べる処理と、失敗したときの画像の保存は、Playwrightの比べる機能に任せる
 
 // 画面の下の帯の著作権の文（「© 〈年〉 Sauce Labs. …」）を、ピンク（#FF00FF）で塗りつぶして撮る。
-// 年はブラウザの時計で決まり、年が変わると画像が変わるため、塗りつぶす。年だけの要素はないので、文の全体を隠す
+// 年はブラウザの時計で決まり、年が変わると画像が変わるため、塗りつぶす。年だけの要素はないため、文の全体を隠す
 const FOOTER_COPY_SELECTOR = '[data-test="footer-copy"]';
 const MASK_COLOR = '#FF00FF';
 

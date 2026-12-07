@@ -5,7 +5,7 @@ from playwright.sync_api import APIRequestContext
 from utils.api_assertions.user_assertions import expect_single_user_response, expect_user_not_found
 from utils.api_helper import execute_get_user_api
 
-# レスポンスで返ってくるユーザー情報の誤りに気付けるように、期待値のユーザー情報は直接入力する
+# レスポンスで返ってくるユーザー情報の誤りに気付けるように、期待値のユーザー情報は直接記述する
 _EXPECTED_USER = {
     "id": 2,
     "email": "janet.weaver@reqres.in",

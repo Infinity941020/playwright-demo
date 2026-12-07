@@ -3,7 +3,7 @@ import { test } from '../../fixtures/apiFixture';
 import { expectCheckoutBadRequest, expectCheckoutSuccess } from '../../utils/apiAssertions/checkoutAssertions';
 import { apiCheckout } from '../../data/apiCheckout';
 
-// レスポンスで返ってくるエラー文言の誤りに気付けるように、期待値のエラー文言は直接入力する
+// レスポンスで返ってくるエラー文言の誤りに気付けるように、期待値のエラー文言は直接記述する
 const INVALID_PAYLOAD_MESSAGE = 'invalid payload';
 
 test.describe('Checkout API', () => {

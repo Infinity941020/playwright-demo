@@ -26,7 +26,7 @@ RESULT_DIR = _PYTHON_ROOT / "test-results" / "visual"
 _VIEWPORT = {"width": 1280, "height": 720}
 
 # 画面の下の帯の著作権の文（「© 〈年〉 Sauce Labs. …」）を、ピンク（#FF00FF）で塗りつぶして撮る。
-# 年はブラウザの時計で決まり、年が変わると画像が変わるため、塗りつぶす。年だけの要素はないので、文の全体を隠す
+# 年はブラウザの時計で決まり、年が変わると画像が変わるため、塗りつぶす。年だけの要素はないため、文の全体を隠す
 _FOOTER_COPY_SELECTOR = '[data-test="footer-copy"]'
 _MASK_COLOR = "#FF00FF"
 

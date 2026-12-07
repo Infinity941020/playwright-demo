@@ -17,7 +17,7 @@ export const urls: {
   login: sharedUrls.login,
   inventory: sharedUrls.inventory,
 
-  // 商品詳細画面。商品の番号は付いていないので、使う側で付ける
+  // 商品詳細画面。商品の番号は付いていないため、使う側で付ける
   inventoryItem: sharedUrls.inventory_item,
 
   cart: sharedUrls.cart,
