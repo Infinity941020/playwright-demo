@@ -712,6 +712,10 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   ・本文なしで送ることを、両版で自動で確かめる仕組み（今は呼び出しの部品の作りに任せていて、手元で一度確かめただけ）。CI・ツールを整える作業で検討する
 - 追記（2026-11-28）: 上の 2026-11-26 の追記の「Python版のテストと確認の部品の説明の言い方（「id が数値」など）を、TS版とそろえる」は、
   Python版の説明文の全面的な書き直し（#34）で片付いた（「id が整数」などの言い方にそろえた）。
+- 追記（2026-12-07）：TS版のモックの数の判定を、Python版に合わせた。
+  数の判定：TS版のモックは、10進の書き方だけを数と判定し、符号・小数点・指数・桁の間の「_」・inf・infinity・nan も10進の書き方に含める。
+  理由：両版のモックが、同じパスに同じ返事をするようにするため。
+  影響範囲（追記）：typescript/mocks/handlerTypes.ts（説明文だけを変えた）
 
 ## 論点20: CI の構成
 
@@ -859,13 +863,11 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   確認の待ち時間（全体の設定）：両版とも 5秒を設定に明示した。見た目の比較だけでなく、すべての確認に効く。
   TS版の画像読み込みの待機上限は、この値を参照するため、確認の待ち時間を変えると一緒に変わる。
   Python版の画像読み込みの待機上限は、ページの待ち時間（30秒）のままで、TS版と違う。そろえるかは別に決める。
-  数の判定：TS版のモックは、10進の書き方だけを数と判定し、符号・小数点・指数・桁の間の「_」・inf・infinity・nan も10進の書き方に含める。
-  理由：両版のモックが、同じパスに同じ返事をするようにするため。
-  理由（値の明示）：初期値が変わっても、対応させた値と確認の待ち時間がずれないようにするため。
+  理由：初期値が変わっても、対応させた値と確認の待ち時間がずれないようにするため。
   影響範囲（追記）：typescript/playwright.config.ts、typescript/utils/timeouts.ts、typescript/utils/visualAssertions/screenshotAssertions.ts、
   python/utils/timeouts.py（新規）、python/conftest.py。
   次のファイルは、説明文だけを変えた：python/utils/visual_assertions/image_comparison.py、
-  .github/scripts/compare_visual_baselines.py、typescript/mocks/handlerTypes.ts
+  .github/scripts/compare_visual_baselines.py
 
 ## 論点22: CI の OS を固定する
 

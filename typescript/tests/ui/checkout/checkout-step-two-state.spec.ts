@@ -30,11 +30,11 @@ test.describe('Checkout Step Two画面の状態', () => {
     await checkoutFlow.completePurchase();
 
     // 要素がないことの確認は、画面の切り替わりの途中で一瞬バッジがないときにも成功してしまうため、
-    // 先にComplete画面であることを確認する
+    // 先にCheckout-Complete画面であることを確認する
     await expectOnCheckoutCompletePage(checkoutFlow);
     await expectBadgeCount(checkoutFlow, 0);
 
-    // Complete画面での操作はComplete画面のテストで確認するため、ここでは使わずにURLで開く
+    // Checkout-Complete画面での操作はCheckout-Complete画面のテストで確認するため、ここでは使わずにURLで開く
     await inventoryFlow.accessInventoryDirectly();
 
     // 失敗したときに、画面が開けなかったのか、ボタンの表示が戻っていないのかを区別できるように、

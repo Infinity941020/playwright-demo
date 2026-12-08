@@ -337,7 +337,7 @@ jobs:
           uv venv --python 3.14 .venv
           uv pip install --python .venv/bin/python -r requirements-dev.txt
 
-      # CIで使うPythonのスクリプトも、同じ決まりで、一緒に確認する。
+      # CIで使うPythonのスクリプトも、Pythonのテストと同じ決まりで、一緒に確認する。
       # 指摘は、プルリクエストの差分の画面にも出す
       - name: Run Lint
         working-directory: python
@@ -391,7 +391,7 @@ jobs:
         run: |
           # 待つジョブの結果から、見出しを決める。
           # 「failure」：どれかが失敗。
-          # not_completed：失敗はないが、全部は成功していない。
+          # 「not_completed」：失敗はないが、全部は成功していない。
           #   例：キャンセル・スキップ
           # 「success」：全部が成功。
           # 自動マージは全部が成功したときだけ進むため、下の ⚠️ も同じ判定を使う。
@@ -495,8 +495,8 @@ jobs:
           #   自動でマージせず、人のマージを待つため、🔴を付ける。
           #   例：Actionsのまとめ・メジャー・ruff・脆弱性の修正
           # ⚠️：npmとpipの小さな更新のまとめで、全部は成功していないもの。
-          #   自動マージは全部が成功したときだけ進む。
-          #   成功しなかったときも、残ることをその場で知らせるため、⚠️を付ける。
+          #   自動マージは全部が成功したときだけ進むため、成功しなかったまとめは、マージされずに残る。
+          #   残ることをその場で知らせるため、⚠️を付ける。
           #   例：失敗・キャンセル
           BRANCH_TEXT="${CI_BRANCH}"
           if [[ "${CI_BRANCH}" == dependabot/* ]]; then
@@ -511,8 +511,9 @@ jobs:
           fi
 
           # ブランチ名に「<」や「"」などが入っても、Slackの表示と送る中身が崩れないように、
-          # Slackで特別な意味を持つ「<」「>」「&」を置き換えてから、JSONの文字列として逃がして入れる。
-          # 逃がせなかったときも、通知は送る
+          # Slackで特別な意味を持つ「<」「>」「&」を置き換えてから、
+          # JSONの文字列として使えるように変換してから入れる。
+          # 変換できなかったときも、通知は送る
           SLACK_ESC='gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;")'
           if ! BRANCH_ESC=$(jq -rn --arg s "${BRANCH_TEXT}" "\$s | ${SLACK_ESC} | @json | .[1:-1]"); then
             BRANCH_ESC="unknown"

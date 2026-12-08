@@ -13,7 +13,7 @@ def expect_checkout_success(response: APIResponse, cart_id: int, user_id: int, t
     expect_status(response, _STATUS_CREATED)
     body = response.json()
     assert body["success"] is True
-    # Pythonでは真偽値も整数として扱われるため、真偽値は除く
+    # Pythonでは真偽値も整数と判定されるため、真偽値は除く
     assert isinstance(body["checkoutId"], int) and not isinstance(body["checkoutId"], bool)
     assert body["cartId"] == cart_id
     assert body["userId"] == user_id

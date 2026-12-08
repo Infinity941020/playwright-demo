@@ -110,8 +110,10 @@ export class CheckoutFlow {
     await this.header.expectBadgeCount(count);
   }
 
-  // 渡した商品がカートに入った状態で、Step-Oneから購入者情報を入れてContinueを押し、Checkout-Step-Two画面を開く。
-  // Step-TwoのURLを直接開けることは、意図された仕様か不具合かを判断できない挙動のため、前提づくりでは使わない
+  // 渡した商品がカートに入った状態で、Checkout-Step-One画面から購入者情報を入れてContinueを押し、
+  // Checkout-Step-Two画面を開く。
+  // Checkout-Step-Two画面のURLを直接開けることは、意図された仕様か不具合かを判断できない挙動のため、
+  // 前提づくりでは使わない
   async openStepTwoWith(products: readonly Product[], checkoutInfo: CheckoutInfo) {
 
     await this.openStepOneWith(products);
@@ -184,8 +186,10 @@ export class CheckoutFlow {
     await this.stepTwo.expectAmounts(itemTotal, tax, total);
   }
 
-  // 渡した商品がカートに入った状態から、Step-One・Step-Twoを経て購入を完了し、Checkout-Complete画面を開く。
-  // CompleteのURLを直接開けることは、意図された仕様か不具合かを判断できない挙動のため、前提づくりでは使わない
+  // 渡した商品がカートに入った状態から、Checkout-Step-One画面・Checkout-Step-Two画面を経て購入を完了し、
+  // Checkout-Complete画面を開く。
+  // Checkout-Complete画面のURLを直接開けることは、意図された仕様か不具合かを判断できない挙動のため、
+  // 前提づくりでは使わない
   async openCompleteWith(products: readonly Product[], checkoutInfo: CheckoutInfo) {
 
     await this.openStepTwoWith(products, checkoutInfo);

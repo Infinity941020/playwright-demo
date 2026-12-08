@@ -33,12 +33,13 @@ class TestCheckoutStepTwoState:
         checkout_flow.open_step_two_with([backpack, bike_light], CHECKOUT_DATA)
 
         checkout_flow.complete_purchase()
-        # バッジがないことは、バッジのないほかの画面でも成り立つため、先にComplete画面であることを確認する
+        # バッジがないことは、バッジのないほかの画面でも成り立つため、先にCheckout-Complete画面であることを確認する
         expect_on_checkout_complete_page(checkout_flow)
 
         expect_badge_count(checkout_flow, 0)
 
-        # Complete画面での操作はComplete画面のテストで確認するため、ここでは使わずに、Products画面をURLで開く
+        # Checkout-Complete画面での操作はCheckout-Complete画面のテストで確認するため、
+        # ここでは使わずに、Products画面をURLで開く
         inventory_flow.access_inventory_directly()
         expect_on_inventory_page(checkout_flow)
 

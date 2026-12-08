@@ -58,7 +58,7 @@ class MenuPage:
         expect(self.menu_area).to_have_attribute("aria-hidden", "true")
 
     def expect_menu_items(self, item_names: list[str]) -> None:
-        """メニューの「項目」が渡した順に並び、表示されていることを確認する。"""
+        """メニューの「項目」が渡した順に並び、すべて表示されていることを確認する。"""
         expect(self.menu_items).to_have_text(item_names)
         for item in self.menu_items.all():
             expect(item).to_be_visible()

@@ -5,7 +5,7 @@ import { CartPage } from '../pages/CartPage';
 import { Product } from '../data/products';
 
 // Products画面での操作と、その結果の確認を、利用者の操作の単位でまとめる。
-// テストから画面の細かい操作を直接扱わずに済むようにする
+// テストから画面の細かい操作を直接操作せずに済むようにする
 export class InventoryFlow {
 
   private readonly inventoryPage: InventoryPage;

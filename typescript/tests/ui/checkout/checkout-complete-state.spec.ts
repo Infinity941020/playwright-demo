@@ -41,7 +41,7 @@ test.describe('Checkout Complete画面から移った後の状態', () => {
 
     await checkoutFlow.openCart();
 
-    // 行が0件であることとバッジがないことは、画面が移る前のComplete画面でも成り立つため、
+    // 行が0件であることとバッジがないことは、画面が移る前のCheckout-Complete画面でも成り立つため、
     // 先にCart画面であることを確認する
     await expectOnCartPage(checkoutFlow);
 

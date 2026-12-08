@@ -9,7 +9,7 @@ name: Dependabot Pending Pull Requests
 #   プルリクエストが来ないalertsにも、Slackで気付けるように知らせる。
 # ❗：alertsを読めなかったときと、alertsの一覧が上限に届いたとき。
 # alertsの中身はSlackにだけ送り、実行の要約とログには書かない。
-# 公開のリポジトリのため、要約とログを誰でも見られる。alertsは持ち主などにだけ表示される情報のため、
+# 公開のリポジトリのため、要約とログを誰でも見られる。alertsは持ち主などだけが閲覧できる情報のため、
 # 直していない脆弱性や悪いパッケージを、外に知らせないようにする。
 # 書き込みの権限は持たない。秘密の値は、SLACK_WEBHOOK_URLをSlackに送るためだけに、
 # DEPENDABOT_ALERTS_TOKENをalertsを読むためだけに使う。

@@ -26,7 +26,7 @@ class CheckoutFlow:
     def open_step_one_with(self, products: list[dict]) -> None:
         """渡した商品がカートに入った状態で、Checkout-Step-One画面をURLで開く。
 
-        Products画面の不具合で、Checkout画面のテストまで失敗しないように、
+        Products画面の不具合で、Checkoutの各画面のテストまで失敗しないように、
         カートの中身は、ブラウザの保存領域への直接書き込みで作る。
         Cart画面からの遷移は、Cart画面のテストで確認しているため、Checkout-Step-One画面はURLで開く。
         Checkout-Step-One画面には商品の行がなく、カートが空でも先へ進めるため、
@@ -82,7 +82,7 @@ class CheckoutFlow:
     def open_step_two_with(self, products: list[dict], checkout_info: dict) -> None:
         """渡した商品がカートに入った状態で、購入者情報を入れてContinueを押し、Checkout-Step-Two画面を開く。
 
-        Step-TwoのURLを直接開けることは、意図された仕様か不具合かを判断できない挙動のため、
+        Checkout-Step-Two画面のURLを直接開けることは、意図された仕様か不具合かを判断できない挙動のため、
         前提の状態を作るときには使わない。
         購入者情報は、first_name・last_name・postal_codeを持つまとまりを渡す。
         """
@@ -141,9 +141,10 @@ class CheckoutFlow:
         self._step_two_page.expect_amounts(item_total, tax, total)
 
     def open_complete_with(self, products: list[dict], checkout_info: dict) -> None:
-        """渡した商品がカートに入った状態から、Step-One・Step-Twoを経て購入を完了し、Checkout-Complete画面を開く。
+        """渡した商品がカートに入った状態から、Checkout-Step-One画面・Checkout-Step-Two画面を経て購入を完了し、
+        Checkout-Complete画面を開く。
 
-        CompleteのURLを直接開けることは、意図された仕様か不具合かを判断できない挙動のため、
+        Checkout-Complete画面のURLを直接開けることは、意図された仕様か不具合かを判断できない挙動のため、
         前提の状態を作るときには使わない。
         購入者情報は、first_name・last_name・postal_codeを持つまとまりを渡す。
         """

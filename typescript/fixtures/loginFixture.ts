@@ -78,7 +78,7 @@ export const test = base.extend<Fixtures, WorkerFixtures>({
 
   // テストごとに、ログインした状態のファイルが新しいことを確認してから、そのファイルを使う。古ければ作り直す。
   // 録画などの設定をそのまま使うため、テスト用の閲覧環境に、このファイルの保存内容を読み込ませる。
-  // 作り直しの時間をテストのタイムアウトに数えないように、別のタイムアウトにする
+  // 作り直しの時間がテストの時間に含まれないように、テストとは別にタイムアウトを設定する
   storageState: [async ({ browser, workerStorageStatePath }, use) => {
 
     await ensureFreshStorageState(browser, workerStorageStatePath);
@@ -86,7 +86,7 @@ export const test = base.extend<Fixtures, WorkerFixtures>({
     await use(workerStorageStatePath);
   }, { scope: 'test', timeout: TEST_TIMEOUT_MS }],
 
-  // 画面を開く時間をテストのタイムアウトに数えないように、別のタイムアウトにする
+  // 画面を開く時間がテストの時間に含まれないように、テストとは別にタイムアウトを設定する
   loggedPage: [async ({ page }, use) => {
 
     const inventoryFlow = new InventoryFlow(page);

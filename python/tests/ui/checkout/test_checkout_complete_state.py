@@ -1,6 +1,7 @@
 """Checkout-Complete画面から移った後の、カートの状態のテスト。
 
-バッジがないことや行が0件であることは、移る前のComplete画面でも成り立つため、先に移った先の画面であることを確認する。
+バッジがないことや行が0件であることは、移る前のCheckout-Complete画面でも成り立つため、
+先に移った先の画面であることを確認する。
 """
 
 from playwright.sync_api import Page
@@ -19,7 +20,7 @@ from utils.ui_assertions.inventory_assertions import expect_add_to_cart_button_s
 
 
 class TestCheckoutCompleteState:
-    """Complete画面から移った後のカートの状態を確認する。"""
+    """Checkout-Complete画面から移った後のカートの状態を確認する。"""
 
     def test_cart_empty_after_back_home(self, logged_page: Page) -> None:
         """TC-CO3-004: Back HomeでProducts画面へ移っても、カートが空のままであること。"""
