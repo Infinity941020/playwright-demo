@@ -3,7 +3,7 @@ import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 
 // ログインの操作と、その結果の確認を、利用者の操作の単位でまとめる。
-// テストから画面の細かい操作を直接操作せずに済むようにする
+// テストで画面の細かい操作を直接記述せずに済むようにする
 export class LoginFlow {
 
   private readonly loginPage: LoginPage;
