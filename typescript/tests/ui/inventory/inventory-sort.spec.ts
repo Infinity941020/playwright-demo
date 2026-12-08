@@ -26,7 +26,7 @@ test.describe('Products画面のソート', () => {
     await expectProductNamesInOrder(inventoryFlow, productNames);
   });
 
-  // 価格のソートは、価格の並びだけを確かめる（同じ価格どうしの順番は、仕様で決めていない）
+  // 同じ価格どうしの並び順は仕様として決めていないため、価格のソートは、価格の並びだけを確認する
   const sortCases = [
     {
       id: 'TC-PROD-003',

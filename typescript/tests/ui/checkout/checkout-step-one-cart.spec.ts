@@ -1,4 +1,4 @@
-// Checkout Step One画面から Cancel で戻ったときに、カートが変わらないことのテスト
+// Checkout-Step-One画面からCancelで戻ったときに、カートが変わらないことのテスト
 import { test } from '../../../fixtures/loginFixture';
 import { CheckoutFlow } from '../../../flows/CheckoutFlow';
 import {
@@ -22,10 +22,11 @@ test.describe('Checkout Step One画面とカートの関係', () => {
     await checkoutFlow.fillCheckoutInfo(checkoutData.firstName, checkoutData.lastName, checkoutData.postalCode);
     await checkoutFlow.cancelFromStepOne();
 
-    // 失敗したときに、画面が移らなかったのか、カートの内容が変わったのかを区別できるように、先にカート画面であることを確かめる
+    // 失敗したときに、画面が移らなかったのか、カートの内容が変わったのかを区別できるように、
+    // 先にCart画面であることを確認する
     await expectOnCartPage(checkoutFlow);
 
-    // 並び順は TC-CART-003 で確かめるため、ここでは問わない
+    // 並び順は別のテストで確認するため、ここでは確認しない
     await expectCartItemCount(checkoutFlow, 2);
     await expectInCart(checkoutFlow, backpack.name);
     await expectInCart(checkoutFlow, bikeLight.name);

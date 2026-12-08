@@ -1,8 +1,8 @@
-// User の API のテスト
+// UserのAPIのテスト
 import { test } from '../../fixtures/apiFixture';
 import { expectSingleUserResponse, expectUserNotFound } from '../../utils/apiAssertions/userAssertions';
 
-// 値は specs/api_spec.md「User API」の表と同じにする
+// レスポンスで返ってくるユーザー情報の誤りに気付けるように、期待値のユーザー情報は直接記述する
 const EXPECTED_USER = {
   id: 2,
   email: 'janet.weaver@reqres.in',

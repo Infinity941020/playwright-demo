@@ -1,4 +1,4 @@
-"""カート画面の表示のテスト"""
+"""Cart画面の表示のテスト"""
 
 from playwright.sync_api import Page
 
@@ -13,7 +13,7 @@ from utils.ui_assertions.cart_assertions import (
 
 
 class TestCartDisplay:
-    """カート画面の表示を確かめる。"""
+    """Cart画面の表示を確認する。"""
 
     def test_empty_cart_displayed(self, logged_page: Page) -> None:
         """TC-CART-001: カートが空のとき、空の状態の表示になること。"""

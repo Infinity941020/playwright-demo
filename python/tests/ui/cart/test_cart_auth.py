@@ -1,4 +1,4 @@
-"""カート画面を、ログインせずに開いたときのテスト。
+"""Cart画面を、ログインせずに開いたときのテスト。
 
 ログインした状態を引き継がないように、ログイン済みの画面を用意する部品は使わない。
 """
@@ -14,7 +14,7 @@ _NOT_LOGGED_IN_MESSAGE = MESSAGES["login"]["not_logged_in"].format(path="/cart.h
 
 
 class TestCartAuth:
-    """未ログイン時のアクセスを確かめる。"""
+    """未ログイン時のアクセスを確認する。"""
 
     def test_redirect_to_login_when_not_logged_in(self, page: Page) -> None:
         """TC-CART-011: 未ログインで直接アクセスすると、Login画面へ戻されること。"""

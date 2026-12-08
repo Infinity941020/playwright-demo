@@ -1,8 +1,8 @@
 import { CartFlow } from '../../flows/CartFlow';
 import { Product } from '../../data/products';
 
-// カート画面の表示や状態を確かめる関数。
-// テストからは画面の部品を直接呼ばず、カート画面の操作の単位を通して確かめる
+// Cart画面の表示や状態を確認する関数。
+// テストからは画面の部品を直接呼ばず、Cart画面の操作の単位を通して確認する
 
 export async function expectCartPageLayout(cartFlow: CartFlow) {
   await cartFlow.expectCartPageLayout();

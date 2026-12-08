@@ -1,4 +1,4 @@
-"""Cart の API の返事を確かめる。"""
+"""CartのAPIの返事を確認する。"""
 
 from playwright.sync_api import APIResponse
 
@@ -10,25 +10,26 @@ _STATUS_BAD_REQUEST = 400
 
 
 def expect_add_cart_success(response: APIResponse, product_id: int, quantity: int) -> None:
-    """カートに追加できたことを確かめる（201、id が整数、productId・quantity が期待値と同じ）。"""
+    """カートに追加できたことを確認する（201、idが整数、productId・quantityが期待値と同じ）。"""
     expect_status(response, _STATUS_CREATED)
     body = response.json()
-    # Python では真偽値も整数として扱われるため、真偽値は除く
+    # Pythonでは真偽値も整数と判定されるため、真偽値は除く
     assert isinstance(body["id"], int) and not isinstance(body["id"], bool)
     assert body["productId"] == product_id
     assert body["quantity"] == quantity
 
 
 def expect_cart_bad_request(response: APIResponse, error: str) -> None:
-    """カートに追加できなかったことを確かめる（400、エラーの文言が期待値と同じ）。"""
+    """カートに追加できなかったことを確認する（400、エラーの文言が期待値と同じ）。"""
     expect_status(response, _STATUS_BAD_REQUEST)
     assert response.json()["error"] == error
 
 
 def expect_get_cart_list_success(response: APIResponse, expected_items: list[dict]) -> None:
-    """カートの一覧を取得できたことを確かめる（200、行の数と、各行の指定した項目の値が期待値と同じ）。
+    """カートの一覧を取得できたことを確認する（200、行の数と、各行の指定した項目の値が期待値と同じ）。
 
-    期待値の各行には、確かめたい項目だけを書く（例：{"productId": 1}）。行は追加した順に並ぶ。
+    期待値の各行には、確認したい項目だけを書く。行は追加した順に並ぶ。
+    例：{"productId": 1}
     """
     expect_status(response, _STATUS_OK)
     items = response.json()["items"]
@@ -38,6 +39,6 @@ def expect_get_cart_list_success(response: APIResponse, expected_items: list[dic
 
 
 def expect_delete_cart_success(response: APIResponse) -> None:
-    """カートから削除できたことを確かめる（200、success が true）。"""
+    """カートから削除できたことを確認する（200、successがtrue）。"""
     expect_status(response, _STATUS_OK)
     assert response.json()["success"] is True

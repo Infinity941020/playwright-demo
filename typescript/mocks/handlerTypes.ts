@@ -1,5 +1,5 @@
 // モックのリクエスト・レスポンス・ハンドラーの形と、ハンドラーが共通で使う値の判定。
-// 両版のモックが同じリクエストに同じ返事をするように、値の扱いはここにまとめる
+// ハンドラーごとに判定がずれないように、値の判定はここにまとめる
 
 export class MockRequest {
 
@@ -11,7 +11,7 @@ export class MockRequest {
 
   readonly body: Buffer;
 
-  // パスの {id} などに当てはまった値
+  // パスの{id}などに当てはまった値
   params: Record<string, string> = {};
 
   constructor(method: string, path: string, headers: Record<string, string>, body: Buffer) {
@@ -22,13 +22,14 @@ export class MockRequest {
     this.body = body;
   }
 
-  // ヘッダーの値を返す（名前の大文字と小文字は区別しない）
+  // ヘッダーの値を返す。名前の大文字と小文字は区別しない
   header(name: string): string | undefined {
     return this.headers[name.toLowerCase()];
   }
 
-  // 本文を JSON として読む。本文が空のときは、値がないとして null を返す。
-  // JSON として読めないときは例外になる。例外をハンドラーの中で受け止めないとき（Logout 以外）は、サーバーが 500 を返す
+  // 本文をJSONとして読む。本文が空のときは、値がないとして「null」を返す。
+  // JSONとして読めないときは例外になる。
+  // Logout以外のハンドラーのように、例外をハンドラーの中で受け止めないときは、サーバーが「500」を返す
   json(): unknown {
 
     if (this.body.length === 0) {
@@ -47,19 +48,19 @@ export type MockResponse = {
 export type Handler = {
   method: string;
 
-  // 例：/api/cart/{id}（{名前} の部分は、リクエストの params に入る）
+  // {名前}の部分は、リクエストのparamsに入る。
+  // 例：/api/cart/{id}
   path: string;
 
   resolver: (request: MockRequest) => MockResponse;
 };
 
-// 本文が JSON のオブジェクト（配列ではないもの）かどうか
+// 本文がJSONのオブジェクト（配列ではないもの）かどうか
 export function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-// 値があるとみなすかどうか。null・false・0・空の文字列・空の配列・空のオブジェクトは、値がないとみなす
-// （0 も「指定なし」として 400 を返す作りのため。specs/api_spec.md「判断できない挙動」）
+// 値の有無を判定する。「null」「false」「0」「空の文字列」「空の配列」「空のオブジェクト」は、「値なし」と判定する
 export function hasValue(value: unknown): boolean {
 
   if (value === undefined || value === null || value === false || value === 0 || value === '') {
@@ -77,12 +78,12 @@ export function hasValue(value: unknown): boolean {
   return true;
 }
 
-// 10進の数の書き方（符号、小数点、指数、桁の間の _、inf・infinity・nan を含む）だけを数とみなす。
-// 16進などの書き方を数とみなさないことで、両版のモックが同じパスに同じ返事をするようにする
+// Number()は16進などの書き方も数にするため、10進の書き方だけを数と判定する。
+// 符号、小数点、指数、桁の間の「_」は、10進の書き方に含める。inf・infinity・nanも、数と判定する
 const DECIMAL_PATTERN = /^[+-]?(\d(_?\d)*(\.(\d(_?\d)*)?)?|\.\d(_?\d)*)([eE][+-]?\d(_?\d)*)?$/;
 const SPECIAL_PATTERN = /^([+-]?)(inf|infinity|nan)$/i;
 
-// パスの値を数にする。数でなければ null を返す
+// パスの値を数にする。数でなければ「null」を返す
 export function toNumber(value: string): number | null {
 
   const text = value.trim();

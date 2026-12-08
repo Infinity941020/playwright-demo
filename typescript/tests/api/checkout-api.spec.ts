@@ -1,9 +1,9 @@
-// Checkout の API のテスト
+// CheckoutのAPIのテスト
 import { test } from '../../fixtures/apiFixture';
 import { expectCheckoutBadRequest, expectCheckoutSuccess } from '../../utils/apiAssertions/checkoutAssertions';
 import { apiCheckout } from '../../data/apiCheckout';
 
-// エラーの文言は、specs/api_spec.md「Checkout API」の表と同じにする
+// レスポンスで返ってくるエラー文言の誤りに気付けるように、期待値のエラー文言は直接記述する
 const INVALID_PAYLOAD_MESSAGE = 'invalid payload';
 
 test.describe('Checkout API', () => {
@@ -17,7 +17,7 @@ test.describe('Checkout API', () => {
     await expectCheckoutSuccess(response, payload.cartId, payload.userId, payload.totalPrice);
   });
 
-  // 送る本文だけを切り替えて、同じ確かめ方をする（null は本文なしで送る）
+  // 送る本文だけを切り替えて、同じ方法で確認する。本文が「null」のときは、本文なしで送る
   const badRequestCases = [
     {
       id: 'TC-API-CHECKOUT-002',

@@ -14,8 +14,9 @@ from utils.ui_assertions.inventory_assertions import (
 
 
 class TestInventoryNavigation:
-    """画面遷移を確かめる。"""
+    """画面遷移を確認する。"""
 
+    # 商品名と商品画像のどちらを押しても、同じ商品詳細画面へ移ることを、同じ方法で確認する
     @pytest.mark.parametrize("via", ["name", "image"], ids=["TC-PROD-009", "TC-PROD-010"])
     def test_open_product_detail(self, logged_page: Page, via: Literal["name", "image"]) -> None:
         """TC-PROD-009/010: 商品名・商品画像を押すと、商品詳細画面へ遷移すること。"""

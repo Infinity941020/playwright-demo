@@ -1,4 +1,10 @@
-"""ログインの異常系のテスト"""
+"""ログインの異常系のテスト。
+
+入力値の保持のテストを除き、ログインに失敗することのテストは、
+エラーの文言の全体と、Login画面のままであることを、この順に確認する。
+Login画面のままであることは押す前から成り立つため、先にエラーの文言で、押した結果を確認する。
+入力値の保持のテストは、エラーの表示の後に、ユーザー名の入力値が残っていることを確認する。
+"""
 
 import pytest
 from playwright.sync_api import Page
@@ -12,7 +18,6 @@ from utils.ui_assertions.login_assertions import (
     expect_username_retained,
 )
 
-# エラーの文言は shared/data/messages.json から読む。そこには、specs/login_testcases.md の期待結果と同じ値を書く
 _USERNAME_REQUIRED_MESSAGE = MESSAGES["login"]["username_required"]
 _PASSWORD_REQUIRED_MESSAGE = MESSAGES["login"]["password_required"]
 _CREDENTIALS_MISMATCH_MESSAGE = MESSAGES["login"]["credentials_mismatch"]
@@ -20,7 +25,7 @@ _LOCKED_OUT_MESSAGE = MESSAGES["login"]["locked_out"]
 
 
 class TestLoginFailure:
-    """ログインの異常系を確かめる。"""
+    """ログインの異常系を確認する。"""
 
     def test_missing_username(self, page: Page) -> None:
         """TC-LOGIN-002: ユーザー名を入力せずにログインすると、失敗すること。"""
@@ -49,6 +54,7 @@ class TestLoginFailure:
         expect_login_error_message(login_flow, _USERNAME_REQUIRED_MESSAGE)
         expect_on_login_page(login_flow)
 
+    # ユーザー名だけ・パスワードだけが誤っている2つの組は、同じエラーの文言になるため、同じ方法で確認する
     @pytest.mark.parametrize(
         "user_key",
         ["wrong_username_only", "wrong_password_only"],
@@ -79,6 +85,6 @@ class TestLoginFailure:
 
         login_flow.login(username, "")
 
-        # 入力欄の値はボタンを押す前から同じため、先にエラーの文言で、ログインに失敗したことを確かめる
+        # 入力欄の値はボタンを押す前から同じため、先にエラーの文言で、ログインに失敗したことを確認する
         expect_login_error_message(login_flow, _PASSWORD_REQUIRED_MESSAGE)
         expect_username_retained(login_flow, username)

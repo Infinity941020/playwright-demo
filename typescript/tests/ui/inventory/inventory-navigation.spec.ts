@@ -9,7 +9,7 @@ import { products } from '../../../data/products';
 
 test.describe('Products画面からの画面遷移', () => {
 
-  // 商品名と商品画像のどちらを押しても、同じ商品詳細画面へ移ることを、同じ確かめ方で確かめる
+  // 商品名と商品画像のどちらを押しても、同じ商品詳細画面へ移ることを、同じ方法で確認する
   const productDetailCases = [
     { id: 'TC-PROD-009', title: '商品名を押すと、商品詳細画面へ遷移すること', via: 'name' as const },
     { id: 'TC-PROD-010', title: '商品画像を押すと、商品詳細画面へ遷移すること', via: 'image' as const },

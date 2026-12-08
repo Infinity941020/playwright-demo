@@ -1,4 +1,7 @@
-"""ログインの正常系のテスト（ログインの手順を、画面で最初から最後まで通す）"""
+"""ログインの正常系のテスト。
+
+ログインの手順を、画面で最初から最後まで通す。
+"""
 
 from playwright.sync_api import Page
 
@@ -8,7 +11,7 @@ from utils.ui_assertions.login_assertions import expect_login_success
 
 
 class TestLoginSuccess:
-    """ログインの正常系を確かめる。"""
+    """ログインの正常系を確認する。"""
 
     def test_login_success_shows_inventory(self, page: Page) -> None:
         """TC-LOGIN-001: 正しいユーザー名・パスワードでログインできること。"""

@@ -1,4 +1,4 @@
-// Checkout Step One画面で、入力値が保たれること・消えることのテスト
+// Checkout-Step-One画面で、入力値が保たれること・消えることのテスト
 import { test } from '../../../fixtures/loginFixture';
 import { CheckoutFlow } from '../../../flows/CheckoutFlow';
 import {
@@ -22,6 +22,7 @@ test.describe('Checkout Step One画面の入力値の保持', () => {
     await checkoutFlow.fillCheckoutInfo(firstName, lastName, '');
     await checkoutFlow.proceedToOverviewStep();
 
+    // 入力欄の値はContinueを押す前から同じため、先にエラーの文言で、先へ進めなかったことを確認する
     await expectCheckoutErrorMessage(checkoutFlow, messages.checkout.postalCodeRequired);
     await expectCheckoutInfoValues(checkoutFlow, firstName, lastName, '');
 
@@ -40,7 +41,8 @@ test.describe('Checkout Step One画面の入力値の保持', () => {
 
     await checkoutFlow.fillCheckoutInfo(firstName, lastName, postalCode);
 
-    // 入力が効かなかったときに、再読み込みで空に戻ったように見えて成功してしまわないように、先に入力されたことを確かめる
+    // 入力が効かなかったときに、再読み込みで空に戻ったと判定されて成功してしまわないように、
+    // 先に入力されたことを確認する
     await expectCheckoutInfoValues(checkoutFlow, firstName, lastName, postalCode);
 
     await checkoutFlow.reloadStepOne();

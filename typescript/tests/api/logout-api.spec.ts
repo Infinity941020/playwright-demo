@@ -1,4 +1,4 @@
-// Logout の API のテスト
+// LogoutのAPIのテスト
 import { test } from '../../fixtures/apiFixture';
 import {
   expectLogoutBadRequest,
@@ -6,14 +6,14 @@ import {
   expectLogoutUnauthorized,
 } from '../../utils/apiAssertions/logoutAssertions';
 
-// Authorization ヘッダーの値（モックはヘッダーの有無だけを見る）
+// Authorizationヘッダーに付ける値。モックは、ヘッダーの有無だけで判定する
 const TOKEN = 'Bearer mock-token';
 
 test.describe('Logout API', () => {
 
   test('TC-API-LOGOUT-001：トークンがあり本文が空なら、ログアウトできること', async ({ api }) => {
 
-    // テストケースの操作のとおり、本文は渡さない（渡さないと本文なしで送る）
+    // トークンのみを渡し、本文なしでリクエストを送信する
     const response = await api.logout({ token: TOKEN });
 
     await expectLogoutSuccess(response);

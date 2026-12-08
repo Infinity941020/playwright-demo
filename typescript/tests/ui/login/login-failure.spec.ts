@@ -1,7 +1,8 @@
 // ログインの異常系のテスト。
-// TC-LOGIN-002〜007 は、エラーの文言の全体と、ログイン画面のままであることを、この順に確かめる。
-// ログイン画面のままであることは押す前から成り立つため、先にエラーの文言で、押した結果が出たことを確かめる。
-// TC-LOGIN-008 は、エラーが出た後に、ユーザー名の入力値が残っていることを確かめる
+// 入力値の保持のテストを除き、ログインに失敗することのテストは、
+// エラーの文言の全体と、Login画面のままであることを、この順に確認する。
+// Login画面のままであることは押す前から成り立つため、先にエラーの文言で、押した結果を確認する。
+// 入力値の保持のテストは、エラーの表示の後に、ユーザー名の入力値が残っていることを確認する
 import { test } from '@playwright/test';
 import { LoginFlow } from '../../../flows/LoginFlow';
 import {
@@ -34,17 +35,20 @@ test.describe('ログインの異常系', () => {
     await expectOnLoginPage(loginFlow);
   });
 
-  test('TC-LOGIN-004：ユーザー名・パスワードの両方が空だと、ユーザー名のエラーでログインに失敗すること', async ({ page }) => {
+  test(
+    'TC-LOGIN-004：ユーザー名・パスワードの両方が空だと、ユーザー名のエラーでログインに失敗すること',
+    async ({ page }) => {
 
-    const loginFlow = new LoginFlow(page);
+      const loginFlow = new LoginFlow(page);
 
-    await loginFlow.login('', '');
+      await loginFlow.login('', '');
 
-    await expectLoginErrorMessage(loginFlow, messages.login.usernameRequired);
-    await expectOnLoginPage(loginFlow);
-  });
+      await expectLoginErrorMessage(loginFlow, messages.login.usernameRequired);
+      await expectOnLoginPage(loginFlow);
+    },
+  );
 
-  // ユーザー名だけ・パスワードだけが誤っている2つの組で、同じ確かめ方をする（同じエラーの文言になる）
+  // ユーザー名だけ・パスワードだけが誤っている2つの組は、同じエラーの文言になるため、同じ方法で確認する
   const singleFieldWrongCases = [
     {
       id: 'TC-LOGIN-005',
@@ -88,7 +92,7 @@ test.describe('ログインの異常系', () => {
 
     await loginFlow.login(username, '');
 
-    // テストケースの手順どおり、エラーが出たことを確かめてから、ユーザー名の入力値を確かめる
+    // 入力欄の値はボタンを押す前から同じため、先にエラーの文言で、ログインに失敗したことを確認する
     await expectLoginErrorMessage(loginFlow, messages.login.passwordRequired);
     await expectUsernameRetained(loginFlow, username);
   });

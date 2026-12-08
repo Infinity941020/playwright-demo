@@ -852,6 +852,18 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   ・影響範囲（追加）：shared/visual/、.github/workflows/visual-baselines.yml、.github/scripts/compare_visual_baselines.py、
     typescript/playwright.config.ts、python/conftest.py、両版の見た目の比較の部品
     （typescript/utils/visualAssertions/screenshotAssertions.ts、python/utils/visual_assertions/screenshot_assertions.py）
+- 追記（2026-12-07）：Playwright の初期値に頼っていた値を、設定に明示した。
+  見た目の比較の閾値：TS版は 0.2（Playwright の比べ方での色の差の割合）を、見た目の比較の部品の比べ方の設定に記述した。
+  Python版と、基準画像を比べるスクリプトは、赤・緑・青の差の最大値に対する 51（255 × 0.2）を使い、TS版の 0.2 に対応させている。
+  色の差の測り方が違うため、厳しさは近いが同じではない。
+  確認の待機時間（全体の設定）：両版とも 5秒を設定に明示した。見た目の比較だけでなく、すべての確認に効く。
+  TS版の画像読み込みの待機上限は、この値を参照するため、確認の待機時間を変えると一緒に変わる。
+  Python版の画像読み込みの待機上限は、ページの待機時間（30秒）のままで、TS版と違う。そろえるかは別に決める。
+  理由：初期値が変わっても、対応させた値と確認の待機時間がずれないようにするため。
+  影響範囲（追記）：typescript/playwright.config.ts、typescript/utils/timeouts.ts、typescript/utils/visualAssertions/screenshotAssertions.ts、
+  python/utils/timeouts.py（新規）、python/conftest.py。
+  次のファイルは、説明文だけを変えた：python/utils/visual_assertions/image_comparison.py、
+  .github/scripts/compare_visual_baselines.py
 
 ## 論点22: CI の OS を固定する
 

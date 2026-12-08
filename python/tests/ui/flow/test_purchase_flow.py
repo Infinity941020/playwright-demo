@@ -1,6 +1,6 @@
 """商品の追加から購入完了までを、1本で通すテスト。
 
-画面ごとのテストは前提の状態をブラウザの保存領域への書き込みや URL での直接表示で作り、
+画面ごとのテストは前提の状態をブラウザの保存領域への書き込みやURLでの直接表示で作り、
 画面と画面のつなぎ目の不具合を見つけられないため、ログイン済みの画面を用意した後は、すべて画面の操作でつなぐ。
 """
 
@@ -26,7 +26,7 @@ from utils.ui_assertions.inventory_assertions import expect_on_cart_page
 
 
 class TestPurchaseFlow:
-    """商品の追加から購入完了までを、1本で通して確かめる。"""
+    """商品の追加から購入完了までを、1本で通して確認する。"""
 
     def test_purchase_completed_through_screens(self, logged_page: Page) -> None:
         """TC-FLOW-001: 商品の追加から購入完了まで、画面の操作だけで通して購入できること。"""
@@ -35,7 +35,8 @@ class TestPurchaseFlow:
         checkout_flow = CheckoutFlow(logged_page)
 
         # 商品名・商品の番号・価格のどの昇順・降順にもならない並びにして、
-        # 追加した順のまま引き継がれていることを区別できるようにする（商品の番号では 0→4→2）
+        # 追加した順のまま引き継がれていることを区別できるようにする。
+        # 追加する商品の番号は0→4→2
         added_order = [
             PRODUCTS["bike_light"]["name"],
             PRODUCTS["backpack"]["name"],
@@ -47,7 +48,7 @@ class TestPurchaseFlow:
         expect_badge_count(checkout_flow, 3)
 
         # 失敗したときに、画面が移らなかったのか、移った先の中身が違うのかを区別できるように、
-        # 画面が移るたびに、中身より先に、移った先の画面であることを確かめる
+        # 画面が移るたびに、中身より先に、移った先の画面であることを確認する
         inventory_flow.open_cart()
         expect_on_cart_page(inventory_flow)
         expect_cart_item_names_in_order(cart_flow, added_order)
@@ -62,13 +63,12 @@ class TestPurchaseFlow:
         expect_on_checkout_step_two_page(checkout_flow)
         expect_step_two_item_names_in_order(checkout_flow, added_order)
 
-        # 期待する金額は、計算で作らず、テストケースと同じ値を書く
-        # （テストの計算が画面と同じ誤りをしても気づけるように）
+        # 商品選択時の小計・税・合計値の誤りに気付けるように、期待値の金額は計算せず直接記述する
         expect_step_two_amounts(checkout_flow, "Item total: $47.97", "Tax: $3.84", "Total: $51.81")
 
         checkout_flow.complete_purchase()
 
-        # バッジがないことは、Finish の後に Checkout Complete画面以外のバッジのない画面へ移っても成り立つため、
-        # 先に Checkout Complete画面であることを確かめる
+        # バッジがないことは、Finishの後にCheckout-Complete画面以外のバッジのない画面へ移っても成り立つため、
+        # 先にCheckout-Complete画面であることを確認する
         expect_on_checkout_complete_page(checkout_flow)
         expect_badge_count(checkout_flow, 0)

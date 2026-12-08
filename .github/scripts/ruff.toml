@@ -1,2 +1,2 @@
-# 基準画像を撮るときに使うスクリプトは python/.venv で動かすため、Python版と同じ決まりを使う
+# CIで使うPythonのスクリプトも、Pythonのテストと同じ決まりで確認する
 extend = "../../python/ruff.toml"

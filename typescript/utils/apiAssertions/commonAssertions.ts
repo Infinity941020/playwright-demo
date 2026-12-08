@@ -1,7 +1,7 @@
 import { APIResponse, expect } from '@playwright/test';
 
-// 複数の API で共通に使う確認。
-// 返事の形を確かめる道具は使わず、テストケースの期待結果にある項目を値で確かめる（値が一致すれば型も一致しているため）
+// 複数のAPIで共通に使う確認。
+// 値が一致すれば型も一致するため、レスポンスの項目は、形ではなく値で確認する
 
 export function expectStatus(response: APIResponse, expectedStatus: number) {
   expect(response.status()).toBe(expectedStatus);

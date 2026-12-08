@@ -1,8 +1,8 @@
 import { CheckoutFlow } from '../../flows/CheckoutFlow';
 import { Product } from '../../data/products';
 
-// Checkout の画面の表示や状態を確かめる関数。
-// テストからは画面の部品を直接呼ばず、Checkout の操作の単位を通して確かめる
+// Checkoutの画面の表示や状態を確認する関数。
+// テストからは画面の部品を直接呼ばず、Checkoutの操作の単位を通して確認する
 
 export async function expectOnCheckoutStepOnePage(checkoutFlow: CheckoutFlow) {
   await checkoutFlow.expectOnStepOnePage();

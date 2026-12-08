@@ -1,8 +1,6 @@
 """左上のメニューの表示と開閉のテスト。
 
-ログイン済みの画面は Products画面を開いた状態で始まるため、どのテストも Products画面でメニューを開く。
-メニューが閉じたことを確かめる前に、開いたことを確かめる
-（開かなかったときにも、閉じていると判定されて成功してしまうため）。
+ログイン済みの画面はProducts画面を開いた状態で始まるため、どのテストもProducts画面でメニューを開く。
 """
 
 from collections.abc import Callable
@@ -17,7 +15,7 @@ _MENU_ITEMS = ["All Items", "Dynamic Catalog", "About", "Logout", "Reset App Sta
 
 
 class TestLogoutMenu:
-    """メニューの表示と開閉を確かめる。"""
+    """メニューの表示と開閉を確認する。"""
 
     def test_menu_items_displayed_in_order(self, logged_page: Page) -> None:
         """TC-LOGOUT-001: メニューを開くと、5つの項目が仕様どおりの並び順で表示されること。"""
@@ -27,13 +25,14 @@ class TestLogoutMenu:
 
         expect_menu_items(logout_flow, _MENU_ITEMS)
 
+    # ×ボタン・Escキーの2通りで、閉じる操作だけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         "close_menu",
         [LogoutFlow.close_menu_with_button, LogoutFlow.close_menu_with_escape],
         ids=["TC-LOGOUT-002", "TC-LOGOUT-003"],
     )
     def test_menu_closed(self, logged_page: Page, close_menu: Callable[[LogoutFlow], None]) -> None:
-        """TC-LOGOUT-002/003: ×ボタン・Esc キーを押すと、メニューが閉じること。"""
+        """TC-LOGOUT-002/003: ×ボタン・Escキーを押すと、メニューが閉じること。"""
         logout_flow = LogoutFlow(logged_page)
 
         logout_flow.open_menu()

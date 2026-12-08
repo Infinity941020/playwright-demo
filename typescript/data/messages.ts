@@ -1,6 +1,7 @@
 // 画面に表示されるエラーの文言。
-// 値は両版共通の shared/data/messages.json にあり、ここでは項目名の書き方だけを TypeScript の書き方に直して渡す。
-// 文言を直すときは、ここではなく messages.json を、テストケースの期待結果に合わせて直す
+// エラー文言の項目名の表記は、
+// スネークケース形式からキャメルケース形式に変換する。
+// 例：username_required → usernameRequired
 import sharedMessages from '../../shared/data/messages.json' with { type: 'json' };
 
 export const messages: {
@@ -24,11 +25,12 @@ export const messages: {
     credentialsMismatch: sharedMessages.login.credentials_mismatch,
     lockedOut: sharedMessages.login.locked_out,
 
-    // ログインせずに画面を開いたときの文言。{path} の部分に、開いた画面のパス（例：/inventory.html）を入れて使う
+    // ログインせずに画面を開いたときの文言は、{path}の部分に、開いた画面のパスを入れて使う。
+    // 例：/inventory.html
     notLoggedIn: sharedMessages.login.not_logged_in,
   },
 
-  // Checkout Step One画面で、入力が足りないときの文言
+  // Checkout-Step-One画面で、入力が足りないときの文言
   checkout: {
     firstNameRequired: sharedMessages.checkout.first_name_required,
     lastNameRequired: sharedMessages.checkout.last_name_required,

@@ -8,10 +8,9 @@ import { createCartHandlers } from './handlers/cartHandlers';
 import { createCheckoutHandlers } from './handlers/checkoutHandlers';
 import { createLogoutHandlers } from './handlers/logoutHandlers';
 
-// API のテストが通信する、モックのサーバー。
-// - 127.0.0.1 の空いているポートで立てるため、並列に動くテストどうしでポートがぶつからない
-// - テストの準備の部品（fixtures/apiFixture.ts）が、このサーバーをテストごとに新しく作る。
-//   作るたびにハンドラーも新しい状態で作るため、状態がテストをまたがない
+// APIのテストが通信する、モックのサーバー。
+// - 並列に動くテストどうしでポートがぶつからないように、127.0.0.1の空いているポートで立てる
+// - テスト間で状態が引き継がれないように、テストごとにサーバーおよびハンドラーを新規作成する
 export class MockServer {
 
   private readonly handlers: Handler[] = [
@@ -24,7 +23,8 @@ export class MockServer {
 
   private server: Server | undefined;
 
-  // 接続先（例：http://127.0.0.1:50123）。起動した後に使う
+  // 接続先。起動した後に使う。
+  // 例：http://127.0.0.1:50123
   get baseUrl(): string {
 
     const address = this.server?.address() as AddressInfo | null | undefined;
@@ -38,7 +38,7 @@ export class MockServer {
     return `http://${address.address}:${port}`;
   }
 
-  // ポートに 0 を指定して、空いているポートを割り当ててもらう。
+  // ポートに「0」を指定して、空いているポートを割り当ててもらう。
   // 1つのサーバーを2回起動すると、前に立てたサーバーを止められなくなるため、例外にする。
   // 起動を待っているあいだに呼ばれたときも例外にできるよう、作った直後に覚えておき、起動に失敗したら戻す
   async start(): Promise<void> {
@@ -50,7 +50,7 @@ export class MockServer {
     const server = createServer((request, response) => {
 
       // リクエストの受け取りや返事の組み立ての失敗を、ここで受け止めてテストの実行を止めないようにする。
-      // - 返事をまだ送っていなければ、ハンドラーの中の例外と同じ形で 500 を返す
+      // - 返事をまだ送っていなければ、ハンドラーの中の例外と同じ形で「500」を返す
       // - 返事を送り始めていたり、接続が切れていたりすれば、返事を送れないため、接続を閉じるだけにする
       this.handle(request, response).catch((error: unknown) => {
 
@@ -79,7 +79,7 @@ export class MockServer {
 
         server.listen(0, '127.0.0.1', () => {
 
-          // 起動の失敗を受け取るための登録なので、起動した後は外す
+          // 起動の失敗の受け取りにだけ使うため、起動した後は登録を外す
           server.off('error', reject);
           resolve();
         });
@@ -123,12 +123,14 @@ export class MockServer {
           return handler.resolver(request);
         } catch (error) {
 
-          // ハンドラーの中で起きた例外（JSON として読めない本文など）は、500 を返す
+          // ハンドラーの中で起きた例外は、「500」を返す。
+          // 例：JSONとして読めない本文
           return { status: 500, body: { error: describeError(error) } };
         }
       }
     }
 
+    // 登録されていないメソッド・パスには、「404」を返す。外の通信には流さない
     return { status: 404, body: { error: mockData.server.noHandlerError } };
   }
 
@@ -166,7 +168,7 @@ export class MockServer {
   }
 }
 
-// 500 の返事に入れる文言（〈例外の名前〉: 〈中身〉）
+// 「500」の返事に入れる文言。形は「〈例外の名前〉: 〈中身〉」とする
 function describeError(error: unknown): string {
 
   const name = error instanceof Error ? error.name : 'Error';
@@ -175,7 +177,8 @@ function describeError(error: unknown): string {
   return `${name}: ${message}`;
 }
 
-// パスがパターン（例：/api/cart/{id}）に当てはまれば、{名前} の部分の値を返す。当てはまらなければ null を返す
+// パスがパターンに当てはまれば、{名前}の部分の値を返す。当てはまらなければ「null」を返す。
+// 例：/api/cart/{id}
 function matchPath(pattern: string, path: string): Record<string, string> | null {
 
   const patternParts = trimSlashes(pattern).split('/');

@@ -1,4 +1,4 @@
-"""Cart の API のテスト"""
+"""CartのAPIのテスト"""
 
 import pytest
 from playwright.sync_api import APIRequestContext
@@ -16,12 +16,12 @@ from utils.api_helper import (
     execute_get_cart_api,
 )
 
-# エラーの文言は、specs/api_testcases.md の期待結果と同じ値を書く
+# レスポンスで返ってくるエラー文言の誤りに気付けるように、期待値のエラー文言は直接記述する
 _INVALID_PAYLOAD_MESSAGE = "invalid payload"
 
 
 class TestCartApi:
-    """Cart の API を確かめる。"""
+    """CartのAPIを確認する。"""
 
     def test_add_cart(self, api_request_context: APIRequestContext) -> None:
         """TC-API-CART-001: カートに追加すると、送った内容で行が作られること。"""
@@ -31,20 +31,21 @@ class TestCartApi:
 
         expect_add_cart_success(response, payload["productId"], payload["quantity"])
 
+    # 送る本文だけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         "payload",
         [API_CARTS["input_patterns"]["missing_product_id"], None],
         ids=["TC-API-CART-002", "TC-API-CART-003"],
     )
     def test_add_cart_bad_request(self, api_request_context: APIRequestContext, payload: dict | None) -> None:
-        """TC-API-CART-002/003: productId がない、または本文がないと、400 とエラーが返ること。"""
-        # 送る値が None のときは、本文なしで送る
+        """TC-API-CART-002/003: productIdがない、または本文がないと、400とエラーが返ること。"""
+        # 送る値が「None」のときは、本文なしで送る
         response = execute_add_cart_api(api_request_context, payload)
 
         expect_cart_bad_request(response, _INVALID_PAYLOAD_MESSAGE)
 
     def test_add_cart_without_quantity(self, api_request_context: APIRequestContext) -> None:
-        """TC-API-CART-004: quantity を省略すると、quantity が 1 になること。"""
+        """TC-API-CART-004: quantityを省略すると、quantityが1になること。"""
         payload = API_CARTS["input_patterns"]["missing_quantity"]
 
         response = execute_add_cart_api(api_request_context, payload)
@@ -59,7 +60,7 @@ class TestCartApi:
             execute_add_cart_api(api_request_context, item)
         response = execute_get_cart_api(api_request_context)
 
-        # 追加していない行が一覧に混ざらないことも、行の数で確かめる
+        # 追加していない行が一覧に混ざらないことも、行の数で確認する
         expect_get_cart_list_success(response, items)
 
     def test_delete_cart(self, api_request_context: APIRequestContext) -> None:

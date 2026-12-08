@@ -1,4 +1,4 @@
-"""カート画面からの画面遷移のテスト"""
+"""Cart画面からの画面遷移のテスト"""
 
 from collections.abc import Callable
 
@@ -15,8 +15,9 @@ from utils.ui_assertions.cart_assertions import (
 
 
 class TestCartNavigation:
-    """画面遷移を確かめる。"""
+    """画面遷移を確認する。"""
 
+    # Continue ShoppingとCheckoutの2つのボタンで、押すボタンと移る先の画面だけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         ("press_button", "expect_destination"),
         [
@@ -31,7 +32,7 @@ class TestCartNavigation:
         press_button: Callable[[CartFlow], None],
         expect_destination: Callable[[CartFlow], None],
     ) -> None:
-        """TC-CART-006/007: Continue Shopping・Checkout を押すと、それぞれの画面へ遷移すること。"""
+        """TC-CART-006/007: Continue Shopping・Checkoutを押すと、それぞれの画面へ遷移すること。"""
         cart_flow = CartFlow(logged_page)
 
         cart_flow.open_cart_with([PRODUCTS["backpack"]])

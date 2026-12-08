@@ -1,6 +1,6 @@
-"""Checkout Step Two画面の小計・税・合計のテスト。
+"""Checkout-Step-Two画面の小計・税・合計のテスト。
 
-期待する金額は、計算で作らず、テストケースと同じ値を書く（テストの計算が画面と同じ誤りをしても気づけるように）。
+商品選択時の小計・税・合計値の誤りに気付けるように、期待値の金額は計算せず直接記述する。
 """
 
 import pytest
@@ -13,8 +13,9 @@ from utils.ui_assertions.checkout_assertions import expect_step_two_amounts
 
 
 class TestCheckoutStepTwoAmounts:
-    """小計・税・合計を確かめる。"""
+    """小計・税・合計を確認する。"""
 
+    # カートの中身（1件・2件・全6件）と、期待する金額だけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         ("products", "item_total", "tax", "total"),
         [

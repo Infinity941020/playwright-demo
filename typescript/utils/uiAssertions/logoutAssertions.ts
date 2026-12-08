@@ -1,7 +1,7 @@
 import { LogoutFlow } from '../../flows/LogoutFlow';
 
-// 左上のメニューの表示や状態を確かめる関数。
-// テストからは画面の部品を直接呼ばず、メニューの操作の単位を通して確かめる
+// 左上のメニューの表示や状態を確認する関数。
+// テストからは画面の部品を直接呼ばず、メニューの操作の単位を通して確認する
 
 export async function expectMenuClosed(logoutFlow: LogoutFlow) {
   await logoutFlow.expectMenuClosed();

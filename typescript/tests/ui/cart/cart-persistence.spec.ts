@@ -1,5 +1,6 @@
-// カート画面を再読み込みした後も、カートの内容が保たれることのテスト。
-// 画面で追加した内容が保存されない不具合も見つけられるように、前提の状態はブラウザの保存領域への書き込みではなく、商品一覧画面での操作で作る
+// Cart画面を再読み込みした後も、カートの内容が保たれることのテスト。
+// 画面で追加した内容が保存されない不具合も見つけられるように、
+// 前提の状態はブラウザの保存領域への書き込みではなく、Products画面での操作で作る
 import { test } from '../../../fixtures/loginFixture';
 import { CartFlow } from '../../../flows/CartFlow';
 import { InventoryFlow } from '../../../flows/InventoryFlow';
@@ -23,13 +24,13 @@ test.describe('カート画面の状態保持', () => {
     await inventoryFlow.addToCart(bikeLight.name);
     await inventoryFlow.openCart();
 
-    // 前提の状態が作れていないまま再読み込みに進まないように、カート画面であることと行の数を先に確かめる
+    // 前提の状態が作れていないまま再読み込みに進まないように、Cart画面であることと行の数を先に確認する
     await expectOnCartPage(inventoryFlow);
     await expectCartItemCount(cartFlow, 2);
 
     await cartFlow.reloadCart();
 
-    // 並び順は TC-CART-003 で確かめるため、ここでは問わない
+    // 並び順は別のテストで確認するため、ここでは確認しない
     await expectCartItemCount(cartFlow, 2);
     await expectInCart(cartFlow, backpack.name);
     await expectInCart(cartFlow, bikeLight.name);

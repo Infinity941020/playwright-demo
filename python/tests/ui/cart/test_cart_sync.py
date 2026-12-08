@@ -13,7 +13,7 @@ from utils.ui_assertions.inventory_assertions import (
 
 
 class TestCartSync:
-    """Products画面との連動を確かめる。"""
+    """Products画面との連動を確認する。"""
 
     def test_remove_reflected_on_products_page(self, logged_page: Page) -> None:
         """TC-CART-009: Cart画面での削除が、Products画面の表示に反映されること。"""
@@ -26,6 +26,8 @@ class TestCartSync:
 
         cart_flow.remove_from_cart(backpack["name"])
         cart_flow.continue_shopping()
+        # 失敗したときに、画面が移らなかったのか、ボタンの表示が戻っていないのかを区別できるように、
+        # 先にProducts画面であることを確認する
         expect_on_inventory_page(inventory_flow)
 
         expect_add_to_cart_button_shown(inventory_flow, backpack["name"])

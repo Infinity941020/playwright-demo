@@ -1,10 +1,11 @@
-// Playwright の結果のファイル（JSON）から、再実行で成功したテスト（flaky）を数え、CI のジョブの出力と要約に書く。
+// Playwrightの結果のファイル（JSON）から、再実行で成功したテスト（flaky）を数え、CIのジョブの出力と要約に書く。
 //
 // 使い方：node count_flaky_playwright.mjs <結果のファイル>
-// テストの状態が flaky のものを数える。名前は「[プロジェクト名] ファイル > describe > テスト名」の形にする。
+// テストの状態がflakyのものを数える。名前は「[プロジェクト名] ファイル > describe > テスト名」の形にする。
 // 件数は結果の集計（stats.flaky）を使い、名前の一覧の件数と合わないときは、要約にそのことを書く。
-// 結果のファイルを読めなかったとき（集計がないときを含む）・動いたテストが1件もないとき
-// （集計の expected・unexpected・flaky の合計が0のとき）は、件数を unknown とする（0件と区別するため）。
+// 0件と区別するため、次のときは件数を「unknown」とする。
+// - 結果のファイルを読めなかったとき。集計がないときも含む
+// - 動いたテストが1件もないとき。集計のexpected・unexpected・flakyの合計が「0」のとき
 
 import { appendFileSync, readFileSync } from 'node:fs';
 

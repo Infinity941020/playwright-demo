@@ -13,7 +13,7 @@ from utils.ui_assertions.inventory_assertions import (
 
 
 class TestInventoryPersistence:
-    """再読み込みした後も、状態が保持されることを確かめる。"""
+    """再読み込みした後も、状態が保持されることを確認する。"""
 
     def test_cart_kept_after_reload(self, logged_page: Page) -> None:
         """TC-PROD-012: 再読み込み後も、カートの内容が保持されること。"""
@@ -27,10 +27,11 @@ class TestInventoryPersistence:
         expect_badge_count(inventory_flow, 1)
 
     def test_sort_reset_after_reload(self, logged_page: Page) -> None:
-        """TC-PROD-013: 再読み込み後、ソートが Name (A to Z) に戻ること。"""
+        """TC-PROD-013: 再読み込み後、ソートがName (A to Z)に戻ること。"""
         inventory_flow = InventoryFlow(logged_page)
 
         inventory_flow.sort_by(SORT_OPTIONS["price_desc"])
+        # 並べ替えが効かなくても、再読み込みの後はName (A to Z)になるため、先にソートの選択が切り替わったことを確認する
         expect_selected_sort(inventory_flow, SORT_OPTIONS["price_desc"])
         inventory_flow.reload_inventory()
 

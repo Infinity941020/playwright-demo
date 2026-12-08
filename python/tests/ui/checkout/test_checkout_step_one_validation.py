@@ -1,4 +1,8 @@
-"""Checkout Step One画面の入力チェックのテスト"""
+"""Checkout-Step-One画面の入力チェックのテスト。
+
+入力が足りないときは、エラーの文言の全体と、Checkout-Step-One画面のままであることを、この順に確認する。
+画面のままであることは押す前から成り立つため、先にエラーの文言で、押した結果を確認する。
+"""
 
 import pytest
 from playwright.sync_api import Page
@@ -13,15 +17,13 @@ from utils.ui_assertions.checkout_assertions import (
     expect_on_checkout_step_two_page,
 )
 
-# エラーの文言は shared/data/messages.json から読む。
-# そこには、specs/checkout_step_one_testcases.md の期待結果と同じ値を書く
 _FIRST_NAME_REQUIRED_MESSAGE = MESSAGES["checkout"]["first_name_required"]
 _LAST_NAME_REQUIRED_MESSAGE = MESSAGES["checkout"]["last_name_required"]
 _POSTAL_CODE_REQUIRED_MESSAGE = MESSAGES["checkout"]["postal_code_required"]
 
 
 class TestCheckoutStepOneValidation:
-    """入力チェックを確かめる。"""
+    """入力チェックを確認する。"""
 
     def test_all_fields_blank(self, logged_page: Page) -> None:
         """TC-CO1-002: 3項目すべて未入力のとき、名のエラーだけが表示されること。"""
@@ -34,6 +36,7 @@ class TestCheckoutStepOneValidation:
         expect_checkout_error_message(checkout_flow, _FIRST_NAME_REQUIRED_MESSAGE)
         expect_on_checkout_step_one_page(checkout_flow)
 
+    # 1項目だけを空欄にする3通りで、同じ方法で確認する
     @pytest.mark.parametrize(
         ("first_name", "last_name", "postal_code", "error_message"),
         [
@@ -78,12 +81,12 @@ class TestCheckoutStepOneValidation:
         expect_on_checkout_step_one_page(checkout_flow)
 
     def test_error_switches_until_all_fields_filled(self, logged_page: Page) -> None:
-        """TC-CO1-006: 再度 Continue を押すと、エラーが切り替わり、すべて入力すれば次の画面へ進めること。"""
+        """TC-CO1-006: 再度Continueを押すと、エラーが切り替わり、すべて入力すれば次の画面へ進めること。"""
         checkout_flow = CheckoutFlow(logged_page)
 
         checkout_flow.open_step_one_with([PRODUCTS["backpack"]])
 
-        # 3項目とも空欄のときのエラーは、このテストでは確かめない（TC-CO1-002 で確かめるため）
+        # 3項目とも空欄のときのエラーは、別のテストで確認するため、ここでは確認しない
         checkout_flow.proceed_to_overview_step()
 
         checkout_flow.fill_checkout_info(CHECKOUT_DATA["first_name"], "", "")

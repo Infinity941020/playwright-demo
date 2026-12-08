@@ -1,7 +1,7 @@
-"""カートの API（一覧・追加・削除）。
+"""カートのAPI（一覧・追加・削除）。
 
-カートの中身と id の連番は、ハンドラーを作るたびに新しく作る。
-サーバーはテストごとに新しく立てるため、状態はテストをまたがない。
+カートの中身とidの連番は、ハンドラーを作るたびに新しく用意する。
+サーバーはテストごとに新しく立てるため、テスト間で状態が引き継がれない。
 """
 
 from mocks.handler_types import Handler, MockRequest, MockResponse, to_number
@@ -24,15 +24,15 @@ def create_cart_handlers() -> list[Handler]:
         if body is None:
             return MockResponse(400, {"error": _INVALID_PAYLOAD_ERROR})
 
-        # productId が指定されていないときは 400 を返す
-        # （0 も指定なしとみなす。specs/api_spec.md の「モックにある、意図された仕様か判断できない挙動」）
+        # productIdが指定されていないときは「400」を返す。
+        # productIdが「0」の場合も、「値なし」と判定して、「400」を返す
         if not isinstance(body, dict) or not body.get("productId"):
             return MockResponse(400, {"error": _INVALID_PAYLOAD_ERROR})
 
         item = {
             "id": next_id,
             "productId": body["productId"],
-            # quantity が指定されていなければ 1 にする（null も指定なしとみなす）
+            # quantityが指定されていなければ「1」にする。「null」も指定なしと判定する
             "quantity": body["quantity"] if body.get("quantity") is not None else 1,
         }
         next_id += 1
@@ -41,9 +41,7 @@ def create_cart_handlers() -> list[Handler]:
 
     def delete_cart(request: MockRequest) -> MockResponse:
         cart_id = to_number(request.params["id"])
-        # 存在しない id でも 200 を返す。意図された仕様か不具合か判断できないため、
-        # モックではそのまま再現し、テストでは確かめない
-        # （specs/api_spec.md の「モックにある、意図された仕様か判断できない挙動」）
+        # 存在しないidを指定した場合も、「200」を返す
         cart[:] = [item for item in cart if item["id"] != cart_id]
         return MockResponse(200, {"success": True})
 

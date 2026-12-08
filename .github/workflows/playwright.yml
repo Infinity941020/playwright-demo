@@ -1,7 +1,7 @@
 name: Playwright Tests
 
-# .md のファイルだけを変えたときは、CI と Slack の通知を動かさない（CI のジョブが読む .md はないため）。
-# .md とほかのファイルを一緒に変えたときは、今までどおり動く。
+# CIのジョブが読む.mdはないため、.mdのファイルだけを変えたときは、CIとSlackの通知を動かさない。
+# .mdとほかのファイルを一緒に変えたときは、今までどおり動く。
 on:
   push:
     branches: [ main ]
@@ -11,15 +11,15 @@ on:
     branches: [ main ]
     paths-ignore:
       - '**/*.md'
-  # Dependabot の小さな更新をマージした後に、dependabot-auto-merge.yml から main の CI を起動する
+  # Dependabotの小さな更新をマージした後に、自動マージのワークフローからmainのCIを起動する
   workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# どのジョブも、リポジトリを読むだけ（所要時間を読む Slack の通知のジョブだけ、ジョブの中で別に付ける）。
-# 人が見ずにマージした依存のコードが、main の CI でも動くため、書き込みの権限は持たせない
+# どのジョブも、リポジトリを読むだけ。所要時間を読むSlackの通知のジョブだけ、ジョブの中で別に付ける。
+# 人が見ずにマージした依存のコードが、mainのCIでも動くため、書き込みの権限は持たせない
 permissions:
   contents: read
 
@@ -53,8 +53,7 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/ui
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
-      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      # 再実行で成功したテスト（flaky）の件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -100,8 +99,7 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/api
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
-      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      # 再実行で成功したテスト（flaky）の件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -147,8 +145,7 @@ jobs:
         working-directory: typescript
         run: npx playwright test tests/visual
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
-      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      # 再実行で成功したテスト（flaky）の件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -201,7 +198,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # Python 3.14 は uv で準備する（このコンテナのイメージには lsb_release が入っておらず、setup-python を使うと apt でのインストールが要り、時間がかかることがあるため）
+      # 準備時間を短縮し、安定させるため、Python 3.14はuvで準備する
       - name: Setup uv
         uses: astral-sh/setup-uv@v10.4.0
 
@@ -217,8 +214,7 @@ jobs:
           .venv/bin/python -m pytest tests/ui --tracing retain-on-failure --screenshot only-on-failure
           --reruns 2 --junitxml=test-results/junit.xml
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
-      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      # 再実行で成功したテスト（flaky）の件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -247,7 +243,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # Python 3.14 は uv で準備する（このコンテナのイメージには lsb_release が入っておらず、setup-python を使うと apt でのインストールが要り、時間がかかることがあるため）
+      # 準備時間を短縮し、安定させるため、Python 3.14はuvで準備する
       - name: Setup uv
         uses: astral-sh/setup-uv@v10.4.0
 
@@ -261,8 +257,7 @@ jobs:
         working-directory: python
         run: .venv/bin/python -m pytest tests/api --reruns 2 --junitxml=test-results/junit.xml
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
-      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      # 再実行で成功したテスト（flaky）の件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -291,7 +286,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # Python 3.14 は uv で準備する（このコンテナのイメージには lsb_release が入っておらず、setup-python を使うと apt でのインストールが要り、時間がかかることがあるため）
+      # 準備時間を短縮し、安定させるため、Python 3.14はuvで準備する
       - name: Setup uv
         uses: astral-sh/setup-uv@v10.4.0
 
@@ -305,8 +300,7 @@ jobs:
         working-directory: python
         run: .venv/bin/python -m pytest tests/visual -m visual --reruns 2 --junitxml=test-results/junit.xml
 
-      # 再実行で成功したテスト（flaky）を数え、要約と Slack の通知に出す。
-      # 数えるのは報告のためなので、失敗してもテストの合否は変えない
+      # 再実行で成功したテスト（flaky）の件数は報告用のため、集計に失敗してもテストの合否には影響させない
       - name: Count Flaky Tests
         id: flaky
         if: ${{ !cancelled() }}
@@ -332,7 +326,7 @@ jobs:
         uses: actions/checkout@v7
 
       # ブラウザを使わないため、コンテナのイメージは使わない。
-      # Python 3.14 は、ほかの Python版のジョブと同じく uv で準備する
+      # 準備時間を短縮し、安定させるため、Python 3.14はuvで準備する
       - name: Setup uv
         uses: astral-sh/setup-uv@v10.4.0
 
@@ -343,13 +337,13 @@ jobs:
           uv venv --python 3.14 .venv
           uv pip install --python .venv/bin/python -r requirements-dev.txt
 
-      # 基準画像を撮るときに使うスクリプト（.github/scripts/）も、Python版の環境で動かすため一緒に確かめる。
-      # 指摘は、プルリクエストの差分の画面にも出す
+      # CIで使うPythonのスクリプトも、Pythonのテストと同じ決まりで、一緒に確認する。
+      # 指摘は、プルリクエストの差分の画面にも表示する
       - name: Run Lint
         working-directory: python
         run: .venv/bin/python -m ruff check --output-format=github . ../.github/scripts
 
-      # Lint の指摘があっても、整形の確かめは動かす（依存を入れられなかったときは動かさない）
+      # Lintの指摘があっても、整形の確認は動かす。依存を入れられなかったときは動かさない
       - name: Check Format
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         working-directory: python
@@ -371,7 +365,7 @@ jobs:
 
     if: always()
 
-    # 所要時間を求めるために、この実行とジョブの一覧を GitHub の API から読む
+    # 所要時間を求めるために、この実行とジョブの一覧をGitHubのAPIから読む
     permissions:
       actions: read
 
@@ -396,10 +390,12 @@ jobs:
           LINT_PY_RESULT: ${{ needs.python-lint.result }}
         run: |
           # 待つジョブの結果から、見出しを決める。
-          # failure：どれかが失敗。not_completed：失敗はないが、全部は成功していない（取り消し・飛ばしなど）。
-          # success：全部が成功。
-          # 自動マージは全部が成功したときだけ進むので、下の ⚠️ も同じ判定を使う。
-          # 見出しも同じ判定にして、取り消された実行が ✅ と出ないようにするため
+          # 「failure」：どれかが失敗。
+          # 「not_completed」：失敗はないが、全部は成功していない。
+          #   例：キャンセル・スキップ
+          # 「success」：全部が成功。
+          # 自動マージは全部が成功したときだけ進むため、下の ⚠️ も同じ判定を使う。
+          # キャンセルされた実行の見出しに✅が表示されないように、見出しも同じ判定にする
           CI_STATE=success
           for result in "${UI_TS_RESULT}" "${API_TS_RESULT}" "${VISUAL_TS_RESULT}" "${TYPECHECK_TS_RESULT}" \
                         "${UI_PY_RESULT}" "${API_PY_RESULT}" "${VISUAL_PY_RESULT}" "${LINT_PY_RESULT}"; do
@@ -427,10 +423,10 @@ jobs:
             fi
           }
 
-          # 所要時間が取れなかった場合でも通知は送り、時間の部分だけ unknown にする
+          # 所要時間が取れなかった場合でも通知は送り、時間の部分だけ「unknown」にする
           RUN_API="repos/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
-          # CI 全体：この実行が始まった時刻から、notify のジョブが動いた今の時刻まで
+          # CI全体：この実行が始まった時刻から、notifyのジョブが動いた今の時刻まで
           DURATION="unknown"
           RUN_STARTED_AT=$(gh api "${RUN_API}" --jq '.run_started_at' 2>/dev/null || true)
           START_EPOCH=$(date -d "${RUN_STARTED_AT}" +%s 2>/dev/null || true)
@@ -439,12 +435,12 @@ jobs:
           fi
 
           # ジョブごと：この実行（今回の試行）のジョブの開始・終了の時刻から求める。
-          # 時刻は CI 全体と同じく gh api の --jq で読み、差は date で求める（求め方を1つにそろえるため）。
+          # CI全体の時間と求め方をそろえるため、時刻はgh apiの--jqで読み、差はdateで求める。
           # 1行に「名前<TAB>開始<TAB>終了」を並べる
           JOB_TIMES=$(gh api "${RUN_API}/attempts/${{ github.run_attempt }}/jobs?per_page=100" \
             --jq '.jobs[] | select(.started_at != null and .completed_at != null)
               | [.name, .started_at, .completed_at] | @tsv' || true)
-          # 読めなかったときは、次に原因を追えるよう、ログに警告を出す（gh api のエラーは上で標準エラーに出る）
+          # 読めなかったときは、次に原因を追えるよう、ログに警告を出力する
           if [[ -z "${JOB_TIMES}" ]]; then
             echo "::warning::ジョブの一覧を読めなかったため、Slack の通知のジョブごとの時間は unknown になる"
           fi
@@ -453,7 +449,7 @@ jobs:
             local started="" completed="" start_epoch end_epoch
             IFS=$'\t' read -r _ started completed \
               < <(awk -F '\t' -v name="$1" '$1 == name' <<< "${JOB_TIMES}" | head -n 1) || true
-            # 時刻を読めなかったときは、date に渡さずに unknown にする
+            # 時刻を読めなかったときは、dateに渡さずに「unknown」にする
             if [[ -z "${started}" || -z "${completed}" ]]; then
               echo "unknown"
               return
@@ -476,8 +472,9 @@ jobs:
           VISUAL_PY_TIME=$(job_duration "Visual Tests (Python)")
           LINT_PY_TIME=$(job_duration "Lint (Python)")
 
-          # テストのジョブの flaky の件数。
-          # 読めなかったとき（ジョブが途中で止まったときなど）は、0 ではなく「不明」と出す
+          # テストのジョブのflakyの件数。
+          # 読めなかったときは、「0」ではなく「不明」と表示する。
+          # 例：ジョブが途中で止まったとき
           flaky_text() {
             if [[ "$1" =~ ^[0-9]+$ ]]; then
               echo "flaky $1"
@@ -493,13 +490,14 @@ jobs:
           API_PY_FLAKY=$(flaky_text "${API_PY_FLAKY_RAW}")
           VISUAL_PY_FLAKY=$(flaky_text "${VISUAL_PY_FLAKY_RAW}")
 
-          # Dependabot のプルリクエストの Branch に印を付ける。
-          # 🔴：npm と pip の小さな更新のまとめ以外（Actions のまとめ・メジャー・ruff・脆弱性の修正）。
-          #   自動でマージせず、人のマージを待つため。
-          # ⚠️：npm と pip の小さな更新のまとめで、全部は成功していないもの（失敗・取り消しなど）。
-          #   自動マージは全部が成功したときだけ進むので、成功しなかったときも、残ることをその場で知らせるため。
-          # グループの名前は dependabot.yml で決め、dependabot-auto-merge.yml・dependabot-pending.yml・
-          # playwright.yml（ここ）の3か所で見分ける。名前を変えるときは、4か所を一緒に直す
+          # DependabotのプルリクエストのBranchに印を付ける。
+          # 🔴：npmとpipの小さな更新のまとめ以外。
+          #   自動でマージせず、人のマージを待つため、🔴を付ける。
+          #   例：Actionsのまとめ・メジャー・ruff・脆弱性の修正
+          # ⚠️：npmとpipの小さな更新のまとめで、全部は成功していないもの。
+          #   自動マージは全部が成功したときだけ進むため、成功しなかったまとめは、マージされずに残る。
+          #   残ることをその場で知らせるため、⚠️を付ける。
+          #   例：失敗・キャンセル
           BRANCH_TEXT="${CI_BRANCH}"
           if [[ "${CI_BRANCH}" == dependabot/* ]]; then
             case "${CI_BRANCH}" in
@@ -512,9 +510,10 @@ jobs:
             esac
           fi
 
-          # Slack で特別な意味を持つ < > & を置き換えてから、JSON の文字列として逃がして入れる。
-          # ブランチ名に < や " などが入っても、Slack の表示と送る中身が崩れないようにするため。
-          # 逃がせなかったときも、通知は送る
+          # ブランチ名に「<」や「"」などが入っても、Slackの表示と送る中身が崩れないように、
+          # Slackで特別な意味を持つ「<」「>」「&」を置き換えてから、
+          # JSONの文字列として使えるように変換して入れる。
+          # 変換できなかったときは、ブランチ名を「unknown」にして、通知は送る
           SLACK_ESC='gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;")'
           if ! BRANCH_ESC=$(jq -rn --arg s "${BRANCH_TEXT}" "\$s | ${SLACK_ESC} | @json | .[1:-1]"); then
             BRANCH_ESC="unknown"

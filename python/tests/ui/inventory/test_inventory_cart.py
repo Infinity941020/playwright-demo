@@ -12,10 +12,10 @@ from utils.ui_assertions.inventory_assertions import (
 
 
 class TestInventoryCart:
-    """カートへの追加と削除を確かめる。"""
+    """カートへの追加と削除を確認する。"""
 
     def test_add_to_cart_changes_button_and_badge(self, logged_page: Page) -> None:
-        """TC-PROD-006: Add to cart を押すと、ボタンが Remove に変わり、バッジが1になること。"""
+        """TC-PROD-006: Add to cartを押すと、ボタンがRemoveに変わり、バッジが1になること。"""
         inventory_flow = InventoryFlow(logged_page)
         backpack = PRODUCTS["backpack"]["name"]
 
@@ -25,7 +25,7 @@ class TestInventoryCart:
         expect_badge_count(inventory_flow, 1)
 
     def test_remove_keeps_other_items(self, logged_page: Page) -> None:
-        """TC-PROD-007: Remove を押すと、ボタンが戻り、バッジが1減り、他の商品は影響を受けないこと。"""
+        """TC-PROD-007: Removeを押すと、ボタンが戻り、バッジが1減り、他の商品は影響を受けないこと。"""
         inventory_flow = InventoryFlow(logged_page)
         backpack = PRODUCTS["backpack"]["name"]
         bike_light = PRODUCTS["bike_light"]["name"]

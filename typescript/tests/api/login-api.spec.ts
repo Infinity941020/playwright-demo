@@ -1,4 +1,4 @@
-// Login の API のテスト
+// LoginのAPIのテスト
 import { test } from '../../fixtures/apiFixture';
 import { expectLoginBadRequest, expectLoginSuccess } from '../../utils/apiAssertions/loginAssertions';
 import { apiUsers } from '../../data/apiUsers';

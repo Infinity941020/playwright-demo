@@ -1,8 +1,7 @@
-"""API ごとにリクエストを送る。
+"""APIごとにリクエストを送る。
 
-この部品はパスだけを持ち、接続先（ホストとポート）は、テストごとに立てるモックのサーバーに合わせて、
-通信の部品が決める（fixtures/api_fixture.py）。
-送る値に None を渡すと、本文なしで送る（本文がないときの返事を確かめるため）。
+接続先のホストとポートは、テストごとに起動するモックのサーバーに合わせて、通信の部品の作成時に決める。
+本文がないときの返事を確認するため、送る値に「None」を渡すと、本文なしで送る。
 """
 
 from playwright.sync_api import APIRequestContext, APIResponse
@@ -15,6 +14,7 @@ def execute_login_api(request: APIRequestContext, payload: dict) -> APIResponse:
 
 
 def execute_get_user_api(request: APIRequestContext, user_id: int) -> APIResponse:
+    """ユーザーの情報を取得するだけで、変更はしない。"""
     return request.get(f"{_BASE_PATH}/users/{user_id}")
 
 
@@ -35,7 +35,7 @@ def execute_checkout_api(request: APIRequestContext, payload: dict | None) -> AP
 
 
 def execute_logout_api(request: APIRequestContext, body: dict | None = None, token: str | None = None) -> APIResponse:
-    """トークンを渡すと Authorization ヘッダーに付け、本文を渡さなければ本文なしで送る。"""
+    """ログアウトのリクエストを送る。トークンを渡すとAuthorizationヘッダーに付け、本文を渡さなければ本文なしで送る。"""
     return request.post(
         f"{_BASE_PATH}/logout",
         data=body,

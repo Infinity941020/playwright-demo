@@ -1,4 +1,4 @@
-// Checkout Step Two画面の表示のテスト
+// Checkout-Step-Two画面の表示のテスト
 import { test } from '../../../fixtures/loginFixture';
 import { CheckoutFlow } from '../../../flows/CheckoutFlow';
 import {
@@ -35,8 +35,9 @@ test.describe('Checkout Step Two画面の表示', () => {
 
     const checkoutFlow = new CheckoutFlow(loggedPage);
 
-    // 商品名・商品の番号・価格のどの順（昇順・降順）にもならない並びにして、カートの順で並んでいることを区別できるようにする。
-    // 入れる商品の番号は 0→4→2
+    // 商品名・商品の番号・価格のどの順（昇順・降順）にもならない並びにして、
+    // カートの順で並んでいることを区別できるようにする。
+    // 入れる商品の番号は0→4→2
     const cartOrder = [products.bikeLight, products.backpack, products.onesie];
 
     await checkoutFlow.openStepTwoWith(cartOrder, checkoutData);

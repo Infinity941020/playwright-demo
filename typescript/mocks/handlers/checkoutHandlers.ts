@@ -1,8 +1,9 @@
 import { type Handler, type MockRequest, type MockResponse, hasValue, isObject } from '../handlerTypes';
 import { mockData } from '../mockData';
 
-// 購入の API。
-// 呼び出し回数は、この関数を呼ぶたびに 0 から数え直す。サーバーはテストごとに新しく立てるため、回数はテストをまたがない
+// 購入のAPI。
+// 呼び出し回数は、ハンドラーを作るたびに「0」から数え直す。
+// サーバーはテストごとに新しく立てるため、テスト間で回数が引き継がれない
 export function createCheckoutHandlers(): Handler[] {
 
   let checkoutCount = 0;
@@ -13,7 +14,7 @@ export function createCheckoutHandlers(): Handler[] {
 
     checkoutCount += 1;
 
-    // 呼び出し回数の上限（意図された仕様か不具合かを判断できない挙動。specs/api_spec.md）
+    // 呼び出し回数が上限に達した場合は、「401」を返す
     if (checkoutCount >= mockData.checkout.callLimit) {
       return {
         status: 401,
@@ -25,7 +26,7 @@ export function createCheckoutHandlers(): Handler[] {
       return { status: 400, body: { error: mockData.checkout.invalidPayloadError } };
     }
 
-    // 0 も指定なしとみなす（specs/api_spec.md「判断できない挙動」）
+    // cartId・userId・totalPriceのどれかが「0」の場合も、「値なし」と判定して、「400」を返す
     if (
       !isObject(body) ||
       !hasValue(body.cartId) ||
@@ -40,7 +41,7 @@ export function createCheckoutHandlers(): Handler[] {
       body: {
         success: true,
 
-        // 呼び出した時刻をミリ秒で入れる（意図された仕様か不具合かを判断できない挙動。specs/api_spec.md）
+        // checkoutIdには、呼び出した時刻をミリ秒で入れる
         checkoutId: Date.now(),
 
         cartId: body.cartId,

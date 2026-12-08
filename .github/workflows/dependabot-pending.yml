@@ -1,18 +1,21 @@
 name: Dependabot Pending Pull Requests
 
-# 土曜の Dependabot の後に、開いたままの Dependabot のプルリクエストと、開いている Dependabot alerts を、
-# Slack に1通で知らせる。
+# 土曜のDependabotの後に、開いたままのDependabotのプルリクエストと、開いているDependabot alertsを、
+# Slackに1通で知らせる。
 # 🔴：人のマージ待ちのプルリクエスト。
-# ⚠️：自動でマージされるはずのまとめが、残っているもの（CI の失敗・途中、自動マージの条件に合わない など）。
-# 🛡️・☠️：開いている alerts（☠️ は悪いパッケージ）。プルリクエストが来ない alerts にも、Slack で気づくため。
-# ❗：alerts を読めなかったときと、alerts の一覧が上限に届いたとき。
-# alerts の中身は Slack にだけ送り、実行の要約とログには書かない。このリポジトリは公開で、要約とログは誰でも見られるが、
-# alerts は持ち主などにだけ見える情報なので、直していない脆弱性や悪いパッケージを、外に知らせないため。
-# 書き込みの権限は持たない。秘密の値は、SLACK_WEBHOOK_URL を Slack に送るためだけに、
-# DEPENDABOT_ALERTS_TOKEN を alerts を読むためだけに使う。
+# ⚠️：自動でマージされるはずのまとめが、残っているもの。
+#   例：CIの失敗・途中、自動マージの条件に合わない
+# 🛡️・☠️：開いているalerts。☠️は悪いパッケージ。
+#   プルリクエストが来ないalertsにも、Slackで気付けるように知らせる。
+# ❗：alertsを読めなかったときと、alertsの一覧が上限に届いたとき。
+# alertsの中身はSlackにだけ送り、実行の要約とログには書かない。
+# 公開のリポジトリのため、要約とログを誰でも見られる。alertsは持ち主などだけが閲覧できる情報のため、
+# 直していない脆弱性や悪いパッケージを、外に知らせないようにする。
+# 書き込みの権限は持たない。秘密の値は、SLACK_WEBHOOK_URLをSlackに送るためだけに、
+# DEPENDABOT_ALERTS_TOKENをalertsを読むためだけに使う。
 on:
   schedule:
-    # 毎週土曜 15:07（日本時間）。土曜 10:00 の Dependabot と、その CI・自動マージが終わった後に見るため
+    # 土曜10:00のDependabotと、そのCI・自動マージが終わった後に見るため、毎週土曜15:07（日本時間）に動かす
     - cron: '7 6 * * 6'
   workflow_dispatch:
     inputs:
@@ -33,10 +36,10 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      # トークンを、alerts を読むこのステップの中だけで使うため、ステップを分ける。
-      # ワークフローの権限（GITHUB_TOKEN）では、Dependabot alerts を読めないため、alerts を読むだけのトークンを使う。
-      # 読めなくても、このステップは失敗にしない（プルリクエストの一覧は送り、次のステップで失敗にする）。
-      # alerts の中身や件数は、ログに出さない
+      # トークンを、alertsを読むこのステップの中だけで使うため、ステップを分ける。
+      # GITHUB_TOKENではalertsを読めないため、alertsを読むだけのトークンを使う。
+      # 読めなかった場合は、ここでは失敗にせず、プルリクエストの一覧を送った後、次のステップで失敗にする。
+      # alertsの中身や件数は、ログに出力しない
       - name: Read Dependabot Alerts
         id: alerts
         env:
@@ -61,7 +64,7 @@ jobs:
           ALERTS_OK: ${{ steps.alerts.outputs.ok }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
         run: |
-          # 処理ができなかったときは、理由をログと要約に出して、失敗にする
+          # 処理ができなかったときは、理由をログと要約に出力して、失敗にする
           fail() {
             echo "::error::$1"
             echo "$1" >> "${GITHUB_STEP_SUMMARY}"
@@ -74,7 +77,7 @@ jobs:
             ALERTS_OK=false
           fi
 
-          # 開いたままの Dependabot のプルリクエスト
+          # 開いたままのDependabotのプルリクエスト
           if ! gh pr list --repo "${REPO}" --app dependabot --state open --limit "${LIMIT}" \
             --json number,title,url,headRefName > "${PRS_FILE}"; then
             fail "開いている Dependabot のプルリクエストを読めなかった"
@@ -92,8 +95,9 @@ jobs:
             echo '[]' > "${ALERTS_FILE}"
           fi
 
-          # どちらも0件なら送らない。送るときと送らないときで、要約とログを同じ形にする
-          # （送ったかどうかから、alerts があるかどうかが外から分からないようにするため）
+          # どちらも0件なら送らない。
+          # 送ったかどうかから、alertsがあるかどうかが外から分からないように、
+          # 送るときと送らないときで、要約とログを同じ形にする
           if [[ "${PR_COUNT}" == "0" && "${ALERT_COUNT}" == "0" && "${ALERTS_OK}" == "true" \
             && "${ALWAYS_SEND}" != "true" ]]; then
             {
@@ -104,14 +108,12 @@ jobs:
             exit 0
           fi
 
-          # Slack 用と要約用の行を、jq で組み立てる（タイトルやパッケージ名、概要などの文字は、そのまま埋め込まない）。
-          # 要約は誰でも見られるので、プルリクエストの一覧と、alerts を Slack にだけ送ることの1行だけにする。
-          # slack：Slack で特別な意味を持つ < > & を置き換える。
-          #   概要などに「< 4.17.21」のような文字が入っても、Slack の表示が崩れないようにするため。
+          # Slack用と要約用の行を、jqで組み立てる。タイトルやパッケージ名、概要などの文字は、そのまま埋め込まない。
+          # 要約は誰でも見られるため、プルリクエストの一覧と、alertsをSlackにだけ送ることの1行だけにする。
+          # slack：概要などに「< 4.17.21」のような文字が入っても、Slackの表示が崩れないように、
+          #   Slackで特別な意味を持つ「<」「>」「&」を置き換える。
           #   要約（Markdown）はそのまま。
-          # ⚠️ は npm・pip の小さな更新のまとめ、🔴 はそれ以外。
-          # グループの名前は dependabot.yml で決め、dependabot-auto-merge.yml・dependabot-pending.yml（ここ）・
-          # playwright.yml（notify）の3か所で見分ける。名前を変えるときは、4か所を一緒に直す
+          # ⚠️ はnpm・pipの小さな更新のまとめ、🔴 はそれ以外。
           LIST_FILTER='
             def slack: gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;");
             def keep: .;
@@ -155,7 +157,8 @@ jobs:
             fail "Slack に送る中身を組み立てられなかった"
           fi
 
-          # 要約には、プルリクエストの一覧だけを書く（行ごとに改行させる）
+          # 要約には、プルリクエストの一覧と、alertsの中身はSlackにだけ送ることの1行を書く。
+          # 行ごとに改行させるため、各行の末尾に空白を2つ付ける
           jq -r '.summary[] | . + "  "' <<< "${LINES}" >> "${GITHUB_STEP_SUMMARY}"
 
           if ! curl --fail --silent --show-error -X POST \

@@ -1,5 +1,5 @@
-// Checkout Step Two画面の小計・税・合計のテスト。
-// 期待する金額は、計算で作らず、テストケース（実機で確認した値）と同じ値を書く
+// Checkout-Step-Two画面の小計・税・合計のテスト。
+// 商品選択時の小計・税・合計値の誤りに気付けるように、期待値の金額は計算せず直接記述する
 import { test } from '../../../fixtures/loginFixture';
 import { CheckoutFlow } from '../../../flows/CheckoutFlow';
 import { expectStepTwoAmounts } from '../../../utils/uiAssertions/checkoutAssertions';
@@ -8,7 +8,7 @@ import { products, productsInDisplayOrder } from '../../../data/products';
 
 test.describe('Checkout Step Two画面の金額', () => {
 
-  // カートの中身（1件・2件・全6件）と、期待する金額だけを切り替えて、同じ確かめ方をする
+  // カートの中身（1件・2件・全6件）と、期待する金額だけを切り替えて、同じ方法で確認する
   const amountCases = [
     {
       id: 'TC-CO2-004',

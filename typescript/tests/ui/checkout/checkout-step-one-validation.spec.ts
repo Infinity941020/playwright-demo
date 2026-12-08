@@ -1,6 +1,6 @@
-// Checkout Step One画面の入力チェックのテスト。
-// 入力が足りないときは、エラーの文言の全体と、Checkout Step One画面のままであることを、この順に確かめる
-// （画面のままであることは押す前から成り立つため、先にエラーの文言で、押した結果が出たことを確かめる）
+// Checkout-Step-One画面の入力チェックのテスト。
+// 入力が足りないときは、エラーの文言の全体と、Checkout-Step-One画面のままであることを、この順に確認する。
+// 画面のままであることは押す前から成り立つため、先にエラーの文言で、押した結果を確認する
 import { test } from '../../../fixtures/loginFixture';
 import { CheckoutFlow } from '../../../flows/CheckoutFlow';
 import {
@@ -26,7 +26,7 @@ test.describe('Checkout Step One画面の入力チェック', () => {
     await expectOnCheckoutStepOnePage(checkoutFlow);
   });
 
-  // 1項目だけを空欄にする3通りで、同じ確かめ方をする
+  // 1項目だけを空欄にする3通りで、同じ方法で確認する
   const singleFieldBlankCases = [
     {
       id: 'TC-CO1-003',
@@ -70,24 +70,28 @@ test.describe('Checkout Step One画面の入力チェック', () => {
     });
   }
 
-  test('TC-CO1-006：エラー表示後に入力を修正して再度 Continue を押すと、次の未入力項目のエラーに切り替わり、すべて入力すれば次の画面へ進めること', async ({ loggedPage }) => {
+  test(
+    'TC-CO1-006：エラー表示後に入力を修正して再度 Continue を押すと、次の未入力項目のエラーに切り替わり、'
+      + 'すべて入力すれば次の画面へ進めること',
+    async ({ loggedPage }) => {
 
-    const checkoutFlow = new CheckoutFlow(loggedPage);
+      const checkoutFlow = new CheckoutFlow(loggedPage);
 
-    await checkoutFlow.openStepOneWith([products.backpack]);
+      await checkoutFlow.openStepOneWith([products.backpack]);
 
-    // 最初のエラーは、このテストでは確かめない（TC-CO1-002 で確かめる）
-    await checkoutFlow.proceedToOverviewStep();
+      // 3項目とも空欄のときのエラーは、別のテストで確認するため、ここでは確認しない
+      await checkoutFlow.proceedToOverviewStep();
 
-    await checkoutFlow.fillCheckoutInfo(checkoutData.firstName, '', '');
-    await checkoutFlow.proceedToOverviewStep();
+      await checkoutFlow.fillCheckoutInfo(checkoutData.firstName, '', '');
+      await checkoutFlow.proceedToOverviewStep();
 
-    await expectCheckoutErrorMessage(checkoutFlow, messages.checkout.lastNameRequired);
-    await expectOnCheckoutStepOnePage(checkoutFlow);
+      await expectCheckoutErrorMessage(checkoutFlow, messages.checkout.lastNameRequired);
+      await expectOnCheckoutStepOnePage(checkoutFlow);
 
-    await checkoutFlow.fillCheckoutInfo(checkoutData.firstName, checkoutData.lastName, checkoutData.postalCode);
-    await checkoutFlow.proceedToOverviewStep();
+      await checkoutFlow.fillCheckoutInfo(checkoutData.firstName, checkoutData.lastName, checkoutData.postalCode);
+      await checkoutFlow.proceedToOverviewStep();
 
-    await expectOnCheckoutStepTwoPage(checkoutFlow);
-  });
+      await expectOnCheckoutStepTwoPage(checkoutFlow);
+    },
+  );
 });

@@ -1,4 +1,4 @@
-"""ログインの API。正しいメールアドレスとパスワードのときだけトークンを返す。"""
+"""ログインのAPI。正しいメールアドレスとパスワードのときだけトークンを返す。"""
 
 from mocks.handler_types import Handler, MockRequest, MockResponse
 from mocks.mock_data import MOCK_DATA

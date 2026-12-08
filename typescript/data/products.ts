@@ -1,12 +1,15 @@
 // Products画面に表示される商品と、ソートの選択肢。
-// 値は両版共通の shared/data/products.json にあり、ここでは項目名の書き方だけを TypeScript の書き方に直して渡す。
+// 商品とソートの選択肢の項目名の表記は、
+// スネークケース形式からキャメルケース形式に変換する。
+// 例：bike_light → bikeLight
 import sharedProducts from '../../shared/data/products.json' with { type: 'json' };
 
 export type Product = {
   readonly name: string;
   readonly price: string;
 
-  // 商品詳細画面の URL（inventory-item.html?id=）に付く番号
+  // 商品詳細画面のURLの後ろに付くidは、各商品の番号となる。
+  // 例：inventory-item.html?id=4
   readonly id: number;
 };
 
@@ -28,8 +31,8 @@ export const products: {
   redTShirt: shared.red_t_shirt,
 };
 
-// 仕様書「表示商品」の表の順（初期表示の Name (A to Z) の並び）。
-// 並び順を確かめるテストは、書いた順に頼らず、この一覧を使う
+// Products画面の初期表示の順に並べた商品の一覧。初期表示の順はName (A to Z)である。
+// 表示順確認時は、上の商品定義の並びではなく、この一覧を使用する。
 export const productsInDisplayOrder: readonly Product[] = [
   products.backpack,
   products.bikeLight,
@@ -39,7 +42,7 @@ export const productsInDisplayOrder: readonly Product[] = [
   products.redTShirt,
 ];
 
-// ソートの選択肢（画面に表示される文言）
+// 画面に表示されるソートの選択肢の文言
 export const sortOptions: {
   readonly nameAsc: string;
   readonly nameDesc: string;

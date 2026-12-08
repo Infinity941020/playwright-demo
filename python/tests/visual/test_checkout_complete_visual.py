@@ -1,4 +1,4 @@
-"""Checkout Complete画面の見た目を、基準画像と比べるテスト"""
+"""Checkout-Complete画面の見た目を、基準画像と比べるテスト"""
 
 import pytest
 from playwright.sync_api import Page
@@ -12,10 +12,10 @@ pytestmark = pytest.mark.visual
 
 
 class TestCheckoutCompleteVisual:
-    """Checkout Complete画面の見た目を確かめる。"""
+    """Checkout-Complete画面の見た目を確認する。"""
 
     def test_checkout_complete_page_matches_snapshot(self, logged_page: Page) -> None:
-        """TC-VIS-006: Checkout Complete画面の見た目が、基準画像と一致すること。"""
+        """TC-VIS-006: Checkout-Complete画面の見た目が、基準画像と一致すること。"""
         checkout_flow = CheckoutFlow(logged_page)
 
         checkout_flow.open_complete_with([PRODUCTS["backpack"]], CHECKOUT_DATA)

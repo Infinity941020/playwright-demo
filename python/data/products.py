@@ -1,15 +1,13 @@
-"""Products画面に表示される商品と、ソートの選択肢。
-
-値は両版共通の shared/data/products.json にある。
-"""
+"""Products画面に表示される商品と、ソートの選択肢。"""
 
 from data.shared_data import load_shared_data
 
 _PRODUCTS_DATA = load_shared_data("products.json")
 
-# specs/products_spec.md の「表示商品（初期表示順）」の表の順（初期表示の Name (A to Z) の並び）。
-# 各商品の番号は、商品詳細画面の URL（inventory-item.html?id=）に付く番号
+# 並び順の確認に使うため、商品は、Products画面の初期表示の順に並ぶ。初期表示の順はName (A to Z)である。
+# 商品詳細画面のURLの後ろに付くidは、各商品の番号となる。
+# 例：inventory-item.html?id=4
 PRODUCTS = _PRODUCTS_DATA["products"]
 
-# ソートの選択肢（画面に表示される文言）
+# 画面に表示されるソートの選択肢の文言
 SORT_OPTIONS = _PRODUCTS_DATA["sort_options"]

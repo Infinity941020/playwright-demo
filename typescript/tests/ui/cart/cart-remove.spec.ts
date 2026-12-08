@@ -1,4 +1,4 @@
-// カート画面での商品の削除のテスト
+// Cart画面での商品の削除のテスト
 import { test } from '../../../fixtures/loginFixture';
 import { CartFlow } from '../../../flows/CartFlow';
 import {

@@ -11,7 +11,7 @@ pytestmark = pytest.mark.visual
 
 
 class TestCartVisual:
-    """Cart画面の見た目を確かめる。"""
+    """Cart画面の見た目を確認する。"""
 
     def test_cart_page_matches_snapshot(self, logged_page: Page) -> None:
         """TC-VIS-003: Cart画面の見た目が、基準画像と一致すること。"""

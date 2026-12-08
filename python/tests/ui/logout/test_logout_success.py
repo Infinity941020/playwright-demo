@@ -19,7 +19,7 @@ from utils.ui_assertions.login_assertions import (
 
 
 def _stay_on_products_page(page: Page) -> None:
-    """何もしない（ログイン済みの画面は、Products画面を開いた状態で始まる）。"""
+    """ログイン済みの画面は、Products画面を開いた状態で始まるため、何もしない。"""
 
 
 def _open_cart_page(page: Page) -> None:
@@ -31,15 +31,16 @@ def _open_complete_page(page: Page) -> None:
 
 
 class TestLogoutSuccess:
-    """ログアウトを確かめる。"""
+    """ログアウトを確認する。"""
 
+    # ログアウトを始める画面（Products・Cart・Complete）だけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         "open_start_page",
         [_stay_on_products_page, _open_cart_page, _open_complete_page],
         ids=["TC-LOGOUT-004", "TC-LOGOUT-005", "TC-LOGOUT-006"],
     )
     def test_logout_to_empty_login_page(self, logged_page: Page, open_start_page: Callable[[Page], None]) -> None:
-        """TC-LOGOUT-004/005/006: 各画面からログアウトすると、空の Login画面へ遷移すること。"""
+        """TC-LOGOUT-004/005/006: 各画面からログアウトすると、空のLogin画面へ遷移すること。"""
         logout_flow = LogoutFlow(logged_page)
         login_flow = LoginFlow(logged_page)
 
@@ -47,6 +48,7 @@ class TestLogoutSuccess:
 
         logout_flow.logout()
 
+        # ログアウトの操作の中でも確認しているが、期待結果のURLと表示を、テストの確認として明示する
         expect_on_login_page(login_flow)
         expect_login_inputs_empty(login_flow)
         expect_no_login_error(login_flow)

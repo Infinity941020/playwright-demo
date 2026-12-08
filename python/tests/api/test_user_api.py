@@ -1,11 +1,11 @@
-"""User の API のテスト"""
+"""UserのAPIのテスト"""
 
 from playwright.sync_api import APIRequestContext
 
 from utils.api_assertions.user_assertions import expect_single_user_response, expect_user_not_found
 from utils.api_helper import execute_get_user_api
 
-# 値は、specs/api_spec.md の「User API」の表と同じ値を書く
+# レスポンスで返ってくるユーザー情報の誤りに気付けるように、期待値のユーザー情報は直接記述する
 _EXPECTED_USER = {
     "id": 2,
     "email": "janet.weaver@reqres.in",
@@ -16,7 +16,7 @@ _EXPECTED_USER = {
 
 
 class TestUserApi:
-    """User の API を確かめる。"""
+    """UserのAPIを確認する。"""
 
     def test_get_existing_user(self, api_request_context: APIRequestContext) -> None:
         """TC-API-USER-001: 存在するユーザーの情報が返ること。"""
@@ -25,7 +25,7 @@ class TestUserApi:
         expect_single_user_response(response, _EXPECTED_USER)
 
     def test_get_missing_user(self, api_request_context: APIRequestContext) -> None:
-        """TC-API-USER-002: 存在しないユーザーで 404 が返ること。"""
+        """TC-API-USER-002: 存在しないユーザーで404が返ること。"""
         response = execute_get_user_api(api_request_context, 9999)
 
         expect_user_not_found(response)

@@ -1,10 +1,10 @@
 name: Visual Baselines
 
-# 見た目の比較の基準画像を、両版で撮って比べる（手動で動かす）。
-# 両版の画像が、名前の組と、大きさと全画素まで同じときだけ成功にし、コミットに使う画像を成果物として出す。
-# 両版の撮影が終わった後は、成功でも失敗でも、両版の画像とコミット済みの画像を、比べた結果と一緒に出す。
-# 撮影が失敗したときは、その版の失敗の記録を出す。
-# 基準画像のコミットは、人がプルリクエストで行う（この実行はリポジトリに書き込まない）
+# 見た目の比較の基準画像を、TypeScriptのテストとPythonのテストで撮って比べる。手動で動かす。
+# 両方の画像が、名前の組と、大きさと全画素まで同じときだけ成功にし、コミットに使う画像を成果物として出力する。
+# 両方の撮影が終わった後は、成功でも失敗でも、両方の画像とコミット済みの画像を、比べた結果と一緒に出力する。
+# 撮影が失敗したときは、撮影に失敗した側のテストの記録を出力する。
+# リポジトリには書き込まず、基準画像のコミットは、人がプルリクエストで行う
 on:
   workflow_dispatch:
 
@@ -50,7 +50,7 @@ jobs:
             })();
           " | tee -a "$GITHUB_STEP_SUMMARY"
 
-      # 撮れなかった画像が、コミット済みのまま残って撮れたように見えないよう、消してから撮る
+      # 撮れなかった画像が、コミット済みのまま残って撮れたと判定されないように、消してから撮る
       - name: Capture baselines (TS)
         working-directory: typescript
         run: |
@@ -87,7 +87,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # Python 3.14 は、普段の Visual Tests (Python) と同じく uv で準備する（同じ環境で撮るため）
+      # 普段のテストと同じ環境で撮るように、Python 3.14はuvで準備する
       - name: Setup uv
         uses: astral-sh/setup-uv@v10.4.0
 
@@ -118,7 +118,7 @@ jobs:
           mkdir -p visual-compare/committed
           git ls-files -z 'shared/visual/*.png' | xargs -0 -r cp -t visual-compare/committed/
 
-      # 撮れなかった画像が、コミット済みのまま残って撮れたように見えないよう、消してから撮る
+      # 撮れなかった画像が、コミット済みのまま残って撮れたと判定されないように、消してから撮る
       - name: Capture baselines (Python)
         id: capture
         working-directory: python
@@ -149,7 +149,7 @@ jobs:
             visual-compare/ts visual-compare/python visual-compare/committed \
             visual-compare/diff visual-compare/diff-committed
 
-      # 両版の撮影が終わった後は、成功でも失敗でも、両版の画像・コミット済みの画像・あれば差分の画像を出す
+      # 両方の撮影が終わった後は、成功でも失敗でも、両方の画像・コミット済みの画像・あれば差分の画像を出力する
       - name: Upload comparison
         if: ${{ !cancelled() && steps.capture.outcome == 'success' }}
         uses: actions/upload-artifact@v7
@@ -159,7 +159,7 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-      # 両版が同じときだけ、コミットに使う画像を出す
+      # 両方の画像が同じときだけ、コミットに使う画像を出力する
       - name: Upload baselines for commit
         uses: actions/upload-artifact@v7
         with:

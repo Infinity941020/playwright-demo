@@ -1,5 +1,7 @@
 // ログインに使うユーザー名とパスワード。
-// 値は両版共通の shared/data/users.json にあり、ここでは項目名の書き方だけを TypeScript の書き方に直して渡す
+// ユーザー名とパスワードの項目名の表記は、
+// スネークケース形式からキャメルケース形式に変換する。
+// 例：wrong_username_only → wrongUsernameOnly
 import sharedUsers from '../../shared/data/users.json' with { type: 'json' };
 
 type User = {
@@ -20,9 +22,9 @@ export const users: {
   // ロックされていて、ログインできないユーザー
   locked: sharedUsers.locked,
 
-  // ユーザー名だけが誤っている組（存在しないユーザー名）
+  // ユーザー名だけが誤っている組（存在しないユーザー名と、正しいパスワード）
   wrongUsernameOnly: sharedUsers.wrong_username_only,
 
-  // パスワードだけが誤っている組
+  // パスワードだけが誤っている組（正しいユーザー名と、誤ったパスワード）
   wrongPasswordOnly: sharedUsers.wrong_password_only,
 };

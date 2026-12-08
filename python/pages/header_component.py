@@ -13,7 +13,7 @@ class HeaderComponent:
         self.cart_link.click()
 
     def expect_badge_count(self, count: int) -> None:
-        """カートのバッジの件数を確かめる（0件のときは、バッジの要素そのものが画面にないことを確かめる）。"""
+        """カートのバッジの件数を確認する。0件のときは、バッジの要素そのものが画面にないことを確認する。"""
         if count == 0:
             expect(self.cart_badge).to_have_count(0)
         else:

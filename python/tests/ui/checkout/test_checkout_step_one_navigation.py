@@ -1,4 +1,4 @@
-"""Checkout Step One画面からの画面遷移のテスト"""
+"""Checkout-Step-One画面からの画面遷移のテスト"""
 
 from collections.abc import Callable
 
@@ -15,10 +15,10 @@ from utils.ui_assertions.checkout_assertions import (
 
 
 class TestCheckoutStepOneNavigation:
-    """画面遷移を確かめる。"""
+    """画面遷移を確認する。"""
 
     def test_continue_to_step_two(self, logged_page: Page) -> None:
-        """TC-CO1-008: 3項目を入力して Continue を押すと、Step Two画面へ遷移すること。"""
+        """TC-CO1-008: 3項目を入力してContinueを押すと、Checkout-Step-Two画面へ遷移すること。"""
         checkout_flow = CheckoutFlow(logged_page)
 
         checkout_flow.open_step_one_with([PRODUCTS["backpack"]])
@@ -30,6 +30,7 @@ class TestCheckoutStepOneNavigation:
 
         expect_on_checkout_step_two_page(checkout_flow)
 
+    # Cancelとカートアイコンの2つで、押すものだけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         "go_to_cart",
         [CheckoutFlow.cancel_from_step_one, CheckoutFlow.open_cart],
