@@ -24,7 +24,8 @@ export class LogoutFlow {
     this.inventoryPage = new InventoryPage(page);
   }
 
-  // メニューを開く。閉じたことを確認するテストが、開かなかったときにも成功してしまわないように、開いたことまで確認する
+  // メニューを開き、開いたことを確認する。
+  // 閉じたことを確認するテストが、開かなかったときにも成功してしまわないように、開いたことまで確認する
   async openMenu() {
 
     await this.menu.waitUntilMenuClosed();

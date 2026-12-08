@@ -33,12 +33,12 @@ export function executeCheckoutApi(request: APIRequestContext, payload: ApiPaylo
   return request.post(`${BASE_PATH}/checkout`, { data: payload ?? undefined });
 }
 
-// ログアウトで送るもの。トークンを渡すとAuthorizationヘッダーに付け、本文を渡さなければ本文なしで送る
 export type LogoutPayload = {
   body?: ApiPayload;
   token?: string;
 };
 
+// ログアウトのリクエストを送る。トークンを渡すとAuthorizationヘッダーに付け、本文を渡さなければ本文なしで送る
 export function executeLogoutApi(request: APIRequestContext, payload: LogoutPayload = {}): Promise<APIResponse> {
   return request.post(`${BASE_PATH}/logout`, {
     data: payload.body,

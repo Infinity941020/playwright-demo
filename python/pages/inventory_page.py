@@ -27,7 +27,7 @@ class InventoryPage:
     def _item(self, product_name: str) -> Locator:
         """商品名が完全に一致する商品のカード。
 
-        名前の一部が同じ別の商品を選ばないように、完全に一致するもので探す。
+        名前の一部が同じ別の商品を選ばないように、商品名が完全に一致する商品のカードを選ぶ。
         """
         name_pattern = re.compile(rf"^{re.escape(product_name)}$")
         return self.inventory_items.filter(
