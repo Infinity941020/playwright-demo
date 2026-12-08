@@ -19,4 +19,5 @@ class TestCheckoutStepOneVisual:
 
         checkout_flow.open_step_one_with([PRODUCTS["backpack"]])
 
+        # 入力欄は空のまま撮る
         expect_screenshot_matches(logged_page, "checkout-step-one-page.png", max_diff_ratio=0.01)

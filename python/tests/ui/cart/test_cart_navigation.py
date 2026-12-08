@@ -17,6 +17,7 @@ from utils.ui_assertions.cart_assertions import (
 class TestCartNavigation:
     """画面遷移を確認する。"""
 
+    # Continue ShoppingとCheckoutの2つのボタンで、押すボタンと移る先の画面だけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         ("press_button", "expect_destination"),
         [

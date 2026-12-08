@@ -15,7 +15,8 @@ import {
 } from '../utils/apiHelper';
 
 // APIのテストに、モックのサーバーと、そこにつながる通信の部品を渡す。
-// - テスト間で状態が引き継がれないように、サーバーはテストごとに新しく立てて、テストの終わりに止める。
+// - テスト間で状態が引き継がれないように、サーバーはテストごとに127.0.0.1の空いているポートで新しく立て、
+//   テストの終わりに止める。
 //   例：カートの中身、idの連番、購入の呼び出し回数
 // - 通信の部品は、そのサーバーを接続先にして作る。ブラウザは使わない
 
@@ -65,7 +66,7 @@ export const test = base.extend<ApiFixture>({
     }
   },
 
-  // サーバーより先に止まるよう、サーバーの接続先を受け取って作る
+  // サーバーより先に止まるように、サーバーの接続先を受け取って作る
   apiRequestContext: async ({ playwright, mockApiBaseUrl }, use) => {
 
     const context = await playwright.request.newContext({ baseURL: mockApiBaseUrl });

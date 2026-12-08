@@ -19,6 +19,7 @@ def create_logout_handlers() -> list[Handler]:
         except json.JSONDecodeError:
             body = None
 
+        # 中身のあるオブジェクト・配列・文字列だけを、空でない本文と判定する
         if isinstance(body, (dict, list, str)) and len(body) > 0:
             return MockResponse(400, {"error": _LOGOUT["invalid_request_error"]})
 

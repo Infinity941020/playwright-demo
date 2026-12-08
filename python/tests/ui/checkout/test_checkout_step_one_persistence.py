@@ -47,6 +47,8 @@ class TestCheckoutStepOnePersistence:
         checkout_flow.fill_checkout_info(
             CHECKOUT_DATA["first_name"], CHECKOUT_DATA["last_name"], CHECKOUT_DATA["postal_code"]
         )
+        # 入力が効かなかったときに、再読み込みで空に戻ったと判定されて成功してしまわないように、
+        # 先に入力されたことを確認する
         expect_checkout_info_values(
             checkout_flow,
             CHECKOUT_DATA["first_name"],

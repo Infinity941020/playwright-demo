@@ -1,5 +1,5 @@
 // 左上のメニューの表示と開閉のテスト。
-// ログイン済みの画面は、Products画面を開いた状態で始まる
+// ログイン済みの画面はProducts画面を開いた状態で始まるため、どのテストもProducts画面でメニューを開く
 import { test } from '../../../fixtures/loginFixture';
 import { LogoutFlow } from '../../../flows/LogoutFlow';
 import { expectMenuClosed, expectMenuItems } from '../../../utils/uiAssertions/logoutAssertions';

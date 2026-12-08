@@ -14,6 +14,7 @@ from utils.ui_assertions.checkout_assertions import expect_on_cart_page, expect_
 class TestCheckoutCompleteNavigation:
     """画面遷移を確認する。"""
 
+    # Back Home・カートアイコンの2通りで、押すものと移る先の画面だけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         ("press_button", "expect_destination"),
         [

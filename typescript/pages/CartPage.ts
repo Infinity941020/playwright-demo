@@ -3,9 +3,10 @@ import { urls } from '../utils/urls';
 import { exactText } from '../utils/regExp';
 
 // Cart画面の操作と、画面の表示の確認をまとめる。
-// - 商品ごとの部分は、商品名でカートの行を探してから、その中で探す。
+// - 並び順や位置に頼らずに商品を決めるため、商品ごとの部分は、商品名でカートの行を探してから、その中で探す。
 //   例：ボタン・価格
-// - 画面を開く操作は表示を確認しないため、確認するときは呼び出す側で表示を確認する処理も呼ぶ
+// - ログインしていないときに開くと、その画面ではなくLogin画面が表示されるため、
+//   画面を開く操作では表示を確認しない。表示確認は呼び出す側で行う
 export class CartPage {
 
   private readonly page: Page;
@@ -31,7 +32,8 @@ export class CartPage {
     this.continueShoppingButton = page.locator('[data-test="continue-shopping"]');
     this.checkoutButton = page.locator('[data-test="checkout"]');
 
-    // 削除した行は、表示されない要素として画面に残るため、テスト用の属性で商品の行と決められている要素だけを数える
+    // 削除した行は、表示されない要素として画面に残るため、
+    // data-test属性の値が「inventory-item」の要素だけを、商品の行として数える
     this.cartItems = page.locator('[data-test="inventory-item"]');
 
     this.itemQuantities = page.locator('[data-test="item-quantity"]');
@@ -39,7 +41,7 @@ export class CartPage {
     this.itemDescriptions = page.locator('[data-test="inventory-item-desc"]');
     this.itemPrices = page.locator('[data-test="inventory-item-price"]');
 
-    // ボタンのテスト用の属性には商品ごとに違う名前が入るため、行の中でボタンの文言で探す
+    // ボタンのdata-test属性には商品ごとに違う名前が入るため、行の中でボタンの文言で探す
     this.itemRemoveButton = page.getByRole('button', { name: 'Remove', exact: true });
   }
 
@@ -58,7 +60,8 @@ export class CartPage {
 
   // テストの前提の状態を作るために、カートの中身を、ブラウザの保存領域に直接書き込む。
   // SauceDemoが中で使っている保存名（cart-contents）と形（商品の番号の配列）に頼るため、書き込む処理はここだけに置く。
-  // 保存領域はサイトごとに分かれるため、SauceDemoの画面を開いた状態で呼ぶ
+  // 保存領域はサイトごとに分かれるため、SauceDemoの画面を開いた状態で呼ぶ。
+  // ログイン済みの画面は、Products画面を開いた状態で始まる
   async setCartContents(productIds: number[]) {
     await this.page.evaluate(
       (value) => localStorage.setItem('cart-contents', value),
@@ -107,7 +110,7 @@ export class CartPage {
   // すべての行に、数量（1）・商品名・説明・価格・Removeボタンが表示されていることを確認する
   async expectAllItemElementsVisible() {
 
-    // 行がまだ表示されていないと、何も確認せずに終わってしまうため、最初の行が表示されるのを待つ
+    // 行がまだ表示されていないと、何も確認せずに終わってしまうため、最初の行の表示を待機する
     await expect(this.cartItems.first()).toBeVisible();
 
     for (const item of await this.cartItems.all()) {

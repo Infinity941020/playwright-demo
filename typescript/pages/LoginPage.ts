@@ -2,7 +2,7 @@ import { Page, Locator, expect } from '@playwright/test';
 import { urls } from '../utils/urls';
 
 // Login画面の入力欄・ボタンへの操作と、画面の表示の確認をまとめる。
-// - 画面を開く操作は表示を確認しないため、確認するときは呼び出す側で表示を確認する処理も呼ぶ
+// - 画面を開く操作では表示を確認しない。表示確認は呼び出す側で行う
 // - ログアウトした後のブラウザの「戻る」も、ここで押す
 export class LoginPage {
 
@@ -42,7 +42,7 @@ export class LoginPage {
     await this.loginButton.click();
   }
 
-  // ユーザー名とパスワードを入力して、ログインボタンを押す。空文字を渡すと、その欄は空欄のまま
+  // ユーザー名とパスワードを入力して、ログインボタンを押す。空文字を渡すと、その欄は空欄になる
   async login(username: string, password: string) {
 
     await this.enterUsername(username);
@@ -55,6 +55,7 @@ export class LoginPage {
     await expect(this.errorMessage).toHaveText(message);
   }
 
+  // エラー表示の要素そのものが画面にないことを確認する。
   // エラーがないときは、エラー表示の要素が作られないため、要素がないことで確認する
   async expectNoError() {
     await expect(this.errorMessage).toHaveCount(0);

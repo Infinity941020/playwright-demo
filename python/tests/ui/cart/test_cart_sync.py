@@ -26,6 +26,8 @@ class TestCartSync:
 
         cart_flow.remove_from_cart(backpack["name"])
         cart_flow.continue_shopping()
+        # 失敗したときに、画面が移らなかったのか、ボタンの表示が戻っていないのかを区別できるように、
+        # 先にProducts画面であることを確認する
         expect_on_inventory_page(inventory_flow)
 
         expect_add_to_cart_button_shown(inventory_flow, backpack["name"])

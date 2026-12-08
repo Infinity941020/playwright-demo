@@ -1,7 +1,8 @@
 """左上のメニューの操作と、メニューの開閉・項目の確認をまとめる。
 
-URLで開いた直後は、メニューが閉じる動きが終わるまで、閉じている項目も表示されていると判定されるため、
-開閉はメニュー領域のaria-hidden属性で判定する。
+- URLで開いた直後は、メニューが閉じる動きが終わるまで、閉じている項目も表示されていると判定されるため、
+  開閉はメニュー領域のaria-hidden属性で判定する
+- 開いていない項目は押せないため、項目を押す操作は、メニューが開いている前提で行う
 """
 
 from playwright.sync_api import Locator, Page, expect
@@ -15,7 +16,7 @@ class MenuPage:
         self.close_button: Locator = page.locator("#react-burger-cross-btn")
         # メニュー領域にはid属性もdata-test属性もないため、class属性の値で探す
         self.menu_area: Locator = page.locator(".bm-menu-wrap")
-        # Dynamic Catalogを開くと出る子の項目を含めないように、
+        # Dynamic Catalogを開くと表示される子の項目を含めないように、
         # data-test属性の値が「-sidebar-link」で終わる項目だけを探す
         self.menu_items: Locator = page.locator('[data-test$="-sidebar-link"]')
         self.all_items_link: Locator = page.locator('[data-test="inventory-sidebar-link"]')

@@ -16,7 +16,7 @@ export class HeaderComponent {
     await this.cartLink.click();
   }
 
-  // 0件のときは、バッジの要素そのものが画面にないことを確認する
+  // カートのバッジの件数を確認する。0件のときは、バッジの要素そのものが画面にないことを確認する
   async expectBadgeCount(count: number) {
 
     if (count === 0) {

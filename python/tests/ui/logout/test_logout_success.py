@@ -33,6 +33,7 @@ def _open_complete_page(page: Page) -> None:
 class TestLogoutSuccess:
     """ログアウトを確認する。"""
 
+    # ログアウトを始める画面（Products・Cart・Complete）だけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         "open_start_page",
         [_stay_on_products_page, _open_cart_page, _open_complete_page],
@@ -47,6 +48,7 @@ class TestLogoutSuccess:
 
         logout_flow.logout()
 
+        # ログアウトの操作の中でも確認しているが、期待結果のURLと表示を、テストの確認として明示する
         expect_on_login_page(login_flow)
         expect_login_inputs_empty(login_flow)
         expect_no_login_error(login_flow)

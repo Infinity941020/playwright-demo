@@ -31,6 +31,7 @@ class TestCartApi:
 
         expect_add_cart_success(response, payload["productId"], payload["quantity"])
 
+    # 送る本文だけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         "payload",
         [API_CARTS["input_patterns"]["missing_product_id"], None],

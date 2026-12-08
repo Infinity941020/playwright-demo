@@ -1,4 +1,8 @@
-"""Checkout-Step-One画面の入力チェックのテスト"""
+"""Checkout-Step-One画面の入力チェックのテスト。
+
+入力が足りないときは、エラーの文言の全体と、Checkout-Step-One画面のままであることを、この順に確認する。
+画面のままであることは押す前から成り立つため、先にエラーの文言で、押した結果を確認する。
+"""
 
 import pytest
 from playwright.sync_api import Page
@@ -32,6 +36,7 @@ class TestCheckoutStepOneValidation:
         expect_checkout_error_message(checkout_flow, _FIRST_NAME_REQUIRED_MESSAGE)
         expect_on_checkout_step_one_page(checkout_flow)
 
+    # 1項目だけを空欄にする3通りで、同じ方法で確認する
     @pytest.mark.parametrize(
         ("first_name", "last_name", "postal_code", "error_message"),
         [

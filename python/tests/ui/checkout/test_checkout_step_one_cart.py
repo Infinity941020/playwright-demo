@@ -28,6 +28,8 @@ class TestCheckoutStepOneCart:
             CHECKOUT_DATA["first_name"], CHECKOUT_DATA["last_name"], CHECKOUT_DATA["postal_code"]
         )
         checkout_flow.cancel_from_step_one()
+        # 失敗したときに、画面が移らなかったのか、カートの内容が変わったのかを区別できるように、
+        # 先にCart画面であることを確認する
         expect_on_cart_page(checkout_flow)
 
         # 並び順は別のテストで確認するため、ここでは確認しない

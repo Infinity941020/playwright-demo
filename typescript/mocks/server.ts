@@ -130,6 +130,7 @@ export class MockServer {
       }
     }
 
+    // 登録されていないメソッド・パスには、「404」を返す。外の通信には流さない
     return { status: 404, body: { error: mockData.server.noHandlerError } };
   }
 

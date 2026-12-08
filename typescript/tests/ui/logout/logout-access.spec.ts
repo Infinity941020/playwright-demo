@@ -45,7 +45,7 @@ test.describe('ログアウトした後のアクセス', () => {
       await accessCase.accessDirectly(inventoryFlow);
 
       // ログアウトした直後もLogin画面のため、画面の確認だけでは直接開いた結果を確認できない。
-      // 戻された後に出るエラーの文言を先に確認する
+      // 戻された後に表示されるエラーの文言を先に確認する
       await expectLoginErrorMessage(loginFlow, accessCase.errorMessage);
       await expectOnLoginPage(loginFlow);
     });
@@ -63,7 +63,7 @@ test.describe('ログアウトした後のアクセス', () => {
       await logoutFlow.goBackInBrowser();
 
       // ログアウトした直後もLogin画面のため、画面の確認だけでは「戻る」の結果を確認できない。
-      // 戻された後に出るエラーの文言を先に確認する
+      // 戻された後に表示されるエラーの文言を先に確認する
       await expectLoginErrorMessage(loginFlow, inventoryNotLoggedInMessage);
       await expectOnLoginPage(loginFlow);
     },

@@ -31,6 +31,7 @@ class TestCartOrder:
         for product_name in added_order:
             inventory_flow.add_to_cart(product_name)
         inventory_flow.open_cart()
+        # 失敗したときに、画面が移らなかったのか、並び順が違うのかを区別できるように、先にCart画面であることを確認する
         expect_on_cart_page(inventory_flow)
 
         expect_cart_item_names_in_order(cart_flow, added_order)

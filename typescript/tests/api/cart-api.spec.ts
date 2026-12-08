@@ -22,7 +22,7 @@ test.describe('Cart API', () => {
     await expectAddCartSuccess(response, payload.productId, payload.quantity);
   });
 
-  // 送る本文だけを切り替えて、同じ確認方法で確認する。「null」は本文なしで送る
+  // 送る本文だけを切り替えて、同じ方法で確認する。本文が「null」のときは、本文なしで送る
   const badRequestCases = [
     {
       id: 'TC-API-CART-002',
@@ -65,7 +65,7 @@ test.describe('Cart API', () => {
 
     const response = await api.cart.get();
 
-    // 追加していない行が混ざらないことも、行の数で確認する
+    // 追加していない行が一覧に混ざらないことも、行の数で確認する
     await expectGetCartListSuccess(response, items);
   });
 

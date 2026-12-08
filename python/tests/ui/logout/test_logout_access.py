@@ -1,7 +1,4 @@
-"""ログアウトした後に、ログインが必要な画面へ戻れないことのテスト。
-
-ログアウトした直後もLogin画面のため、画面の確認より先に、戻された後に出るエラーの文言を確認する。
-"""
+"""ログアウトした後に、ログインが必要な画面へ戻れないことのテスト"""
 
 from collections.abc import Callable
 
@@ -28,6 +25,7 @@ def _access_backpack_detail(inventory_flow: InventoryFlow) -> None:
 class TestLogoutAccess:
     """ログアウト後のアクセス制限を確認する。"""
 
+    # 開く画面と、期待するエラーの文言だけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         ("access_directly", "error_message"),
         [
@@ -50,6 +48,8 @@ class TestLogoutAccess:
         logout_flow.logout()
         access_directly(inventory_flow)
 
+        # ログアウトした直後もLogin画面のため、画面の確認だけでは直接開いた結果を確認できない。
+        # 戻された後に表示されるエラーの文言を先に確認する
         expect_login_error_message(login_flow, error_message)
         expect_on_login_page(login_flow)
 
@@ -61,5 +61,7 @@ class TestLogoutAccess:
         logout_flow.logout()
         logout_flow.go_back_in_browser()
 
+        # ログアウトした直後もLogin画面のため、画面の確認だけでは「戻る」の結果を確認できない。
+        # 戻された後に表示されるエラーの文言を先に確認する
         expect_login_error_message(login_flow, _INVENTORY_NOT_LOGGED_IN_MESSAGE)
         expect_on_login_page(login_flow)

@@ -30,6 +30,7 @@ class TestCartPersistence:
         inventory_flow.add_to_cart(backpack["name"])
         inventory_flow.add_to_cart(bike_light["name"])
         inventory_flow.open_cart()
+        # 前提の状態が作れていないまま再読み込みに進まないように、Cart画面であることと行の数を先に確認する
         expect_on_cart_page(inventory_flow)
         expect_cart_item_count(cart_flow, 2)
 

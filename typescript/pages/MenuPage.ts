@@ -3,7 +3,7 @@ import { Page, Locator, expect } from '@playwright/test';
 // 左上のメニューの操作と、メニューの開閉・項目の確認をまとめる。
 // - URLで開いた直後は、メニューが閉じる動きが終わるまで、閉じている項目も表示されていると判定されるため、
 //   開閉はメニュー領域のaria-hidden属性で判定する
-// - 開いていないと押せないため、項目を押す操作は、メニューが開いている前提で押す
+// - 開いていない項目は押せないため、項目を押す操作は、メニューが開いている前提で行う
 export class MenuPage {
 
   private readonly page: Page;
@@ -18,14 +18,15 @@ export class MenuPage {
 
     this.page = page;
 
-    // 開くボタンと閉じるボタンにはテスト用の属性がないため、要素のidで探す
+    // 開くボタンと閉じるボタンにはdata-test属性がないため、id属性で探す
     this.menuButton = page.locator('#react-burger-menu-btn');
     this.closeButton = page.locator('#react-burger-cross-btn');
 
-    // メニュー領域にはidもテスト用の属性もないため、見た目の指定に使う名前で探す
+    // メニュー領域にはid属性もdata-test属性もないため、class属性の値で探す
     this.menuArea = page.locator('.bm-menu-wrap');
 
-    // Dynamic Catalogを開くと出る子の項目を含めないように、テスト用の属性の値が「-sidebar-link」で終わる項目だけを探す
+    // Dynamic Catalogを開くと表示される子の項目を含めないように、
+    // data-test属性の値が「-sidebar-link」で終わる項目だけを探す
     this.menuItems = page.locator('[data-test$="-sidebar-link"]');
     this.allItemsLink = page.locator('[data-test="inventory-sidebar-link"]');
     this.logoutLink = page.locator('[data-test="logout-sidebar-link"]');

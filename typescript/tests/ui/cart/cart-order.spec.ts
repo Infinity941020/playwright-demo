@@ -24,7 +24,7 @@ test.describe('カート画面の並び順', () => {
     }
     await inventoryFlow.openCart();
 
-    // 失敗したときに、画面が移らなかったのかを区別できるように、先にCart画面であることを確認する
+    // 失敗したときに、画面が移らなかったのか、並び順が違うのかを区別できるように、先にCart画面であることを確認する
     await expectOnCartPage(inventoryFlow);
 
     await expectCartItemNamesInOrder(cartFlow, addedOrder);

@@ -30,6 +30,7 @@ class TestCheckoutStepOneNavigation:
 
         expect_on_checkout_step_two_page(checkout_flow)
 
+    # Cancelとカートアイコンの2つで、押すものだけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         "go_to_cart",
         [CheckoutFlow.cancel_from_step_one, CheckoutFlow.open_cart],

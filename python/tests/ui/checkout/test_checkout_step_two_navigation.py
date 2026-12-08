@@ -19,6 +19,7 @@ from utils.ui_assertions.checkout_assertions import (
 class TestCheckoutStepTwoNavigation:
     """画面遷移を確認する。"""
 
+    # Finish・Cancel・カートアイコンの3通りで、押すものと移る先の画面だけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         ("press_button", "expect_destination"),
         [

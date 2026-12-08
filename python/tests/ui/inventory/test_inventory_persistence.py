@@ -31,6 +31,7 @@ class TestInventoryPersistence:
         inventory_flow = InventoryFlow(logged_page)
 
         inventory_flow.sort_by(SORT_OPTIONS["price_desc"])
+        # 並べ替えが効かなくても、再読み込みの後はName (A to Z)になるため、先にソートの選択が切り替わったことを確認する
         expect_selected_sort(inventory_flow, SORT_OPTIONS["price_desc"])
         inventory_flow.reload_inventory()
 

@@ -25,7 +25,7 @@ export const messages: {
     credentialsMismatch: sharedMessages.login.credentials_mismatch,
     lockedOut: sharedMessages.login.locked_out,
 
-    // ログインせずに画面を開いたときの文言。{path}の部分に、開いた画面のパスを入れて使う。
+    // ログインせずに画面を開いたときの文言は、{path}の部分に、開いた画面のパスを入れて使う。
     // 例：/inventory.html
     notLoggedIn: sharedMessages.login.not_logged_in,
   },

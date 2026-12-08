@@ -1,6 +1,6 @@
 // Checkout-Step-One画面の入力チェックのテスト。
 // 入力が足りないときは、エラーの文言の全体と、Checkout-Step-One画面のままであることを、この順に確認する。
-// 画面のままであることは押す前から成り立つため、先にエラーの文言で、押した結果が出たことを確認する
+// 画面のままであることは押す前から成り立つため、先にエラーの文言で、押した結果を確認する
 import { test } from '../../../fixtures/loginFixture';
 import { CheckoutFlow } from '../../../flows/CheckoutFlow';
 import {
@@ -79,7 +79,7 @@ test.describe('Checkout Step One画面の入力チェック', () => {
 
       await checkoutFlow.openStepOneWith([products.backpack]);
 
-      // 最初のエラーは、別のテストで確認するため、ここでは確認しない
+      // 3項目とも空欄のときのエラーは、別のテストで確認するため、ここでは確認しない
       await checkoutFlow.proceedToOverviewStep();
 
       await checkoutFlow.fillCheckoutInfo(checkoutData.firstName, '', '');

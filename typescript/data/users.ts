@@ -22,9 +22,9 @@ export const users: {
   // ロックされていて、ログインできないユーザー
   locked: sharedUsers.locked,
 
-  // ユーザー名だけが誤っている組（存在しないユーザー名）
+  // ユーザー名だけが誤っている組（存在しないユーザー名と、正しいパスワード）
   wrongUsernameOnly: sharedUsers.wrong_username_only,
 
-  // パスワードだけが誤っている組
+  // パスワードだけが誤っている組（正しいユーザー名と、誤ったパスワード）
   wrongPasswordOnly: sharedUsers.wrong_password_only,
 };

@@ -24,6 +24,7 @@ class TestCartRemove:
 
         cart_flow.open_cart_with([backpack, bike_light, onesie])
 
+        # 先頭ではなく途中の行を消して、押した行ではなく先頭の行が消える不具合も見つけられるようにする
         cart_flow.remove_from_cart(bike_light["name"])
 
         expect_cart_item_names_in_order(cart_flow, [backpack["name"], onesie["name"]])

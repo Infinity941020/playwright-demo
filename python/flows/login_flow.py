@@ -16,13 +16,19 @@ class LoginFlow:
         self._inventory_page = InventoryPage(page)
 
     def login(self, username: str, password: str) -> None:
-        """Login画面を開いて表示を確認してから、ログインする。"""
+        """Login画面を開いて表示を確認してから、ログインする。
+
+        画面が開けていないことを、ログインの失敗と取り違えないように、先に表示を確認する。
+        """
         self._login_page.goto()
         self._login_page.expect_on_login_page()
         self._login_page.login(username, password)
 
     def open_login_page(self) -> None:
-        """Login画面を開いて、表示を確認する。ログインはしない。"""
+        """Login画面を開いて、表示を確認する。ログインはしない。
+
+        Login画面そのものを確認するテストの前提に使う。
+        """
         self._login_page.goto()
         self._login_page.expect_on_login_page()
 

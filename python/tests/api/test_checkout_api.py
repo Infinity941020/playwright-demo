@@ -25,6 +25,7 @@ class TestCheckoutApi:
 
         expect_checkout_success(response, payload["cartId"], payload["userId"], payload["totalPrice"])
 
+    # 送る本文だけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         "payload",
         [

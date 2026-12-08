@@ -21,17 +21,21 @@ export class InventoryFlow {
     this.cartPage = new CartPage(page);
   }
 
-  // Products画面のURLを開く。表示は確認しないため、確認するときは続けて表示を確認する処理も呼ぶ
+  // Products画面のURLを開く。
+  // ログインしていないときやログアウトした後の確認と、購入した後にProducts画面を開くときに使う。
+  // ログインしていないときに開くとLogin画面が表示されるため、表示は確認しない
   async accessInventoryDirectly() {
     await this.inventoryPage.goto();
   }
 
-  // 商品詳細画面のURLを開く。表示は確認しないため、確認するときは続けて表示を確認する処理も呼ぶ
+  // 商品詳細画面のURLを開く。ログアウトした後の確認に使う。
+  // ログインしていないときに開くとLogin画面が表示されるため、表示は確認しない
   async accessProductDetailDirectly(productId: number) {
     await this.inventoryPage.gotoProductDetail(productId);
   }
 
-  // 再読み込みでLogin画面へ戻された場合などに、別の画面のまま確認を続けないよう、Products画面であることを確認する
+  // 再読み込みして、Products画面のままであることを確認する。
+  // 再読み込みでLogin画面へ戻された場合などに、別の画面のまま確認を続けないように、Products画面であることを確認する
   async reloadInventory() {
 
     await this.inventoryPage.reload();
@@ -87,12 +91,12 @@ export class InventoryFlow {
     await this.inventoryPage.expectSelectedSort(optionLabel);
   }
 
-  // 商品のボタンがRemoveと表示されていることを確認する（カートに追加済みの状態）
+  // 渡した商品のボタンがRemoveと表示されていることを確認する（カートに追加済みの状態）
   async expectRemoveButtonShown(productName: string) {
     await this.inventoryPage.expectRemoveButton(productName);
   }
 
-  // 商品のボタンがAdd to cartと表示されていることを確認する（カートに追加していない状態）
+  // 渡した商品のボタンがAdd to cartと表示されていることを確認する（カートに追加していない状態）
   async expectAddToCartButtonShown(productName: string) {
     await this.inventoryPage.expectAddToCartButton(productName);
   }

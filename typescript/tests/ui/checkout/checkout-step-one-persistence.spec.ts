@@ -22,6 +22,7 @@ test.describe('Checkout Step One画面の入力値の保持', () => {
     await checkoutFlow.fillCheckoutInfo(firstName, lastName, '');
     await checkoutFlow.proceedToOverviewStep();
 
+    // 入力欄の値はContinueを押す前から同じため、先にエラーの文言で、先へ進めなかったことを確認する
     await expectCheckoutErrorMessage(checkoutFlow, messages.checkout.postalCodeRequired);
     await expectCheckoutInfoValues(checkoutFlow, firstName, lastName, '');
 

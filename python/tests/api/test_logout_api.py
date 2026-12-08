@@ -9,7 +9,7 @@ from utils.api_assertions.logout_assertions import (
 )
 from utils.api_helper import execute_logout_api
 
-# Authorizationヘッダーに付ける値。モックは、ヘッダーがあるかどうかだけで判定する
+# Authorizationヘッダーに付ける値。モックは、ヘッダーの有無だけで判定する
 _TOKEN = "Bearer mock-token"
 
 
@@ -18,6 +18,7 @@ class TestLogoutApi:
 
     def test_logout_success(self, api_request_context: APIRequestContext) -> None:
         """TC-API-LOGOUT-001: トークンがあり本文が空なら、ログアウトできること。"""
+        # トークンのみを渡し、本文なしでリクエストを送信する
         response = execute_logout_api(api_request_context, token=_TOKEN)
 
         expect_logout_success(response)

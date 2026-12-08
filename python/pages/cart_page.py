@@ -2,8 +2,8 @@
 
 - 並び順や位置に頼らずに商品を決めるため、商品ごとの部分は、商品名でカートの行を探してから、その中で探す。
   例：ボタン・価格
-- ログインしていないときに開くと、その画面ではなくLogin画面が出るため、
-  画面を開く操作は、表示までは確認しない。表示の確認は、呼び出す側で別に行う
+- ログインしていないときに開くと、その画面ではなくLogin画面が表示されるため、
+  画面を開く操作では表示を確認しない。表示確認は呼び出す側で行う
 """
 
 import json
@@ -23,7 +23,7 @@ class CartPage:
         self.continue_shopping_button: Locator = page.locator('[data-test="continue-shopping"]')
         self.checkout_button: Locator = page.locator('[data-test="checkout"]')
         # 削除した行は、表示されない要素として画面に残るため、
-        # data-test属性がinventory-itemの要素だけを、商品の行として数える
+        # data-test属性の値が「inventory-item」の要素だけを、商品の行として数える
         self.cart_items: Locator = page.locator('[data-test="inventory-item"]')
         self.item_names: Locator = self.cart_items.locator('[data-test="inventory-item-name"]')
 
@@ -33,6 +33,7 @@ class CartPage:
         return self.cart_items.filter(has=self.page.locator('[data-test="inventory-item-name"]', has_text=name_pattern))
 
     def _remove_button(self, product_name: str) -> Locator:
+        # ボタンのdata-test属性には商品ごとに違う名前が入るため、行の中でボタンの文言で探す
         return self._item(product_name).get_by_role("button", name="Remove", exact=True)
 
     def goto(self) -> None:
@@ -67,7 +68,10 @@ class CartPage:
         self._item(product_name).locator('[data-test="inventory-item-name"]').click()
 
     def expect_on_page(self) -> None:
-        """Cart画面が表示されていることを確認する。"""
+        """Cart画面が表示されていることを確認する。
+
+        画面の描画を待つため、この画面にしかないContinue Shoppingボタンが表示されていることも確認する。
+        """
         expect(self.page).to_have_url(URLS["cart"])
         expect(self.continue_shopping_button).to_be_visible()
 
@@ -84,6 +88,7 @@ class CartPage:
 
     def expect_all_item_elements_visible(self) -> None:
         """すべての行に、数量（1）・商品名・説明・価格・Removeボタンが表示されていることを確認する。"""
+        # 行がまだ表示されていないと、何も確認せずに終わってしまうため、最初の行の表示を待機する
         expect(self.cart_items.first).to_be_visible()
         for item in self.cart_items.all():
             expect(item.locator('[data-test="item-quantity"]')).to_have_text("1")

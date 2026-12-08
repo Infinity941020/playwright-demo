@@ -1,8 +1,4 @@
-"""Checkout-Complete画面から移った後の、カートの状態のテスト。
-
-バッジがないことや行が0件であることは、移る前のCheckout-Complete画面でも成り立つため、
-先に移った先の画面であることを確認する。
-"""
+"""Checkout-Complete画面から移った後の、カートの状態のテスト"""
 
 from playwright.sync_api import Page
 
@@ -33,6 +29,8 @@ class TestCheckoutCompleteState:
 
         checkout_flow.back_home()
 
+        # 失敗したときに、画面が移らなかったのか、カートが空になっていないのかを区別できるように、
+        # 先にProducts画面であることを確認する
         expect_on_inventory_page(checkout_flow)
         expect_add_to_cart_button_shown(inventory_flow, backpack["name"])
         expect_add_to_cart_button_shown(inventory_flow, bike_light["name"])
@@ -46,6 +44,8 @@ class TestCheckoutCompleteState:
 
         checkout_flow.open_cart()
 
+        # 行が0件であることとバッジがないことは、画面が移る前のCheckout-Complete画面でも成り立つため、
+        # 先にCart画面であることを確認する
         expect_on_cart_page(checkout_flow)
         expect_cart_item_count(checkout_flow, 0)
         expect_badge_count(checkout_flow, 0)

@@ -1,8 +1,6 @@
 """左上のメニューの表示と開閉のテスト。
 
 ログイン済みの画面はProducts画面を開いた状態で始まるため、どのテストもProducts画面でメニューを開く。
-開かなかったときにも、閉じていると判定されて成功してしまうため、
-メニューが閉じたことを確認する前に、開いたことを確認する。
 """
 
 from collections.abc import Callable
@@ -27,6 +25,7 @@ class TestLogoutMenu:
 
         expect_menu_items(logout_flow, _MENU_ITEMS)
 
+    # ×ボタン・Escキーの2通りで、閉じる操作だけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         "close_menu",
         [LogoutFlow.close_menu_with_button, LogoutFlow.close_menu_with_escape],

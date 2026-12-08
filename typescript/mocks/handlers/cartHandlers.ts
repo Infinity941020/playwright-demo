@@ -8,7 +8,7 @@ type CartItem = {
 };
 
 // カートのAPI（一覧・追加・削除）。
-// カートの中身とidの連番は、この関数を呼ぶたびに新しく作る。
+// カートの中身とidの連番は、ハンドラーを作るたびに新しく用意する。
 // サーバーはテストごとに新しく立てるため、テスト間で状態が引き継がれない
 export function createCartHandlers(): Handler[] {
 
@@ -27,6 +27,7 @@ export function createCartHandlers(): Handler[] {
       return { status: 400, body: { error: mockData.cart.invalidPayloadError } };
     }
 
+    // productIdが指定されていないときは「400」を返す。
     // productIdが「0」の場合も、「値なし」と判定して、「400」を返す
     if (!isObject(body) || !hasValue(body.productId)) {
       return { status: 400, body: { error: mockData.cart.invalidPayloadError } };
@@ -36,7 +37,7 @@ export function createCartHandlers(): Handler[] {
       id: nextId,
       productId: body.productId,
 
-      // 指定されていないときは「1」にする。「null」も指定なしと判定する
+      // quantityが指定されていなければ「1」にする。「null」も指定なしと判定する
       quantity: body.quantity !== undefined && body.quantity !== null ? body.quantity : 1,
     };
 

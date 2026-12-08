@@ -1,9 +1,10 @@
 """Products画面の操作と、画面の表示の確認をまとめる。
 
-- 並び順や位置に頼らずに商品を決めるため、商品ごとの部分は、商品名で商品のカードを探してから、その中で探す。
+- 並べ替えで並び順が変わっても同じ商品を操作できるように、
+  商品ごとの部分は、商品名で商品のカードを探してから、その中で探す。
   例：ボタン・価格
-- ログインしていないときに開くと、その画面ではなくLogin画面が出るため、
-  画面を開く操作は、表示までは確認しない。表示の確認は、呼び出す側で別に行う
+- ログインしていないときに開くと、その画面ではなくLogin画面が表示されるため、
+  画面を開く操作では表示を確認しない。表示確認は呼び出す側で行う
 """
 
 import re
@@ -24,12 +25,17 @@ class InventoryPage:
         self.active_sort_option: Locator = page.locator('[data-test="active-option"]')
 
     def _item(self, product_name: str) -> Locator:
-        """商品名が完全に一致する商品のカード。"""
+        """商品名が完全に一致する商品のカード。
+
+        名前の一部が同じ別の商品を選ばないように、完全に一致するもので探す。
+        """
         name_pattern = re.compile(rf"^{re.escape(product_name)}$")
         return self.inventory_items.filter(
             has=self.page.locator('[data-test="inventory-item-name"]', has_text=name_pattern)
         )
 
+    # ボタンのdata-test属性には商品ごとに違う名前が入るため、カードの中でボタンの文言で探す。
+    # 文言で、追加済みかどうかも区別できる
     def _add_to_cart_button(self, product_name: str) -> Locator:
         return self._item(product_name).get_by_role("button", name="Add to cart", exact=True)
 
@@ -58,10 +64,11 @@ class InventoryPage:
         self._item(product_name).locator('[data-test="inventory-item-name"]').click()
 
     def click_product_image(self, product_name: str) -> None:
+        # 商品画像と画像のリンクのdata-test属性には、商品ごとに違う名前が入るため、名前の終わりの部分で探す
         self._item(product_name).locator('a[data-test$="-img-link"]').click()
 
     def expect_on_page(self) -> None:
-        """Products画面が表示されていることを確認する。"""
+        """Products画面が表示されていることを、URLの完全な一致と、商品一覧の表示で確認する。"""
         expect(self.page).to_have_url(URLS["inventory"])
         expect(self.inventory_list).to_be_visible()
 
@@ -70,6 +77,7 @@ class InventoryPage:
 
     def expect_all_product_elements_visible(self) -> None:
         """すべての商品に、画像・商品名・説明・価格・Add to cartボタンが表示されていることを確認する。"""
+        # 商品がまだ表示されていないと、何も確認せずに終わってしまうため、最初の商品の表示を待機する
         expect(self.inventory_items.first).to_be_visible()
         for item in self.inventory_items.all():
             expect(item.locator('img[data-test$="-img"]')).to_be_visible()

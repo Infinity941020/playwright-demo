@@ -15,6 +15,7 @@ from utils.ui_assertions.checkout_assertions import expect_step_two_amounts
 class TestCheckoutStepTwoAmounts:
     """小計・税・合計を確認する。"""
 
+    # カートの中身（1件・2件・全6件）と、期待する金額だけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         ("products", "item_total", "tax", "total"),
         [

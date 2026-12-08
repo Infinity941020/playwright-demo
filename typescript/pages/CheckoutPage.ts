@@ -2,8 +2,11 @@ import { Page, Locator, expect } from '@playwright/test';
 import { urls } from '../utils/urls';
 import { exactText } from '../utils/regExp';
 
-// Checkoutの3つの画面（Step-One・Step-Two・Complete）の操作と、画面の表示の確認を、画面ごとのクラスでまとめる。
-// 画面を開く操作は表示を確認しないため、確認するときは呼び出す側で表示を確認する処理も呼ぶ
+// Checkoutの3つの画面（Step-One・Step-Two・Complete）の操作と、画面の表示の確認をまとめる。
+// - 3つの画面を1つのファイルに置くが、画面ごとの操作と確認が混ざらないように、クラスは画面ごとに分ける
+// - 並び順や位置に頼らずに商品を決めるため、商品ごとの部分は、商品名で商品の行を探してから、その中で探す
+// - ログインしていないときに開くと、その画面ではなくLogin画面が表示されるため、
+//   画面を開く操作では表示を確認しない。表示確認は呼び出す側で行う
 
 // Checkout-Step-One画面（購入者情報の入力）
 export class CheckoutStepOnePage {
@@ -209,7 +212,7 @@ export class CheckoutStepTwoPage {
   // すべての行に、数量（1）・商品名・説明・価格が表示されていることを確認する
   async expectAllItemElementsVisible() {
 
-    // 行がまだ表示されていないと、何も確認せずに終わってしまうため、最初の行が表示されるのを待つ
+    // 行がまだ表示されていないと、何も確認せずに終わってしまうため、最初の行の表示を待機する
     await expect(this.items.first()).toBeVisible();
 
     for (const item of await this.items.all()) {

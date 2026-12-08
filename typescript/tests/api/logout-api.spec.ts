@@ -6,7 +6,7 @@ import {
   expectLogoutUnauthorized,
 } from '../../utils/apiAssertions/logoutAssertions';
 
-// Authorizationヘッダーの値。モックはヘッダーの有無だけで判定する
+// Authorizationヘッダーに付ける値。モックは、ヘッダーの有無だけで判定する
 const TOKEN = 'Bearer mock-token';
 
 test.describe('Logout API', () => {

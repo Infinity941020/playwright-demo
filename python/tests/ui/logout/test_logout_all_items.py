@@ -1,8 +1,4 @@
-"""左上のメニューのAll Itemsのテスト。
-
-開かなかったときにも、閉じていると判定されて成功してしまうため、
-メニューが閉じたことを確認する前に、開いたことを確認する。
-"""
+"""左上のメニューのAll Itemsのテスト"""
 
 from playwright.sync_api import Page
 
@@ -29,6 +25,7 @@ class TestLogoutAllItems:
 
         logout_flow.open_all_items()
 
+        # メニューが閉じていることは、画面が移る前でも成り立ちうるため、先にProducts画面であることを確認する
         expect_on_inventory_page(logout_flow)
         expect_menu_closed(logout_flow)
         expect_badge_count(inventory_flow, 2)

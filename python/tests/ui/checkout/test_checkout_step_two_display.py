@@ -37,6 +37,9 @@ class TestCheckoutStepTwoDisplay:
     def test_items_listed_in_cart_order(self, logged_page: Page) -> None:
         """TC-CO2-003: カートに追加した順に表示されること。"""
         checkout_flow = CheckoutFlow(logged_page)
+        # 商品名・商品の番号・価格のどの順（昇順・降順）にもならない並びにして、
+        # カートの順で並んでいることを区別できるようにする。
+        # 入れる商品の番号は0→4→2
         products = [PRODUCTS["bike_light"], PRODUCTS["backpack"], PRODUCTS["onesie"]]
 
         checkout_flow.open_step_two_with(products, CHECKOUT_DATA)

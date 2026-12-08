@@ -6,7 +6,8 @@ import { exactText } from '../utils/regExp';
 // - 並べ替えで並び順が変わっても同じ商品を操作できるように、
 //   商品ごとの部分は、商品名で商品のカードを探してから、その中で探す。
 //   例：ボタン・価格
-// - 画面を開く操作は表示を確認しないため、確認するときは呼び出す側で表示を確認する処理も呼ぶ
+// - ログインしていないときに開くと、その画面ではなくLogin画面が表示されるため、
+//   画面を開く操作では表示を確認しない。表示確認は呼び出す側で行う
 export class InventoryPage {
 
   private readonly page: Page;
@@ -32,11 +33,11 @@ export class InventoryPage {
     this.itemDescriptions = page.locator('[data-test="inventory-item-desc"]');
     this.itemPrices = page.locator('[data-test="inventory-item-price"]');
 
-    // 商品画像と画像のリンクのテスト用の属性には、商品ごとに違う名前が入るため、名前の終わりの部分で探す
+    // 商品画像と画像のリンクのdata-test属性には、商品ごとに違う名前が入るため、名前の終わりの部分で探す
     this.itemImages = page.locator('img[data-test$="-img"]');
     this.itemImageLinks = page.locator('a[data-test$="-img-link"]');
 
-    // ボタンのテスト用の属性には商品ごとに違う名前が入るため、カードの中でボタンの文言で探す。
+    // ボタンのdata-test属性には商品ごとに違う名前が入るため、カードの中でボタンの文言で探す。
     // 文言で、追加済みかどうかも区別できる
     this.itemAddToCartButton = page.getByRole('button', { name: 'Add to cart', exact: true });
     this.itemRemoveButton = page.getByRole('button', { name: 'Remove', exact: true });
@@ -97,7 +98,7 @@ export class InventoryPage {
   // すべての商品に、画像・商品名・説明・価格・Add to cartボタンが表示されていることを確認する
   async expectAllProductElementsVisible() {
 
-    // 商品がまだ表示されていないと、何も確認せずに終わってしまうため、最初の商品が表示されるのを待つ
+    // 商品がまだ表示されていないと、何も確認せずに終わってしまうため、最初の商品の表示を待機する
     await expect(this.inventoryItems.first()).toBeVisible();
 
     for (const item of await this.inventoryItems.all()) {

@@ -16,26 +16,31 @@ class InventoryFlow:
     def __init__(self, page: Page) -> None:
         self._inventory_page = InventoryPage(page)
         self._header = HeaderComponent(page)
-        # 操作の後に移るCart画面の表示を確認するために使う
+        # カートアイコンを押した後に移る、Cart画面の表示を確認するために使う
         self._cart_page = CartPage(page)
 
     def access_inventory_directly(self) -> None:
         """Products画面のURLを開く。
 
         ログインしていないときやログアウトした後の確認と、購入した後にProducts画面を開くときに使う。
-        ログインしていないとLogin画面が出るため、表示は確認しない。表示の確認は、呼び出す側で別に行う。
+        ログインしていないときに開くとLogin画面が表示されるため、表示は確認しない。
         """
         self._inventory_page.goto()
 
     def access_product_detail_directly(self, product_id: int) -> None:
         """商品詳細画面のURLを開く。
 
-        ログアウトした後の確認に使う。ログインしていないとLogin画面が出るため、表示は確認しない。
+        ログアウトした後の確認に使う。
+        ログインしていないときに開くとLogin画面が表示されるため、表示は確認しない。
         """
         self._inventory_page.goto_product_detail(product_id)
 
     def reload_inventory(self) -> None:
-        """再読み込みして、Products画面のままであることを確認する。"""
+        """再読み込みして、Products画面のままであることを確認する。
+
+        再読み込みでLogin画面へ戻された場合などに、別の画面のまま確認を続けないように、
+        Products画面であることを確認する。
+        """
         self._inventory_page.reload()
         self._inventory_page.expect_on_page()
 

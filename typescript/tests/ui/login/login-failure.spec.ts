@@ -1,8 +1,8 @@
 // ログインの異常系のテスト。
 // 入力値の保持のテストを除き、ログインに失敗することのテストは、
 // エラーの文言の全体と、Login画面のままであることを、この順に確認する。
-// Login画面のままであることは押す前から成り立つため、先にエラーの文言で、押した結果が出たことを確認する。
-// 入力値の保持のテストは、エラーが出た後に、ユーザー名の入力値が残っていることを確認する
+// Login画面のままであることは押す前から成り立つため、先にエラーの文言で、押した結果を確認する。
+// 入力値の保持のテストは、エラーの表示の後に、ユーザー名の入力値が残っていることを確認する
 import { test } from '@playwright/test';
 import { LoginFlow } from '../../../flows/LoginFlow';
 import {
@@ -48,7 +48,7 @@ test.describe('ログインの異常系', () => {
     },
   );
 
-  // ユーザー名だけ・パスワードだけが誤っている2つの組は、同じエラーの文言になるため、同じ確認方法で確認する
+  // ユーザー名だけ・パスワードだけが誤っている2つの組は、同じエラーの文言になるため、同じ方法で確認する
   const singleFieldWrongCases = [
     {
       id: 'TC-LOGIN-005',
@@ -92,7 +92,7 @@ test.describe('ログインの異常系', () => {
 
     await loginFlow.login(username, '');
 
-    // エラー表示を確認してから、ユーザー名の入力値を確認する
+    // 入力欄の値はボタンを押す前から同じため、先にエラーの文言で、ログインに失敗したことを確認する
     await expectLoginErrorMessage(loginFlow, messages.login.passwordRequired);
     await expectUsernameRetained(loginFlow, username);
   });

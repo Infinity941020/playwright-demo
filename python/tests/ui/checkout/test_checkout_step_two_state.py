@@ -33,14 +33,16 @@ class TestCheckoutStepTwoState:
         checkout_flow.open_step_two_with([backpack, bike_light], CHECKOUT_DATA)
 
         checkout_flow.complete_purchase()
-        # バッジがないことは、バッジのないほかの画面でも成り立つため、先にCheckout-Complete画面であることを確認する
+        # バッジがないことは、Finishの後にCheckout-Complete画面以外のバッジのない画面へ移っても成り立つため、
+        # 先にCheckout-Complete画面であることを確認する
         expect_on_checkout_complete_page(checkout_flow)
 
         expect_badge_count(checkout_flow, 0)
 
-        # Checkout-Complete画面での操作はCheckout-Complete画面のテストで確認するため、
-        # ここでは使わずに、Products画面をURLで開く
+        # Checkout-Complete画面での操作はその画面のテストで確認するため、ここでは使わずに、Products画面をURLで開く
         inventory_flow.access_inventory_directly()
+        # 失敗したときに、画面が開けなかったのか、ボタンの表示が戻っていないのかを区別できるように、
+        # 先にProducts画面であることを確認する
         expect_on_inventory_page(checkout_flow)
 
         expect_add_to_cart_button_shown(inventory_flow, backpack["name"])
@@ -56,6 +58,8 @@ class TestCheckoutStepTwoState:
         checkout_flow.open_step_two_with([backpack, bike_light], CHECKOUT_DATA)
 
         checkout_flow.cancel_from_step_two()
+        # 失敗したときに、画面が移らなかったのか、カートの中身が変わったのかを区別できるように、
+        # 先にProducts画面であることを確認する
         expect_on_inventory_page(checkout_flow)
 
         expect_remove_button_shown(inventory_flow, backpack["name"])

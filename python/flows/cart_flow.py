@@ -23,8 +23,9 @@ class CartFlow:
     def open_cart_with(self, products: list[dict]) -> None:
         """渡した商品が、渡した順にカートに入った状態で、Cart画面を開く。
 
-        Products画面の不具合で、Cart画面のテストまで失敗しないように、
+        Products画面での追加の不具合で、Cart画面のテストまで失敗しないように、
         前提の状態は、ブラウザの保存領域への直接書き込みで作る。
+        保存領域はサイトごとに分かれるため、ログイン済みの画面（SauceDemoの画面を開いた状態）から呼ぶ。
         書き込みが効かずに、空のカートのままテストが進まないように、
         開いた後に、行の数が入れた件数と同じことを確認する。
         商品は、商品のデータにある1商品分のまとまりを渡す。
@@ -37,12 +38,16 @@ class CartFlow:
     def access_cart_directly(self) -> None:
         """Cart画面のURLを開く。
 
-        ログインしていないときの確認に使う。ログインしていないとLogin画面が出るため、表示は確認しない。
+        ログインしていないときの確認に使う。
+        ログインしていないときに開くとLogin画面が表示されるため、表示は確認しない。
         """
         self._cart_page.goto()
 
     def reload_cart(self) -> None:
-        """再読み込みして、Cart画面のままであることを確認する。"""
+        """再読み込みして、Cart画面のままであることを確認する。
+
+        再読み込みでLogin画面へ戻された場合などに、別の画面のまま確認を続けないように、Cart画面であることを確認する。
+        """
         self._cart_page.reload()
         self._cart_page.expect_on_page()
 

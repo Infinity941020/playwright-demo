@@ -12,7 +12,7 @@ export class CartFlow {
   private readonly cartPage: CartPage;
   private readonly header: HeaderComponent;
 
-  // 操作の後に移る画面（Products画面・商品詳細画面・Checkout-Step-One画面）の表示を確認するために使う
+  // 操作の後に移るProducts画面・商品詳細画面・Checkout-Step-One画面の表示を確認するために使う
   private readonly inventoryPage: InventoryPage;
   private readonly checkoutStepOnePage: CheckoutStepOnePage;
 
@@ -25,7 +25,8 @@ export class CartFlow {
   }
 
   // 渡した商品が、渡した順にカートに入った状態で、Cart画面を開く。
-  // Products画面での追加の不具合でCart画面のテストまで失敗しないように、ブラウザの保存領域へ直接書き込んで作る。
+  // Products画面での追加の不具合で、Cart画面のテストまで失敗しないように、
+  // 前提の状態は、ブラウザの保存領域への直接書き込みで作る。
   // 保存領域はサイトごとに分かれるため、ログイン済みの画面（SauceDemoの画面を開いた状態）から呼ぶ
   async openCartWith(products: readonly Product[]) {
 
@@ -33,17 +34,19 @@ export class CartFlow {
     await this.cartPage.goto();
     await this.cartPage.expectOnPage();
 
-    // 書き込みが効かずに空のカートのままテストが進まないように、行の数が入れた件数と同じことを確認する
+    // 書き込みが効かずに、空のカートのままテストが進まないように、
+    // 開いた後に、行の数が入れた件数と同じことを確認する
     await this.cartPage.expectItemCount(products.length);
   }
 
-  // Cart画面のURLを開く。ログインしていない状態で開こうとしたときの確認に使う。
-  // Cart画面が表示されるとは限らないため、表示は確認しない
+  // Cart画面のURLを開く。ログインしていないときの確認に使う。
+  // ログインしていないときに開くとLogin画面が表示されるため、表示は確認しない
   async accessCartDirectly() {
     await this.cartPage.goto();
   }
 
-  // 再読み込みでLogin画面へ戻された場合などに、別の画面のまま確認を続けないよう、Cart画面であることを確認する
+  // 再読み込みして、Cart画面のままであることを確認する。
+  // 再読み込みでLogin画面へ戻された場合などに、別の画面のまま確認を続けないように、Cart画面であることを確認する
   async reloadCart() {
 
     await this.cartPage.reload();

@@ -79,7 +79,7 @@ export function hasValue(value: unknown): boolean {
 }
 
 // Number()は16進などの書き方も数にするため、10進の書き方だけを数と判定する。
-// 符号、小数点、指数、桁の間の「_」、inf・infinity・nanは、10進の書き方に含める
+// 符号、小数点、指数、桁の間の「_」は、10進の書き方に含める。inf・infinity・nanも、数と判定する
 const DECIMAL_PATTERN = /^[+-]?(\d(_?\d)*(\.(\d(_?\d)*)?)?|\.\d(_?\d)*)([eE][+-]?\d(_?\d)*)?$/;
 const SPECIAL_PATTERN = /^([+-]?)(inf|infinity|nan)$/i;
 

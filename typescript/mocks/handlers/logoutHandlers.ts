@@ -1,7 +1,7 @@
 import { type Handler, type MockRequest, type MockResponse, isObject } from '../handlerTypes';
 import { mockData } from '../mockData';
 
-// 本文が空でないかどうか。中身のあるオブジェクト・配列・文字列だけを「空でない」とみなす
+// 本文が空でないかどうか。中身のあるオブジェクト・配列・文字列だけを「空でない」と判定する
 function isNonEmptyBody(body: unknown): boolean {
 
   if (typeof body === 'string' || Array.isArray(body)) {

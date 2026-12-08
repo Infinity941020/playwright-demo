@@ -22,6 +22,6 @@ def expect_logout_unauthorized(response: APIResponse, error: str) -> None:
 
 
 def expect_logout_bad_request(response: APIResponse, error: str) -> None:
-    """リクエストが正しくないとして断られたことを確認する（400、エラーの文言が期待値と同じ）。"""
+    """正しくないリクエストとして断られたことを確認する（400、エラーの文言が期待値と同じ）。"""
     expect_status(response, _STATUS_BAD_REQUEST)
     assert response.json()["error"] == error

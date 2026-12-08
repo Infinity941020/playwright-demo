@@ -30,7 +30,10 @@ def mock_api_base_url() -> Iterator[str]:
 
 @pytest.fixture
 def api_request_context(playwright: Playwright, mock_api_base_url: str) -> Iterator[APIRequestContext]:
-    """モックのサーバーを接続先にした通信の部品を渡す。テストの終わりに閉じる。"""
+    """モックのサーバーを接続先にした通信の部品を渡す。テストの終わりに閉じる。
+
+    サーバーより先に閉じるように、サーバーの接続先を受け取って作る。
+    """
     context = playwright.request.new_context(base_url=mock_api_base_url)
     try:
         yield context

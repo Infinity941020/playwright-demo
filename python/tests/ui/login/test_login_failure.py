@@ -1,4 +1,10 @@
-"""ログインの異常系のテスト"""
+"""ログインの異常系のテスト。
+
+入力値の保持のテストを除き、ログインに失敗することのテストは、
+エラーの文言の全体と、Login画面のままであることを、この順に確認する。
+Login画面のままであることは押す前から成り立つため、先にエラーの文言で、押した結果を確認する。
+入力値の保持のテストは、エラーの表示の後に、ユーザー名の入力値が残っていることを確認する。
+"""
 
 import pytest
 from playwright.sync_api import Page
@@ -48,6 +54,7 @@ class TestLoginFailure:
         expect_login_error_message(login_flow, _USERNAME_REQUIRED_MESSAGE)
         expect_on_login_page(login_flow)
 
+    # ユーザー名だけ・パスワードだけが誤っている2つの組は、同じエラーの文言になるため、同じ方法で確認する
     @pytest.mark.parametrize(
         "user_key",
         ["wrong_username_only", "wrong_password_only"],
