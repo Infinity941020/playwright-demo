@@ -89,7 +89,7 @@ def expect_screenshot_matches(page: Page, snapshot_name: str, max_diff_ratio: fl
 
 
 def _take_screenshot(page: Page) -> Image.Image:
-    """撮る前に待機してから、表示している範囲を撮る。"""
+    """待機してから、表示している範囲を撮る。"""
     if page.viewport_size != _VIEWPORT:
         raise AssertionError(
             f"画面の大きさが {_VIEWPORT['width']}×{_VIEWPORT['height']} ではない: {page.viewport_size}"

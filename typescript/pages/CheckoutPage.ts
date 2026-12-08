@@ -295,8 +295,8 @@ export class CheckoutCompletePage {
     );
 
     // 画像読み込みの遅延については仕様か不具合か判断できないため、読み込みが完了したかどうかの確認はしない。
-    // ただし、読み込む前の画像は表示されていないと判定されるため、
-    // 表示確認時は、確認の待機時間の範囲で、読み込みの完了を待機する
+    // ただし、読み込む前の画像は表示されていないと判定されるため、表示確認では、読み込みの完了を待機する。
+    // 上限は、確認の待機時間とする
     await expect(this.image).toBeVisible();
     await expect(this.image).toHaveAttribute('alt', 'Pony Express');
     await expect(this.backHomeButton).toBeVisible();
