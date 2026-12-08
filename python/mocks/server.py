@@ -101,7 +101,7 @@ class MockServer:
                 self.wfile.write(payload)
 
             def log_message(self, format: str, *args: object) -> None:
-                # テストの出力にアクセスログを出さない
+                # アクセスログを出力しない
                 pass
 
         return _RequestHandler

@@ -2,7 +2,7 @@ import { Page, Locator, expect } from '@playwright/test';
 import { urls } from '../utils/urls';
 import { exactText } from '../utils/regExp';
 
-// Checkoutの3つの画面（Step-One・Step-Two・Complete）の操作と、画面の表示の確認をまとめる。
+// Checkoutの3つの画面（Step-One・Step-Two・Complete）の操作と、画面の表示確認をまとめる。
 // - 3つの画面を1つのファイルに置くが、画面ごとの操作と確認が混ざらないように、クラスは画面ごとに分ける
 // - 並び順や位置に頼らずに商品を決めるため、商品ごとの部分は、商品名で商品の行を探してから、その中で探す
 // - ログインしていないときに開くと、その画面ではなくLogin画面が表示されるため、
@@ -296,7 +296,7 @@ export class CheckoutCompletePage {
 
     // 画像読み込みの遅延については仕様か不具合か判断できないため、読み込みが完了したかどうかの確認はしない。
     // ただし、読み込む前の画像は表示されていないと判定されるため、
-    // 表示確認時は、確認の待ち時間の範囲で、読み込みの完了を待機する
+    // 表示確認時は、確認の待機時間の範囲で、読み込みの完了を待機する
     await expect(this.image).toBeVisible();
     await expect(this.image).toHaveAttribute('alt', 'Pony Express');
     await expect(this.backHomeButton).toBeVisible();

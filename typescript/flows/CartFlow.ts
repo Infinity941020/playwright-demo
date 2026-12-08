@@ -46,7 +46,7 @@ export class CartFlow {
   }
 
   // 再読み込みして、Cart画面のままであることを確認する。
-  // 再読み込みでLogin画面へ戻された場合などに、別の画面のまま確認を続けないように、Cart画面であることを確認する
+  // 再読み込みでLogin画面へ戻された場合などに、別の画面のまま後の処理へ進まないように、Cart画面であることを確認する
   async reloadCart() {
 
     await this.cartPage.reload();

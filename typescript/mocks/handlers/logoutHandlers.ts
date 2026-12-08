@@ -1,7 +1,7 @@
 import { type Handler, type MockRequest, type MockResponse, isObject } from '../handlerTypes';
 import { mockData } from '../mockData';
 
-// 本文が空でないかどうか。中身のあるオブジェクト・配列・文字列だけを「空でない」と判定する
+// 本文が空でないかどうか。中身のあるオブジェクト・配列・文字列だけを、「空でない」本文と判定する
 function isNonEmptyBody(body: unknown): boolean {
 
   if (typeof body === 'string' || Array.isArray(body)) {
@@ -20,7 +20,7 @@ export function createLogoutHandlers(): Handler[] {
       return { status: 401, body: { error: mockData.logout.unauthorizedError } };
     }
 
-    // JSONとして読めない本文は、本文なしとみなす
+    // JSONとして読めない本文は、「本文なし」と判定する
     let body: unknown;
 
     try {

@@ -23,7 +23,7 @@ class LogoutFlow:
     def open_menu(self) -> None:
         """メニューを開き、開いたことを確認する。
 
-        閉じたことを確認するテストが、開かなかったときにも成功してしまわないように、開いたことまで確認する。
+        メニューを閉じるテストが、開かなかったときにも成功してしまわないように、開いたことまで確認する。
         """
         self._menu_page.wait_until_menu_closed()
         self._menu_page.click_menu_button()
@@ -40,7 +40,7 @@ class LogoutFlow:
     def logout(self) -> None:
         """メニューを開いてLogoutを押し、Login画面へ戻ったことを確認する。
 
-        ログアウトした後の確認が、ログアウトできていない画面のまま進まないように、Login画面へ戻ったことまで確認する。
+        ログアウトできていない画面のまま後の処理へ進まないように、Login画面へ戻ったことまで確認する。
         """
         self.open_menu()
         self._menu_page.click_logout()

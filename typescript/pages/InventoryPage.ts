@@ -2,7 +2,7 @@ import { Page, Locator, expect } from '@playwright/test';
 import { urls } from '../utils/urls';
 import { exactText } from '../utils/regExp';
 
-// Products画面の操作と、画面の表示の確認をまとめる。
+// Products画面の操作と、画面の表示確認をまとめる。
 // - 並べ替えで並び順が変わっても同じ商品を操作できるように、
 //   商品ごとの部分は、商品名で商品のカードを探してから、その中で探す。
 //   例：ボタン・価格

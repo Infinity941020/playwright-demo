@@ -39,7 +39,7 @@ jobs:
       # トークンを、alertsを読むこのステップの中だけで使うため、ステップを分ける。
       # GITHUB_TOKENではalertsを読めないため、alertsを読むだけのトークンを使う。
       # 読めなかった場合は、ここでは失敗にせず、プルリクエストの一覧を送った後、次のステップで失敗にする。
-      # alertsの中身や件数は、ログに出さない
+      # alertsの中身や件数は、ログに出力しない
       - name: Read Dependabot Alerts
         id: alerts
         env:
@@ -64,7 +64,7 @@ jobs:
           ALERTS_OK: ${{ steps.alerts.outputs.ok }}
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
         run: |
-          # 処理ができなかったときは、理由をログと要約に出して、失敗にする
+          # 処理ができなかったときは、理由をログと要約に出力して、失敗にする
           fail() {
             echo "::error::$1"
             echo "$1" >> "${GITHUB_STEP_SUMMARY}"

@@ -3,7 +3,7 @@ import { Page, Locator, expect } from '@playwright/test';
 // 左上のメニューの操作と、メニューの開閉・項目の確認をまとめる。
 // - URLで開いた直後は、メニューが閉じる動きが終わるまで、閉じている項目も表示されていると判定されるため、
 //   開閉はメニュー領域のaria-hidden属性で判定する
-// - 開いていない項目は押せないため、項目を押す操作は、メニューが開いている前提で行う
+// - メニューが閉じていると項目は押せないため、項目を押す操作は、メニューが開いている前提で行う
 export class MenuPage {
 
   private readonly page: Page;
@@ -63,7 +63,8 @@ export class MenuPage {
 
     await expect(this.menuArea).toHaveAttribute('aria-hidden', 'false');
 
-    // 開いた判定でも項目が隠れたままのことがあるため、最初の項目が表示されることも確認する
+    // aria-hidden属性が「false」で開いた判定でも、項目が隠れたままのことがあるため、
+    // 最初の項目が表示されることも確認する
     await expect(
       this.menuItems.first(),
       'メニューは開いた判定だが、項目が表示されない。仕様か不具合か判断できない挙動',

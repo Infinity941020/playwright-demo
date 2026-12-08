@@ -2,7 +2,7 @@ import { Page, Locator, expect } from '@playwright/test';
 import { urls } from '../utils/urls';
 import { exactText } from '../utils/regExp';
 
-// Cart画面の操作と、画面の表示の確認をまとめる。
+// Cart画面の操作と、画面の表示確認をまとめる。
 // - 並び順や位置に頼らずに商品を決めるため、商品ごとの部分は、商品名でカートの行を探してから、その中で探す。
 //   例：ボタン・価格
 // - ログインしていないときに開くと、その画面ではなくLogin画面が表示されるため、

@@ -66,7 +66,7 @@ export const test = base.extend<ApiFixture>({
     }
   },
 
-  // サーバーより先に止まるように、サーバーの接続先を受け取って作る
+  // サーバーより先に閉じるように、サーバーの接続先を受け取って作る
   apiRequestContext: async ({ playwright, mockApiBaseUrl }, use) => {
 
     const context = await playwright.request.newContext({ baseURL: mockApiBaseUrl });

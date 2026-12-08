@@ -46,7 +46,7 @@ jobs:
           RUN_HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
           RUN_PATH: ${{ github.event.workflow_run.path }}
         run: |
-          # 止め方は3つ。どれも理由をログと要約に出す。
+          # 止め方は3つ。どれも理由をログと要約に出力する。
           # skip（notice）：決めて外したもの。失敗にせずに終える。
           #   例：Actionsのまとめ・メジャー・ruff
           # stop（warning）：条件に合わなかったもの。失敗にせずに終える。
@@ -123,7 +123,7 @@ jobs:
             stop "#${PR_NUMBER} の先頭のコミットが、CI で確かめたものと違う（CI: ${RUN_HEAD_SHA}、今: ${PR_HEAD_SHA}）"
           fi
 
-          # 5. mainのPlaywright Testsの、最後の結果の出た実行が成功であること。実行がないときも進む。
+          # 5. mainのPlaywright Testsの、最後に完了した実行が成功であること。実行がないときも進む。
           #    壊れたmainの上に重ねないため、最後の結果が成功以外のときは、マージしない。
           #    動いている途中の実行で止めると、次の週まで残るため、終わった実行だけを見る。
           #    外部の人のプルリクエストのCIを含めないように、

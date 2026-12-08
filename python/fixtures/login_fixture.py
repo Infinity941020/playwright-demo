@@ -23,6 +23,7 @@ def standard_user_storage_state(browser: Browser) -> Iterator[Path]:
     """standard_userでログインした状態を、テストの実行全体で1回だけ作って保存し、そのファイルの場所を渡す。"""
     _STORAGE_STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
 
+    # テストで使う閲覧環境とは切り離した、ログインしていない一時的な閲覧環境でログインし、保存したら閉じる
     context = browser.new_context()
     page = context.new_page()
 

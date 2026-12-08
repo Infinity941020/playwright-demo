@@ -1,9 +1,9 @@
 name: Visual Baselines
 
 # 見た目の比較の基準画像を、TypeScriptのテストとPythonのテストで撮って比べる。手動で動かす。
-# 両方の画像が、名前の組と、大きさと全画素まで同じときだけ成功にし、コミットに使う画像を成果物として出す。
-# 両方の撮影が終わった後は、成功でも失敗でも、両方の画像とコミット済みの画像を、比べた結果と一緒に出す。
-# 撮影が失敗したときは、撮影に失敗した側のテストの記録を出す。
+# 両方の画像が、名前の組と、大きさと全画素まで同じときだけ成功にし、コミットに使う画像を成果物として出力する。
+# 両方の撮影が終わった後は、成功でも失敗でも、両方の画像とコミット済みの画像を、比べた結果と一緒に出力する。
+# 撮影が失敗したときは、撮影に失敗した側のテストの記録を出力する。
 # リポジトリには書き込まず、基準画像のコミットは、人がプルリクエストで行う
 on:
   workflow_dispatch:
@@ -149,7 +149,7 @@ jobs:
             visual-compare/ts visual-compare/python visual-compare/committed \
             visual-compare/diff visual-compare/diff-committed
 
-      # 両方の撮影が終わった後は、成功でも失敗でも、両方の画像・コミット済みの画像・あれば差分の画像を出す
+      # 両方の撮影が終わった後は、成功でも失敗でも、両方の画像・コミット済みの画像・あれば差分の画像を出力する
       - name: Upload comparison
         if: ${{ !cancelled() && steps.capture.outcome == 'success' }}
         uses: actions/upload-artifact@v7
@@ -159,7 +159,7 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-      # 両方の画像が同じときだけ、コミットに使う画像を出す
+      # 両方の画像が同じときだけ、コミットに使う画像を出力する
       - name: Upload baselines for commit
         uses: actions/upload-artifact@v7
         with:

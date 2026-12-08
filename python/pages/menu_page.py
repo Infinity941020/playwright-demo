@@ -2,7 +2,7 @@
 
 - URLで開いた直後は、メニューが閉じる動きが終わるまで、閉じている項目も表示されていると判定されるため、
   開閉はメニュー領域のaria-hidden属性で判定する
-- 開いていない項目は押せないため、項目を押す操作は、メニューが開いている前提で行う
+- メニューが閉じていると項目は押せないため、項目を押す操作は、メニューが開いている前提で行う
 """
 
 from playwright.sync_api import Locator, Page, expect
@@ -26,6 +26,7 @@ class MenuPage:
         """閉じたメニューの項目が表示されなくなるまで待機する。
 
         閉じる動きの途中で開くと、開いた判定でも項目が隠れたままになるため、閉じ終わるまで待機する。
+        メニューが閉じている前提で呼ぶ。
         """
         expect(self.menu_items.first).to_be_hidden()
 
@@ -47,7 +48,8 @@ class MenuPage:
     def expect_menu_opened(self) -> None:
         """メニューが開いていることを、aria-hidden属性と最初の項目の表示の両方で確認する。
 
-        aria-hidden属性が「false」で開いた判定でも、項目が隠れたままのことがあるため、両方を確認する。
+        aria-hidden属性が「false」で開いた判定でも、項目が隠れたままのことがあるため、
+        最初の項目が表示されることも確認する。
         """
         expect(self.menu_area).to_have_attribute("aria-hidden", "false")
         expect(

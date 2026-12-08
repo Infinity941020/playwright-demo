@@ -50,7 +50,7 @@ class CheckoutFlow:
     def reload_step_one(self) -> None:
         """再読み込みして、Checkout-Step-One画面のままであることを確認する。
 
-        再読み込みでLogin画面へ戻された場合などに、別の画面のまま確認を続けないように、
+        再読み込みでLogin画面へ戻された場合などに、別の画面のまま後の処理へ進まないように、
         Checkout-Step-One画面であることを確認する。
         """
         self._step_one_page.reload()
@@ -89,9 +89,9 @@ class CheckoutFlow:
         self._step_one_page.expect_info_values(first_name, last_name, postal_code)
 
     def open_step_two_with(self, products: list[dict], checkout_info: dict) -> None:
-        """渡した商品がカートに入った状態で、Checkout-Step-One画面から購入者情報を入れてContinueを押し、
-        Checkout-Step-Two画面を開く。
+        """渡した商品と購入者情報で、Checkout-Step-Two画面を開く。
 
+        渡した商品がカートに入った状態で、Checkout-Step-One画面から購入者情報を入れてContinueを押す。
         Checkout-Step-Two画面のURLを直接開けることは、意図された仕様か不具合かを判断できない挙動のため、
         前提の状態を作るときには使わない。
         購入者情報は、first_name・last_name・postal_codeを持つまとまりを渡す。
@@ -112,7 +112,7 @@ class CheckoutFlow:
     def reload_step_two(self) -> None:
         """再読み込みして、Checkout-Step-Two画面のままであることを確認する。
 
-        再読み込みでLogin画面へ戻された場合などに、別の画面のまま確認を続けないように、
+        再読み込みでLogin画面へ戻された場合などに、別の画面のまま後の処理へ進まないように、
         Checkout-Step-Two画面であることを確認する。
         """
         self._step_two_page.reload()

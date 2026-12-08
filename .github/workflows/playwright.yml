@@ -338,7 +338,7 @@ jobs:
           uv pip install --python .venv/bin/python -r requirements-dev.txt
 
       # CIで使うPythonのスクリプトも、Pythonのテストと同じ決まりで、一緒に確認する。
-      # 指摘は、プルリクエストの差分の画面にも出す
+      # 指摘は、プルリクエストの差分の画面にも表示する
       - name: Run Lint
         working-directory: python
         run: .venv/bin/python -m ruff check --output-format=github . ../.github/scripts
@@ -395,7 +395,7 @@ jobs:
           #   例：キャンセル・スキップ
           # 「success」：全部が成功。
           # 自動マージは全部が成功したときだけ進むため、下の ⚠️ も同じ判定を使う。
-          # キャンセルされた実行が ✅ と出ないように、見出しも同じ判定にする
+          # キャンセルされた実行の見出しに✅が表示されないように、見出しも同じ判定にする
           CI_STATE=success
           for result in "${UI_TS_RESULT}" "${API_TS_RESULT}" "${VISUAL_TS_RESULT}" "${TYPECHECK_TS_RESULT}" \
                         "${UI_PY_RESULT}" "${API_PY_RESULT}" "${VISUAL_PY_RESULT}" "${LINT_PY_RESULT}"; do
@@ -440,7 +440,7 @@ jobs:
           JOB_TIMES=$(gh api "${RUN_API}/attempts/${{ github.run_attempt }}/jobs?per_page=100" \
             --jq '.jobs[] | select(.started_at != null and .completed_at != null)
               | [.name, .started_at, .completed_at] | @tsv' || true)
-          # 読めなかったときは、次に原因を追えるよう、ログに警告を出す
+          # 読めなかったときは、次に原因を追えるよう、ログに警告を出力する
           if [[ -z "${JOB_TIMES}" ]]; then
             echo "::warning::ジョブの一覧を読めなかったため、Slack の通知のジョブごとの時間は unknown になる"
           fi
@@ -473,7 +473,7 @@ jobs:
           LINT_PY_TIME=$(job_duration "Lint (Python)")
 
           # テストのジョブのflakyの件数。
-          # 読めなかったときは、「0」ではなく「不明」と出す。
+          # 読めなかったときは、「0」ではなく「不明」と表示する。
           # 例：ジョブが途中で止まったとき
           flaky_text() {
             if [[ "$1" =~ ^[0-9]+$ ]]; then

@@ -1,13 +1,13 @@
 """画面の見た目を、基準画像と比べて確認する。
 
 - 1組の基準画像だけを使い、どの環境でもそれと比べる
-- 画面の表示の確認は、呼び出す側（前提を作る部品）で済ませておく
+- 画面の表示確認は、呼び出す側（前提を作る部品）で済ませておく
 - 画面によっては、見出しが表示された後も画像の読み込みが続くため、撮る前に、
   フォントと、ページの中の画像の要素（背景として描く絵は含まない）の読み込みの完了を待機する
 - 環境によって足りなかったり無駄だったりするため、固定の時間の待機は使わない
 - 失敗したときは、画像をファイルに保存する
 - pytestに--update-snapshotsを付けたときは、比べずに撮って基準画像の場所に書き、成功にする。
-  撮る前の待ちと塗りつぶしは、比べるときと同じ
+  撮る前の待機と塗りつぶしは、比べるときと同じ
 """
 
 import io
@@ -89,7 +89,7 @@ def expect_screenshot_matches(page: Page, snapshot_name: str, max_diff_ratio: fl
 
 
 def _take_screenshot(page: Page) -> Image.Image:
-    """撮る前の待ちをしてから、表示している範囲を撮る。"""
+    """撮る前に待機してから、表示している範囲を撮る。"""
     if page.viewport_size != _VIEWPORT:
         raise AssertionError(
             f"画面の大きさが {_VIEWPORT['width']}×{_VIEWPORT['height']} ではない: {page.viewport_size}"

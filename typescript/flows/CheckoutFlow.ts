@@ -59,7 +59,7 @@ export class CheckoutFlow {
   }
 
   // 再読み込みして、Checkout-Step-One画面のままであることを確認する。
-  // 再読み込みでLogin画面へ戻された場合などに、別の画面のまま確認を続けないように、
+  // 再読み込みでLogin画面へ戻された場合などに、別の画面のまま後の処理へ進まないように、
   // Checkout-Step-One画面であることを確認する
   async reloadStepOne() {
 
@@ -114,8 +114,8 @@ export class CheckoutFlow {
     await this.header.expectBadgeCount(count);
   }
 
-  // 渡した商品がカートに入った状態で、Checkout-Step-One画面から購入者情報を入れてContinueを押し、
-  // Checkout-Step-Two画面を開く。
+  // 渡した商品と購入者情報で、Checkout-Step-Two画面を開く。
+  // 渡した商品がカートに入った状態で、Checkout-Step-One画面から購入者情報を入れてContinueを押す。
   // Checkout-Step-Two画面のURLを直接開けることは、意図された仕様か不具合かを判断できない挙動のため、
   // 前提の状態を作るときには使わない
   async openStepTwoWith(products: readonly Product[], checkoutInfo: CheckoutInfo) {
@@ -133,7 +133,7 @@ export class CheckoutFlow {
   }
 
   // 再読み込みして、Checkout-Step-Two画面のままであることを確認する。
-  // 再読み込みでLogin画面へ戻された場合などに、別の画面のまま確認を続けないように、
+  // 再読み込みでLogin画面へ戻された場合などに、別の画面のまま後の処理へ進まないように、
   // Checkout-Step-Two画面であることを確認する
   async reloadStepTwo() {
 

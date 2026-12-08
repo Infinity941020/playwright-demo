@@ -38,7 +38,7 @@ class InventoryFlow:
     def reload_inventory(self) -> None:
         """再読み込みして、Products画面のままであることを確認する。
 
-        再読み込みでLogin画面へ戻された場合などに、別の画面のまま確認を続けないように、
+        再読み込みでLogin画面へ戻された場合などに、別の画面のまま後の処理へ進まないように、
         Products画面であることを確認する。
         """
         self._inventory_page.reload()

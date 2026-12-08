@@ -20,7 +20,7 @@ class UnknownCountError(Exception):
 
 
 def find_flaky(path: Path) -> list[str]:
-    """flakyのテストの名前を返す。件数を決められなければUnknownCountErrorを出す。"""
+    """flakyのテストの名前を返す。件数を決められなければUnknownCountErrorを発生させる。"""
     try:
         root = ET.parse(path).getroot()
     except (OSError, ET.ParseError) as error:

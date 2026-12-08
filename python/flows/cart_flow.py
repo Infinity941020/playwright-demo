@@ -46,7 +46,8 @@ class CartFlow:
     def reload_cart(self) -> None:
         """再読み込みして、Cart画面のままであることを確認する。
 
-        再読み込みでLogin画面へ戻された場合などに、別の画面のまま確認を続けないように、Cart画面であることを確認する。
+        再読み込みでLogin画面へ戻された場合などに、別の画面のまま後の処理へ進まないように、
+        Cart画面であることを確認する。
         """
         self._cart_page.reload()
         self._cart_page.expect_on_page()
