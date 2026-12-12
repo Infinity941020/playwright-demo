@@ -28,11 +28,11 @@
 
 ## 2. APIのテストは、テストごとにモックのサーバーを立てる
 
-- 何を決めたか：APIのテストは外部のAPIに接続せず、テストごとに127.0.0.1の空いているポートで小さなモックのサーバーを立て、そこへ通信する。
+- 何を決めたか：APIのテストは外部に接続せず、1件ごとに127.0.0.1の空いているポートで小さなモックのサーバーを立て、そこへ通信する。
   両版のモックは同じ作りにし、返す値は[shared/data/api_mock.json](../shared/data/api_mock.json)から読む。
 - 理由：外部のAPIは、相手の仕様の変更で動かなくなったことがあるため、返事を自分で決められる形にする。
-  Python版のPlaywrightでは、通信を横取りする方法がAPIの通信に効かないため、両版ともサーバーを立てる形にそろえる。
-  テストごとに新しいサーバーを使うため、テスト同士で状態が混ざらない。
+  Python版のPlaywrightでは、通信を横取りする方法がAPIへのリクエストに効かないため、両版ともサーバーを立てる形にそろえる。
+  1件ごとに新しいサーバーを使うため、テスト同士で状態が混ざらない。
 - 関係するフォルダ：[typescript/mocks/](../typescript/mocks/)、[python/mocks/](../python/mocks/)、
   [specs/api_spec.md](../specs/api_spec.md)
 
@@ -83,7 +83,7 @@
 
 ## 8. 見た目の比較の基準画像は、CIで撮った1組を両版で使う
 
-- 何を決めたか：見た目の比較（Visual Regression。画面の画像を、正しいとした画像と比べる）の基準画像は、
+- 何を決めたか：見た目の比較（Visual Regression。画面を撮り、正しいとした画像と比べる）の基準画像は、
   CI（Linux）で撮った1組を[shared/visual/](../shared/visual/)に置き、両版で使う。
   TS版はPlaywrightのtoHaveScreenshotで比べ、Python版はPillowで同じ比べ方の部品を作る。年を含む著作権の文は、塗りつぶして比べる。
 - 理由：実行する環境によって描画が少しずつ違うため、基準をCIの1組に決める。
@@ -113,7 +113,7 @@
   npmとpipのまとめだけは、そのプルリクエストのCIと、mainの最後のCIが成功しているときに、自動でマージする。
   Actionsのまとめ、メジャーの更新、Ruff、脆弱性の修正は、人が見てマージする。Playwrightは対象から外し、手で上げる。
 - 理由：小さな更新は人の手をかけずに取り込み、ふるまいが変わりうるものだけを人が見るため。
-  公開から7日たった版だけを対象にし、公開の直後に取り下げられる版を避ける。
+  公開から7日たった版だけを対象にし、すぐに取り下げられる版を避ける。
   Playwrightは、CIのイメージと基準画像も一緒に変える必要があるため、手で上げる。
 - 関係するファイル：[.github/dependabot.yml](../.github/dependabot.yml)、
   [.github/workflows/dependabot-auto-merge.yml](../.github/workflows/dependabot-auto-merge.yml)
@@ -124,6 +124,6 @@
   再実行で成功したテスト（flaky。結果が安定しないテスト）を数え、Slackの通知にジョブごとの件数を、各ジョブの要約に名前の一覧を書く。
   結果を読めなかったときは、0件とせずに不明と書く。
 - 理由：一時的な失敗でCIが落ちないようにしつつ、安定しないテストを見落とさないため。
-  件数がたまったら、ジョブ・ブラウザごとの件数を見て、再実行の回数を見直す。
+  flakyがたまったら、ジョブ・ブラウザごとの件数を見て、再実行の回数を見直す。
 - 関係するファイル：[typescript/playwright.config.ts](../typescript/playwright.config.ts)、
   [.github/workflows/playwright.yml](../.github/workflows/playwright.yml)、[.github/scripts/](../.github/scripts/)
