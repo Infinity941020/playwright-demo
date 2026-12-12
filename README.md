@@ -1,7 +1,16 @@
 # Playwright自動テストデモ（ECサイトのE2Eテスト）
 
-E2Eテスト（画面を通して、利用者の操作を最初から最後までたどる方式）を、PlaywrightのTypeScript版とPython版の2つで実装し、確認の内容と結果をそろえたポートフォリオです。
+E2Eテスト（画面を通して、利用者の操作を最初から最後までたどる方式）を、Playwright（ブラウザを自動で操作するテストの道具）のTypeScript版とPython版の2つで実装し、確認の内容と結果をそろえたポートフォリオです。
 言語が変わっても、設計と確認の考え方を変えずに作れることを示すため、両方の版をそろえています。
+
+---
+
+## プロジェクトの強み
+
+- 2つの言語の版で、テストケース・確認の内容・結果をそろえた実装
+- 1件ごとに127.0.0.1に立てるモック（本物の代わりに、決まった返事を返す小さなサーバー）による、互いの状態が混ざらないAPIのテスト
+- 業務の流れの単位で整理したテストの構成による、読みやすさと直しやすさ
+- CI（GitHub Actions。変更のたびにテストを自動で動かす仕組み）による継続的な品質の確認と、依存の更新の自動化
 
 ---
 
@@ -14,24 +23,17 @@ E2Eテスト（画面を通して、利用者の操作を最初から最後ま�
 | テストの実行 | Playwright Test（Node.js 22） | pytest・pytest-playwright（Python 3.14） |
 | 画面のテストのブラウザ | Chromium・Firefox・WebKit | Chromium |
 | APIのモック | Node.jsの標準のhttpで作ったサーバー | Pythonの標準のhttp.serverで作ったサーバー |
-| 見た目の比較 | PlaywrightのtoHaveScreenshot | Pillowで作った比べる部品 |
-| Lint・型の確認 | TypeScriptの型の確認（tsc） | Ruff |
+| 見た目の比較（画面を撮り、正しいとした画像と比べるテスト） | PlaywrightのtoHaveScreenshot | Pillowで作った比べる部品 |
+| Lint（書き方の決まりに合っているかの自動の確認）・型の確認 | TypeScriptの型の確認（tsc） | Ruff |
 | CI | GitHub Actions（両版のジョブを1つの流れで動かす） | 同左 |
+
+Python版をChromiumだけにした理由は[大事な判断の要約](design/decisions.md#1-両版を同じ確認同じ結果にそろえる)にあります。
 
 - SauceDemoのログイン・商品の一覧・カート・購入・ログアウトの画面を対象にします。
   利用者はstandard_userで、ロックの確認にはlocked_out_userを使います。
-- APIのテストは外部に接続せず、1件ごとに127.0.0.1に立てるモック（本物の代わりに、決まった返事を返す小さなサーバー）へ通信します（[API仕様書](specs/api_spec.md)）。
-- 両版で共通のもの：仕様書とテストケース（[specs/](specs/)）、テストデータ（[shared/data/](shared/data/)）、見た目の比較の基準画像（[shared/visual/](shared/visual/)）。
-
----
-
-## プロジェクトの強み
-
-- CheckoutのAPIで、返事の項目名の食い違い（`id`と`checkoutId`）を見つけて直した例など、運用で起こりうる問題への対応
-- 1件ごとに127.0.0.1に立てるモックのサーバーによる、互いの状態が混ざらないAPIのテスト
-- 2つの言語の版で、テストケース・確認の内容・結果をそろえた実装
-- 業務の流れの単位で整理したテストの構成による、読みやすさと直しやすさ
-- CI（GitHub Actions）による継続的な品質の確認と、依存の更新の自動化
+- APIのテストは外部に接続せず、1件ごとに127.0.0.1に立てるモックへ通信します（[API仕様書](specs/api_spec.md)）。
+  本物のAPIの品質ではなく、状態コード・入力の誤り・テストどうしの独立といった、テストの組み立て方を示すためのものです。
+- 両版で共通のもの：仕様書とテストケース（[specs/](specs/)）、テストデータ（[shared/data/](shared/data/)）、見た目の比較の基準画像（比べる元にする、正しいとした画面の画像。[shared/visual/](shared/visual/)）。
 
 ---
 
@@ -44,21 +46,24 @@ E2Eテスト（画面を通して、利用者の操作を最初から最後ま�
 | 見た目の比較 | 6件 | 6件 | 6件 |
 | 合計 | 102件 | 258件 | 102件 |
 
-Python版の普段のpytestでは、見た目の比較を除く96件を実行します（こちらは`-m visual`を付けたときだけ動かします）。
+Python版の普段のpytestでは、見た目の比較を除く96件を実行します。見た目の比較は、`-m visual`を付けたときだけ実行します。
 
-内訳と仕様書：
+<details>
+<summary>内訳と仕様書</summary>
 
 - Login画面：8件と、部品の動作確認1件（[仕様書](specs/login_spec.md)／[テストケース](specs/login_testcases.md)）
 - Products画面：14件（[仕様書](specs/products_spec.md)／[テストケース](specs/products_testcases.md)）
 - Cart画面：11件（[仕様書](specs/cart_spec.md)／[テストケース](specs/cart_testcases.md)）
-- Checkout-Step-One画面：13件（[仕様書](specs/checkout_step_one_spec.md)／[テストケース](specs/checkout_step_one_testcases.md)）
-- Checkout-Step-Two画面：14件（[仕様書](specs/checkout_step_two_spec.md)／[テストケース](specs/checkout_step_two_testcases.md)）
-- Checkout-Complete画面：6件（[仕様書](specs/checkout_complete_spec.md)／[テストケース](specs/checkout_complete_testcases.md)）
+- Checkout-Step-One画面（購入者情報の入力）：13件（[仕様書](specs/checkout_step_one_spec.md)／[テストケース](specs/checkout_step_one_testcases.md)）
+- Checkout-Step-Two画面（注文内容の確認）：14件（[仕様書](specs/checkout_step_two_spec.md)／[テストケース](specs/checkout_step_two_testcases.md)）
+- Checkout-Complete画面（購入完了）：6件（[仕様書](specs/checkout_complete_spec.md)／[テストケース](specs/checkout_complete_testcases.md)）
 - Logout（左上のメニュー）：10件（[仕様書](specs/logout_spec.md)／[テストケース](specs/logout_testcases.md)）
 - 通しの購入（商品の追加から購入完了まで）：1件（[テストケース](specs/purchase_flow_testcases.md)）
 - APIのテスト：LoginのAPI 2件、UserのAPI 2件、CartのAPI 6件、CheckoutのAPI 5件、LogoutのAPI 3件
   （[仕様書](specs/api_spec.md)／[テストケース](specs/api_testcases.md)）
 - 見た目の比較：Login画面からCheckout-Complete画面までの6つの画面で、各1件（[仕様書](specs/visual_spec.md)／[テストケース](specs/visual_testcases.md)）
+
+</details>
 
 ---
 
@@ -78,7 +83,8 @@ Python版の普段のpytestでは、見た目の比較を除く96件を実行し
 - 画面のテストは利用者の操作と表示の状態を、APIのテストはその裏の通信の決まり（返事の状態コードと中身）を確認し、役割を分けます。
 - 画面を開く操作は移動だけにし、表示の確認は別の部品で行います。同じ確認は1か所にまとめます。
 - ログインした状態は保存して使い回します。
-- 各画面のテストの前提（カートの中身など）は、ブラウザの保存領域への書き込みやURLで作り、画面どうしのつながりは購入までを通すテストで確認します。
+- 各画面のテストは、画面での追加そのものを確認するテストを除き、前提（カートの中身など）をブラウザの保存領域への書き込みやURLで作ります。
+  画面どうしのつながりは、購入までを通すテストで確認します。
 - テストデータは[shared/data/](shared/data/)のJSONにまとめ、両版から読みます。
 
 主な判断と理由は、[大事な判断の要約](design/decisions.md)にまとめています。
@@ -101,6 +107,8 @@ Python版の普段のpytestでは、見た目の比較を除く96件を実行し
 ## 始め方
 
 どちらの版も、リポジトリの直下から始めます。
+
+基準画像はCI（Linux）で撮ったものです。手元（WindowsやmacOS）では描画の違いで、両版とも見た目の比較が失敗することがあります。
 
 ### TypeScript版
 
@@ -137,17 +145,14 @@ npx playwright test tests/ui/checkout/checkout-complete-display.spec.ts --report
 
 動作環境：Python 3.14以上（Lintの対象の版も3.14）。
 
-- テストを動かすための依存：pillow 13.0.0、playwright 1.65.2、pytest 9.2.0、pytest-playwright 0.10.0、pytest-rerunfailures 16.7
-  （[requirements.txt](python/requirements.txt)）
-- 開発の道具：ruff 0.17.6（[requirements-dev.txt](python/requirements-dev.txt)）
-- どちらも版を固定しています
+テストを動かすための依存は[requirements.txt](python/requirements.txt)、開発の道具（ruff）は[requirements-dev.txt](python/requirements-dev.txt)にあり、どちらも版を固定しています。
 
 セットアップ（OSごとの手順）：
 
 <details>
 <summary>Windows</summary>
 
-```bash
+```powershell
 cd python
 python -m venv .venv
 .venv\Scripts\activate
@@ -173,7 +178,7 @@ playwright install chromium
 実行方法（venvを有効にした状態で、python/で実行します。コマンドはどのOSでも同じです）：
 
 ```bash
-# 全テスト（見た目の比較を除く）
+# 普段のテスト（見た目の比較を除く96件）
 pytest
 
 # 画面ごと（例：Cart画面）
@@ -188,9 +193,6 @@ pytest tests/visual -m visual
 # 失敗したときのトレース（操作の記録）を残す
 pytest --tracing retain-on-failure
 ```
-
-基準画像（比べる元にする、正しいとした画面の画像）は、CI（Linux）で撮ったものです。
-手元（Windowsなど）では描画の違いで、見た目の比較が失敗することがあります。
 
 ---
 
@@ -246,7 +248,9 @@ typescript/
 ├── playwright.config.ts      # プロジェクト（ブラウザ・種類ごとの実行の単位）、タイムアウト、再実行の設定
 ├── package.json              # 依存と、テスト・型の確認のコマンド
 ├── tsconfig.json
-├── data/                     # テストデータ（users.ts〜messages.tsはshared/data/のJSONを読み込んで渡す。api〜.tsはAPIのテストで送る値）
+├── data/                     # テストデータ
+│   ├── users.ts・products.ts・checkoutData.ts・messages.ts  # shared/data/のJSONを読み込んで渡す
+│   └── apiUsers.ts・apiCarts.ts・apiCheckout.ts           # APIのテストで送る値
 ├── fixtures/
 │   ├── loginFixture.ts       # ログイン状態の作成・作り直しと、ログイン済みの画面（loggedPage）
 │   └── apiFixture.ts         # モックのサーバーの起動・停止と、APIのテストの準備（テストごと）
@@ -280,14 +284,15 @@ python/
 ├── requirements.txt          # テストを動かすための依存（版を固定）
 ├── requirements-dev.txt      # 開発の道具（ruff）の依存（版を固定）
 ├── ruff.toml                 # Lintと整形の決まり
-├── data/                     # users.py〜messages.pyはshared/data/のJSONを読み込んで渡す
+├── data/                     # テストデータ
 │   ├── shared_data.py        # shared/data/のJSONの読み込み（1か所にまとめる）
+│   ├── users.py・products.py・checkout_data.py・messages.py  # shared/data/のJSONを読み込んで渡す
 │   └── api/                  # APIのテストで送る値
 ├── fixtures/
 │   ├── login_fixture.py      # ログイン状態の作成・使い回しと、ログイン済みの画面（logged_page）
 │   └── api_fixture.py        # モックのサーバーの起動・停止と、APIのテストの準備（テストごと）
 ├── mocks/                    # APIのテスト用のモックのサーバー（server.py・handler_types.py・mock_data.py・handlers/）
-├── pages/                    # Page Object（login_page.py〜menu_page.py、header_component.py）
+├── pages/                    # Page Object（login_page.py・inventory_page.py・cart_page.py・checkout_page.py・menu_page.py・header_component.py）
 ├── flows/                    # Flow（login・inventory・cart・checkout・logout）
 ├── utils/
 │   ├── urls.py               # 画面のURL（shared/data/urls.jsonを読み込む）
@@ -310,13 +315,13 @@ python/
 ### CIの詳しい動き
 
 - 設定は[.github/workflows/playwright.yml](.github/workflows/playwright.yml)です。
-  ブラウザを使うジョブは、Playwrightの公式のコンテナのイメージで動かし、OSはubuntu-24.04に固定しています。
+  画面・API・見た目の比較のジョブは、Playwrightの公式のコンテナのイメージで動かし、OSはubuntu-24.04に固定しています。
 - `.md`のファイルだけの変更では、CIを動かしません（CIのジョブが読む`.md`はないため）。
 - Slackの通知の見出しは、どれかのジョブが失敗したら❌、失敗はないが全部は成功していない（取り消しなど）ときは⏹️、全部が成功したら✅です。
 - 再実行は、TS版はplaywright.config.tsのretries、Python版は`--reruns 2`で行います。手元では再実行しません。
   flakyがたまったら、ジョブ・ブラウザごとの件数を見て、回数を見直します。
   結果を読めなかったとき・動いたテストが1件もないときは、0件ではなく「flaky 不明」と書きます。
-- TS版は、CIでは同時に動かすテストを2つまでにします。CIの計算機の力は決まっているため、並べすぎると不安定になるためです。
+- TS版は、CIでは同時に動かすテストを2つまでにします。CIの計算機の力には限りがあり、並べすぎると不安定になるためです。
 - 失敗したときは、画面のテストのトレースとスクリーンショット、見た目の比較の基準画像・今の画像・差分の画像を、Artifact（7日間）に残します。
 
 ### 依存の更新（Dependabot）
@@ -382,15 +387,14 @@ python/
 
 #### 年の初めの確認
 
-年の文は塗りつぶしているため、年のためには撮り直さなくてかまいません。
+年の文は塗りつぶしており、年が変わっても撮り直す必要はありません。
 ただし、許容値より小さい変化は普段のテストでは捕まらないため、年の初めに一度、小さな違いが積み重なっていないかを確認します。
 
 1. 撮影用の実行を動かし、ジョブの要約の「コミット済みの画像との比較」を見ます。
 2. CartとCheckout-Completeの塗りつぶしの端だけが変わったときは、その画像に置き換えて、プルリクエストでコミットします。
    コミット済みとの比較を「同じ」に戻し、次の撮り直しで本当の変化だけがわかるようにするためです。
-   年が変わると、年の数字の幅で文の長さがわずかに変わり、塗りつぶしの端がずれるため、
-   この2枚は少し変わったと判定されることがあります
-   （この違いは普段のテストの許容値の中にあるため、年が変わっても失敗しません）。
+   年の数字の幅で文の長さがわずかに変わると、塗りつぶしの端がずれ、この2枚は少し変わったと判定されることがあります
+   （この違いは普段のテストの許容値の中にあり、年が変わっても失敗しません）。
 3. それ以外に変わった画像があれば、その差分を見て、意図した変化か表示崩れかを判断してから入れます。
 
 #### 両版の画像が合わなかったとき
@@ -424,11 +428,12 @@ python/
 
 - 設計・決まりづくり・レビューの結果についての判断は作成者が、実装と調査はAI（Claude）が担当しています。
 - 変更ごとに、別のAIによる独立したレビューを受け、必須の指摘がなくなるまで直してからマージします。
-- 判断の理由は記録し、主なものを[大事な判断の要約](design/decisions.md)にまとめています。
+- マージの前に、作成者がCIの結果と差分を確認します。
+- 主な判断と理由は、[大事な判断の要約](design/decisions.md)にまとめています。
 
 ---
 
-## 関連する文書・作成者
+## 関連する文書
 
 specs/には確認の内容を、design/には作り方を書いています。
 
@@ -439,5 +444,9 @@ specs/には確認の内容を、design/には作り方を書いています。
 | [UPDATELOG.md](UPDATELOG.md) | 作業の記録（Python版の2026-11-16までの記録は[python/UPDATELOG.md](python/UPDATELOG.md)） |
 | [GitHubのWiki](https://github.com/Infinity941020/playwright-demo/wiki) | 設計の詳しい説明 |
 
-作成者：テスト自動化の学習を通じて、実務に近い設計と運用を意識して作ったポートフォリオです。
-画面の操作を記録するだけの自動化ではなく、保守性・責務の分け方・CIの運用・APIのテストまで含めて、長く使い続けられる構成を目指しました。
+---
+
+## このポートフォリオについて
+
+テスト自動化の学習を通じて、実務に近い設計と運用を目指して組み立てたポートフォリオです。
+設計と決まりは作成者が定め、実装はAIと分担しました。
