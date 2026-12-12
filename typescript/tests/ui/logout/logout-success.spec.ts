@@ -15,7 +15,7 @@ import { products } from '../../../data/products';
 
 test.describe('ログアウト', () => {
 
-  // ログアウトを始める画面（Products・Cart・Checkout-Complete）だけを切り替えて、同じ方法で確認する
+  // Products・Cart・Checkout-Completeの各画面で、ログアウトを始める場所だけを切り替えて、同じ方法で確認する
   const startPageCases = [
     {
       id: 'TC-LOGOUT-004',

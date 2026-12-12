@@ -7,8 +7,9 @@
 - 画面の下の帯の著作権の文（年を含む）は、塗りつぶして撮る（visual_spec.md「撮影の条件」）
 
 前提状態の作り方（両版とも同じ）：
-- Login は、ログインしていない画面のまま、Login画面を開いて表示を確かめる部品で開く
-- Login 以外は、ログイン済みの状態を、保存したログイン状態を使うログイン済みの画面の部品で作る
+- Login画面は、保存したログイン状態を使わずに開き、表示を確認してから撮る
+- Login画面以外は、保存したログイン状態でProducts画面を開く部品から始める
+- Cart画面・Checkout-Step-One画面は、カートの中身を書き込んでから、URLで直接開く
 - カートの中身は、ブラウザの保存領域（localStorage の cart-contents）への直接書き込みで作る（[大事な判断の要約の5](../design/decisions.md#5-前提は保存領域やurlで作り通しのテストを1件置く)）
 - Checkout-Step-Two画面・Checkout-Complete画面は、Checkout-Step-One画面から購入者情報（両版共通の shared/data/checkout.json の値）を入力して進む
   （既存の UI テストと同じ開き方。直接開くことは判断できない挙動のため）
