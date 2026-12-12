@@ -35,7 +35,7 @@ async function ensureFreshStorageState(browser: Browser, fileName: string) {
     }
   }
 
-  // テストで使う閲覧環境とは切り離した、ログインしていない一時的な閲覧環境でログインし、保存したら閉じる
+  // テスト用とは別の一時的な閲覧環境を新規作成してログインし、成否によらず最後に閉じる
   const context = await browser.newContext({ storageState: undefined });
 
   try {

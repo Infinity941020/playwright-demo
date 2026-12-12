@@ -75,7 +75,7 @@ test.describe('Cart API', () => {
 
     const firstAddResponse = await api.cart.add(firstItem);
 
-    // 追加できていないと、削除する行のidを取り出せないため、先に追加できたことを確認する
+    // 削除対象のidを取得できないまま進まないように、先に1行目の追加の成功を確認する
     await expectAddCartSuccess(firstAddResponse, firstItem.productId, firstItem.quantity);
 
     const firstId = (await firstAddResponse.json()).id;

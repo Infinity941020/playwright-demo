@@ -43,9 +43,9 @@ export class InventoryPage {
     this.itemAddToCartButton = page.getByRole('button', { name: 'Add to cart', exact: true });
     this.itemRemoveButton = page.getByRole('button', { name: 'Remove', exact: true });
 
-    // 文言を確認するボタンは、文言を指定せずに、カードの中のbutton要素として探す。
-    // 商品名と画像のリンクにもボタンの役割が付くため、役割ではなく、要素の種類で探す。
-    // ボタンが2つあると1つに決まらずに確認が失敗するため、Add to cartとRemoveが両方表示される不具合も見つけられる
+    // 文言の確認では、カードの中のボタンを、表示名を指定せずにbutton要素として探す。
+    // 商品名と画像のリンクにもrole属性の「button」が付くため、button要素に限定する。
+    // ボタンが2つあると1つに決まらずに確認が失敗するため、Add to cartとRemoveの両方が表示される不具合も検出できる
     this.itemButton = page.locator('button');
 
     this.sortSelect = page.locator('[data-test="product-sort-container"]');

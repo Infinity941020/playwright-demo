@@ -9,7 +9,7 @@ import { createCheckoutHandlers } from './handlers/checkoutHandlers';
 import { createLogoutHandlers } from './handlers/logoutHandlers';
 
 // APIのテストが通信する、モックのサーバー。
-// - 並列に動くテストどうしでぶつからないように、127.0.0.1の空いているポートで立てる
+// - 並列に動くテストどうしで競合しないように、127.0.0.1の空いているポートで立てる
 // - テスト間で状態が引き継がれないように、テストごとにサーバーおよびハンドラーを新規作成する
 export class MockServer {
 

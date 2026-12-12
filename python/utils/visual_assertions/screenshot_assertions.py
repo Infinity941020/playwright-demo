@@ -31,7 +31,7 @@ _VIEWPORT = {"width": 1280, "height": 720}
 _FOOTER_COPY_SELECTOR = '[data-test="footer-copy"]'
 _MASK_COLOR = "#FF00FF"
 
-# 画像読み込みの待機上限。ほかの確認と同じ時間とし、完了しない場合は、画像読み込みの失敗として止める
+# 画像の読み込みが完了しない場合は、その時点で失敗として終了するように、上限をほかの確認と同じ待機時間にする
 _IMAGE_LOAD_TIMEOUT_MS = EXPECT_TIMEOUT_MS
 
 _update_snapshots = False

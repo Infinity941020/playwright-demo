@@ -45,9 +45,9 @@ export class CartPage {
     // ボタンのdata-test属性には商品ごとに違う名前が入るため、行の中でボタンの文言で探す
     this.itemRemoveButton = page.getByRole('button', { name: 'Remove', exact: true });
 
-    // 文言を確認するボタンは、文言を指定せずに、行の中のbutton要素として探す。
-    // 商品名のリンクにもボタンの役割が付くため、役割ではなく、要素の種類で探す。
-    // ボタンが2つあると1つに決まらずに確認が失敗するため、行にボタンが余分に表示される不具合も見つけられる
+    // 文言の確認では、行の中のボタンを、表示名を指定せずにbutton要素として探す。
+    // 商品名のリンクにもrole属性の「button」が付くため、button要素に限定する。
+    // ボタンが2つあると1つに決まらずに確認が失敗するため、行にボタンが余分に表示される不具合も検出できる
     this.itemButton = page.locator('button');
   }
 

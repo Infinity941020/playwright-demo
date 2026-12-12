@@ -14,11 +14,11 @@ def expect_status(response: APIResponse, expected_status: int) -> None:
 
 
 def expect_same_value(actual: Any, expected: Any) -> None:
-    """値が期待値と同じであることを確認する。
+    """値が期待値と一致することを確認する。
 
-    Pythonの比べ方では真偽値と数を同じと判定するため、真偽値と数は別の値として比べる。
+    Pythonの「==」は真偽値と数を同一と判定するため、両者を別の値として比較する。
     例：「True」と「1」は違う値、「4.0」と「4」は同じ値
-    辞書と一覧は、中身を同じ決まりで比べる。
+    辞書と一覧は、中身を同じ規則で比較する。
     """
     assert _is_same_value(actual, expected), f"実際の値：{actual!r}、期待値：{expected!r}"
 

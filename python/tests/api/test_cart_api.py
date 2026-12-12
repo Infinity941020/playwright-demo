@@ -68,7 +68,7 @@ class TestCartApi:
         first_item, second_item = API_CARTS["delete_items"]
 
         first_add_response = execute_add_cart_api(api_request_context, first_item)
-        # 追加できていないと、削除する行のidを取り出せないため、先に追加できたことを確認する
+        # 削除対象のidを取得できないまま進まないように、先に1行目の追加の成功を確認する
         expect_add_cart_success(first_add_response, first_item["productId"], first_item["quantity"])
         first_id = first_add_response.json()["id"]
         execute_add_cart_api(api_request_context, second_item)

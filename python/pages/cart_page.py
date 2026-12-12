@@ -95,9 +95,9 @@ class CartPage:
             expect(item.locator('[data-test="inventory-item-name"]')).to_be_visible()
             expect(item.locator('[data-test="inventory-item-desc"]')).to_be_visible()
             expect(item.locator('[data-test="inventory-item-price"]')).to_be_visible()
-            # 文言を確認するボタンは、文言を指定せずに、行の中のbutton要素として探す。
-            # 商品名のリンクにもボタンの役割が付くため、役割ではなく、要素の種類で探す。
-            # ボタンが2つあると1つに決まらずに確認が失敗するため、行にボタンが余分に表示される不具合も見つけられる
+            # 文言の確認では、行の中のボタンを、表示名を指定せずにbutton要素として探す。
+            # 商品名のリンクにもrole属性の「button」が付くため、button要素に限定する。
+            # ボタンが2つあると1つに決まらずに確認が失敗するため、行にボタンが余分に表示される不具合も検出できる
             expect(item.locator("button")).to_be_visible()
             expect(item.locator("button")).to_have_text("Remove")
 
