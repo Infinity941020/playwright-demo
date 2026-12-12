@@ -1,19 +1,19 @@
-# Checkout Complete画面 テストケース
+# Checkout-Complete画面 テストケース
 
 共通の前提：standard_user でログイン済み。各テストケースの「前提条件」に記載した商品がカートに入った状態から、
-購入を完了して Checkout Complete画面を開いている
+購入を完了して Checkout-Complete画面を開いている
 （TC-CO3-006 のみ未ログイン状態が前提）
 
 前提状態の作り方：
 - カートの中身は、ブラウザの保存領域（localStorage の cart-contents）への直接書き込みで作る（判断の記録 python/decisions.md の「Cart画面テストの前提状態の作り方」）
-- Checkout Complete画面は、Checkout Step One画面をURLで開き、購入者情報（Taro／Yamada／1000001）を入力して Continue を押し、
-  Checkout Step Two画面で Finish を押して開く
-  - 理由：購入せずに Complete画面をURLで直接開けることは、意図された仕様か不具合かを判断できない挙動のため（仕様書「判断できない挙動」参照）。
+- Checkout-Complete画面は、Checkout-Step-One画面をURLで開き、購入者情報（Taro／Yamada／1000001）を入力して Continue を押し、
+  Checkout-Step-Two画面で Finish を押して開く
+  - 理由：購入せずに Checkout-Complete画面をURLで直接開けることは、意図された仕様か不具合かを判断できない挙動のため（仕様書「判断できない挙動」参照）。
     また、PDF出力ボタンは購入直後にしか表示されないため
-  - 受け入れるリスク：Step One・Step Two の不具合で、Complete のテストもまとめて失敗する可能性がある。失敗したときは TC-CO1・TC-CO2 の結果から原因を切り分ける
-- 前提を作った後に、Checkout Complete画面が表示されていることを確かめる（Step One を開いた時点でカートアイコンのバッジの件数が入れた件数と同じこと、Step Two画面が表示されたことも確かめる）
+  - 受け入れるリスク：Checkout-Step-One画面・Checkout-Step-Two画面 の不具合で、Complete のテストもまとめて失敗する可能性がある。失敗したときは TC-CO1・TC-CO2 の結果から原因を切り分ける
+- 前提を作った後に、Checkout-Complete画面が表示されていることを確かめる（Checkout-Step-One画面 を開いた時点でカートアイコンのバッジの件数が入れた件数と同じこと、Checkout-Step-Two画面が表示されたことも確かめる）
 
-テストIDの付け方：Step One を「TC-CO1」、Step Two を「TC-CO2」、Complete を「TC-CO3」とする
+テストIDの付け方：Checkout-Step-One画面 を「TC-CO1」、Checkout-Step-Two画面 を「TC-CO2」、Checkout-Complete画面を「TC-CO3」とする
 
 対応する仕様書：checkout_complete_spec.md
 対応するテスト：TS版は `typescript/tests/ui/checkout/checkout-complete-*.spec.ts`、Python版は `python/tests/ui/checkout/test_checkout_complete_*.py`
@@ -41,7 +41,7 @@
 ■ テスト内容：購入直後に、画面が仕様どおりに表示されること
 ■ 前提条件：「Sauce Labs Backpack」→「Sauce Labs Bike Light」の順でカートに入った状態から購入を完了している
 ■ 操作手順：
-  1. Checkout Complete画面の表示内容を確認する
+  1. Checkout-Complete画面の表示内容を確認する
 ■ 期待結果：
   - 画面タイトル「Checkout: Complete!」が表示される
   - 見出し「Thank you for your order!」が表示される
@@ -127,7 +127,7 @@
 - 画像は、見出しが表示された時点で読み込みが終わっていない場合がある（仕様書「判断できない挙動」参照）。画像の確認は、表示されていることと代替テキストで行い、読み込みが終わったかどうかは確かめない。
   ただし読み込み前の画像は大きさが0で見えない扱いになるため、表示の確認は、確認の待ち時間（設定で指定していないため、初期値の5秒）の範囲で読み込みを待つ
   （2026-11-22 に手元で TS版を実行したときは、Chromium・Firefox・WebKit とも、画像の表示の確認は0.1秒未満で終わっていた）
-- 移った後の状態を確かめるテスト（TC-CO3-004・005）では、先に移った先の画面であることを確かめる。バッジがないことや行が0件であることは、移る前の Complete画面でも成り立つため
+- 移った後の状態を確かめるテスト（TC-CO3-004・005）では、先に移った先の画面であることを確かめる。バッジがないことや行が0件であることは、移る前の Checkout-Complete画面でも成り立つため
 
 ## ■ 対象外としたもの
 

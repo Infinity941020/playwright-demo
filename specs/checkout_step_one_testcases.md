@@ -1,14 +1,14 @@
-# Checkout Step One画面 テストケース
+# Checkout-Step-One画面 テストケース
 
 共通の前提：standard_user でログイン済み。カートに「Sauce Labs Backpack」が1件入った状態で、
-Checkout Step One画面（/checkout-step-one.html）を開いている
+Checkout-Step-One画面（/checkout-step-one.html）を開いている
 （TC-CO1-013 のみ未ログイン状態が前提）
 
 前提状態の作り方：
 - カートの中身は、Cart画面と同じく、ブラウザの保存領域（localStorage の cart-contents）への直接書き込みで作る（判断の記録 python/decisions.md の「Cart画面テストの前提状態の作り方」）
-  - 書き込みが効かずに空のカートのままテストが進まないように、Checkout Step One画面を開いた後に、カートアイコンのバッジの件数が入れた件数と同じことを確かめる
+  - 書き込みが効かずに空のカートのままテストが進まないように、Checkout-Step-One画面を開いた後に、カートアイコンのバッジの件数が入れた件数と同じことを確かめる
     （本画面には商品の行がなく、カートが空でも先へ進めるため）
-- Checkout Step One画面は、URLで直接開く（Cart画面の Checkout ボタンからの遷移は TC-CART-007 で確認済みのため）
+- Checkout-Step-One画面は、URLで直接開く（Cart画面の Checkout ボタンからの遷移は TC-CART-007 で確認済みのため）
 
 入力に使う値（特に記載がない場合）：
 - 名：Taro ／ 姓：Yamada ／ 郵便番号：1000001
@@ -18,7 +18,7 @@ Checkout Step One画面（/checkout-step-one.html）を開いている
 （両版とも同じ13件。下の「両版のテストとの対応」を参照）
 実行するブラウザ：TS版は Chromium・Firefox・WebKit、Python版は Chromium
 
-テストIDの付け方：Checkout は3画面あるため、Step One を「TC-CO1」、Step Two を「TC-CO2」、Complete を「TC-CO3」とする
+テストIDの付け方：Checkout は3画面あるため、Checkout-Step-One画面 を「TC-CO1」、Checkout-Step-Two画面 を「TC-CO2」、Checkout-Complete画面を「TC-CO3」とする
 
 ---
 
@@ -36,7 +36,7 @@ Checkout Step One画面（/checkout-step-one.html）を開いている
 | E-06 | エラー表示 | エラー表示の×ボタンを押すと、エラー表示が消えること | 入力チェック（エラー表示を閉じる） |
 | K-01 | 入力値の保持 | エラー表示後、およびエラー表示を閉じた後も、入力値が保持されること | 入力チェック、入力値の保持 |
 | K-02 | 入力値の保持 | 再読み込みすると、入力値が空に戻ること | 入力値の保持 |
-| T-01 | 画面遷移 | 3項目を入力して Continue を押すと、Step Two画面へ遷移すること | 画面遷移 |
+| T-01 | 画面遷移 | 3項目を入力して Continue を押すと、Checkout-Step-Two画面へ遷移すること | 画面遷移 |
 | T-02 | 画面遷移 | Cancel を押すと、Cart画面へ遷移すること | 画面遷移 |
 | T-03 | 画面遷移 | カートアイコンを押すと、Cart画面へ遷移すること | 画面遷移 |
 | L-01 | カートとの関係 | Cancel で Cart画面へ戻っても、カートの内容とバッジが変わらないこと | カートとの関係 |
@@ -48,7 +48,7 @@ Checkout Step One画面（/checkout-step-one.html）を開いている
 ■ テスト内容：画面が仕様どおりに表示されること
 ■ 前提条件：共通の前提のとおり
 ■ 操作手順：
-  1. Checkout Step One画面の表示内容を確認する
+  1. Checkout-Step-One画面の表示内容を確認する
 ■ 期待結果：
   - 画面タイトル「Checkout: Your Information」が表示される
   - プレースホルダーが「First Name」「Last Name」「Zip/Postal Code」の3つの入力欄が表示される
@@ -117,7 +117,7 @@ Checkout Step One画面（/checkout-step-one.html）を開いている
   3. 姓と郵便番号も入力して、再度「Continue」ボタンを押す
 ■ 期待結果：
   - 手順2の時点で、「Error: Last Name is required」が表示され、画面遷移しない（URLが /checkout-step-one.html のまま）
-  - 手順3の時点で、Checkout Step Two画面（/checkout-step-two.html）へ遷移する
+  - 手順3の時点で、Checkout-Step-Two画面（/checkout-step-two.html）へ遷移する
 ■ 優先度：中
 
 ---
@@ -139,11 +139,11 @@ Checkout Step One画面（/checkout-step-one.html）を開いている
 ---
 
 ## TC-CO1-008
-■ テスト内容：3項目を入力して Continue を押すと、Step Two画面へ遷移すること
+■ テスト内容：3項目を入力して Continue を押すと、Checkout-Step-Two画面へ遷移すること
 ■ 前提条件：共通の前提のとおり
 ■ 操作手順：
   1. 名・姓・郵便番号を入力し、「Continue」ボタンを押す
-■ 期待結果：Checkout Step Two画面（/checkout-step-two.html）へ遷移する
+■ 期待結果：Checkout-Step-Two画面（/checkout-step-two.html）へ遷移する
 ■ 優先度：高
 
 ---
@@ -183,7 +183,7 @@ Checkout Step One画面（/checkout-step-one.html）を開いている
 
 ## TC-CO1-012
 ■ テスト内容：Cancel で Cart画面へ戻っても、カートの内容とバッジが変わらないこと
-■ 前提条件：standard_user でログイン済み。カートに「Sauce Labs Backpack」→「Sauce Labs Bike Light」の順で2件入った状態で、Checkout Step One画面を開いている
+■ 前提条件：standard_user でログイン済み。カートに「Sauce Labs Backpack」→「Sauce Labs Bike Light」の順で2件入った状態で、Checkout-Step-One画面を開いている
 ■ 操作手順：
   1. 名・姓・郵便番号を入力する
   2. 「Cancel」ボタンを押す
@@ -230,12 +230,12 @@ Checkout Step One画面（/checkout-step-one.html）を開いている
 | 項目 | 理由 |
 |---|---|
 | 未入力の組み合わせ8通りのうち、TC-CO1-002〜005 以外の3通り（名＋姓、名＋郵便番号、姓＋郵便番号が未入力） | 優先順は「すべて未入力」と「1項目だけ未入力」の確認で十分に裏付けられ、残りの組み合わせで結果が変わる可能性は低いため（Login画面の「無効×無効」除外と同じ考え方）。実機では8通りすべて確認済み |
-| Step Two からブラウザの「戻る」、Cancel 後の再入場で入力値が消えること | 「本画面を離れると保持されない」ことは再読み込み（TC-CO1-011）で確認する。ブラウザの「戻る」の挙動はブラウザのキャッシュの仕組みに左右されやすく、テストが不安定になるおそれがあるため |
+| Checkout-Step-Two画面 からブラウザの「戻る」、Cancel 後の再入場で入力値が消えること | 「本画面を離れると保持されない」ことは再読み込み（TC-CO1-011）で確認する。ブラウザの「戻る」の挙動はブラウザのキャッシュの仕組みに左右されやすく、テストが不安定になるおそれがあるため |
 | 空白のみの入力、Enter キーで Cancel が動くこと、エラー時に入力済みの欄も赤くなること、カートが空でも進めること | 意図された仕様か不具合かを判断できないため（仕様書の「判断できない挙動」参照） |
 | 入力値の文字種・文字数の確認 | チェック自体が存在しない（仕様書「必須項目」参照） |
 | 特殊ユーザー（problem_user等） | 今後の拡張候補 |
 | ハンバーガーメニュー | Logout機能で扱う |
-| Step Two・Cart画面の中身 | それぞれの画面の仕様で扱う |
+| Checkout-Step-Two画面・Cart画面の中身 | それぞれの画面の仕様で扱う |
 | 見た目の比較（Visual Regression） | 見た目の比較のテストで扱う（visual_testcases.md） |
 | 名だけ入力した途中の状態で Cancel を押すケース | 入力の有無で Cancel の動作は変わらないため、未入力（TC-CO1-009）と全項目入力（TC-CO1-012）の2通りで確認する |
 

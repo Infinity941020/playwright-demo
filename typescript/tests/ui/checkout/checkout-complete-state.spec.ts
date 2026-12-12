@@ -12,7 +12,7 @@ import { expectAddToCartButtonShown } from '../../../utils/uiAssertions/inventor
 import { checkoutData } from '../../../data/checkoutData';
 import { products } from '../../../data/products';
 
-test.describe('Checkout Complete画面から移った後の状態', () => {
+test.describe('Checkout-Complete画面から移った後の状態', () => {
 
   test('TC-CO3-004：Back Home で Products画面へ移っても、カートが空のままであること', async ({ loggedPage }) => {
 

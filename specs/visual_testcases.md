@@ -7,10 +7,10 @@
 - 画面の下の帯の著作権の文（年を含む）は、塗りつぶして撮る（visual_spec.md「撮影の条件」）
 
 前提状態の作り方（両版とも同じ）：
-- Login は、ログインしていない画面のまま、ログイン画面を開いて表示を確かめる部品で開く
+- Login は、ログインしていない画面のまま、Login画面を開いて表示を確かめる部品で開く
 - Login 以外は、ログイン済みの状態を、保存したログイン状態を使うログイン済みの画面の部品で作る
 - カートの中身は、ブラウザの保存領域（localStorage の cart-contents）への直接書き込みで作る（判断の記録 python/decisions.md の「Cart画面テストの前提状態の作り方」）
-- Checkout Step Two・Complete は、Step One から購入者情報（両版共通の shared/data/checkout.json の値）を入力して進む
+- Checkout-Step-Two画面・Checkout-Complete画面は、Checkout-Step-One画面 から購入者情報（両版共通の shared/data/checkout.json の値）を入力して進む
   （既存の UI テストと同じ開き方。直接開くことは判断できない挙動のため）
 - カートに入れる商品は「Sauce Labs Backpack」の1件とする
 
@@ -66,10 +66,10 @@
 ---
 
 ## TC-VIS-004
-■ テスト内容：Checkout Step One画面の見た目が、基準画像と一致すること
+■ テスト内容：Checkout-Step-One画面の見た目が、基準画像と一致すること
 ■ 前提条件：standard_user でログイン済みで、「Sauce Labs Backpack」がカートに入っている
 ■ 操作手順：
-  1. Checkout Step One画面を開く（入力欄は空のまま）
+  1. Checkout-Step-One画面を開く（入力欄は空のまま）
   2. 画面の表示を確認してから、撮影して基準画像と比べる
 ■ 期待結果：違う画素の割合が 1% 以下である（基準画像：checkout-step-one-page.png）
 ■ 優先度：中
@@ -77,23 +77,23 @@
 ---
 
 ## TC-VIS-005
-■ テスト内容：Checkout Step Two画面の見た目が、基準画像と一致すること
+■ テスト内容：Checkout-Step-Two画面の見た目が、基準画像と一致すること
 ■ 前提条件：standard_user でログイン済みで、「Sauce Labs Backpack」がカートに入っている
 ■ 操作手順：
-  1. Checkout Step One画面を開き、購入者情報を入力して Continue を押す
-  2. Checkout Step Two画面の表示を確認してから、撮影して基準画像と比べる
+  1. Checkout-Step-One画面を開き、購入者情報を入力して Continue を押す
+  2. Checkout-Step-Two画面の表示を確認してから、撮影して基準画像と比べる
 ■ 期待結果：違う画素の割合が 1% 以下である（基準画像：checkout-step-two-page.png）
 ■ 優先度：中
 
 ---
 
 ## TC-VIS-006
-■ テスト内容：Checkout Complete画面の見た目が、基準画像と一致すること
+■ テスト内容：Checkout-Complete画面の見た目が、基準画像と一致すること
 ■ 前提条件：standard_user でログイン済みで、「Sauce Labs Backpack」がカートに入っている
 ■ 操作手順：
-  1. Checkout Step One画面を開き、購入者情報を入力して Continue を押す
-  2. Checkout Step Two画面で Finish を押す
-  3. Checkout Complete画面の表示を確認してから、撮影して基準画像と比べる
+  1. Checkout-Step-One画面を開き、購入者情報を入力して Continue を押す
+  2. Checkout-Step-Two画面で Finish を押す
+  3. Checkout-Complete画面の表示を確認してから、撮影して基準画像と比べる
 ■ 期待結果：違う画素の割合が 1% 以下である（基準画像：checkout-complete-page.png）
 ■ 優先度：中
 
@@ -106,15 +106,15 @@
 | TC-VIS-001 | Login | V-01 | 1% | 中 | 個別実装 |
 | TC-VIS-002 | Products | V-01 | 2% | 中 | 個別実装 |
 | TC-VIS-003 | Cart | V-01 | 1% | 中 | 個別実装 |
-| TC-VIS-004 | Checkout Step One | V-01 | 1% | 中 | 個別実装 |
-| TC-VIS-005 | Checkout Step Two | V-01 | 1% | 中 | 個別実装 |
-| TC-VIS-006 | Checkout Complete | V-01 | 1% | 中 | 個別実装 |
+| TC-VIS-004 | Checkout-Step-One | V-01 | 1% | 中 | 個別実装 |
+| TC-VIS-005 | Checkout-Step-Two | V-01 | 1% | 中 | 個別実装 |
+| TC-VIS-006 | Checkout-Complete | V-01 | 1% | 中 | 個別実装 |
 
 実装方針：前提状態の作り方が画面ごとに違うため、両版とも画面ごとに1ファイルとする。
 
 ## ■ 実装時の注意
 
-- Checkout Complete画面の画像は、見出しが表示された時点で読み込みが終わっていない場合がある
+- Checkout-Complete画面の画像は、見出しが表示された時点で読み込みが終わっていない場合がある
   （checkout_complete_spec.md「判断できない挙動」）。撮影前に、ページの中の画像の要素の読み込み完了を待つこと（背景として描く絵は含まない）
 - 入力欄のカーソルの点滅で画像が変わらないよう、撮影時はカーソルを隠すこと
 - 基準画像がない場合、テストは失敗するのが正しい動き（visual_spec.md「基準画像の作り方・作り直し方」）
@@ -124,7 +124,7 @@
 | 項目 | 理由 |
 |---|---|
 | 画面の下の帯の著作権の文（年を含む）の中身、スクロールしないと見えない部分、Chromium 以外、特殊ユーザー | visual_spec.md「本仕様の対象外」参照 |
-| Checkout Step One のエラー表示中の見た目、商品詳細画面 | 今後の拡張候補 |
+| Checkout-Step-One のエラー表示中の見た目、商品詳細画面 | 今後の拡張候補 |
 
 ## ■ 両版のテストとの対応
 

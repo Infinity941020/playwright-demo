@@ -9,7 +9,7 @@ import { messages } from '../../../data/messages';
 // URLの定義の誤りに気付けるように、期待値のパスはURLの定義から作らず直接記述する
 const notLoggedInMessage = messages.login.notLoggedIn.replace('{path}', '/checkout-step-two.html');
 
-test.describe('Checkout Step Two画面の認証', () => {
+test.describe('Checkout-Step-Two画面の認証', () => {
 
   test('TC-CO2-014：未ログインで直接アクセスすると、Login画面へ戻されること', async ({ page }) => {
 

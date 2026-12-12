@@ -1,21 +1,21 @@
-# Checkout Step Two画面 テストケース
+# Checkout-Step-Two画面 テストケース
 
 共通の前提：standard_user でログイン済み。各テストケースの「前提条件」に記載した商品が、
-記載した順にカートに入った状態で、Checkout Step Two画面を開いている
+記載した順にカートに入った状態で、Checkout-Step-Two画面を開いている
 （TC-CO2-014 のみ未ログイン状態が前提）
 
 前提状態の作り方：
 - カートの中身は、ブラウザの保存領域（localStorage の cart-contents）への直接書き込みで作る（判断の記録 python/decisions.md の「Cart画面テストの前提状態の作り方」）
-- Checkout Step Two画面は、Checkout Step One画面をURLで開き、購入者情報（Taro／Yamada／1000001）を入力して Continue を押して開く
-  - 理由：Step One を経由せずに Step Two を直接開けることは、意図された仕様か不具合かを判断できない挙動のため（仕様書「判断できない挙動」参照）。この挙動に依存すると、SauceDemo 側で修正された場合に、全テストの前提が崩れるため
-  - 受け入れるリスク：Step One の不具合で Step Two のテストもまとめて失敗する可能性がある。Step One 自体は TC-CO1 で確認しているため、失敗したときは Step One のテスト結果から原因を切り分ける
-- 前提を作った後に、Checkout Step Two画面が表示されていることを確かめる（Step One を開いた時点で、カートアイコンのバッジの件数が入れた件数と同じことも確かめる）
+- Checkout-Step-Two画面は、Checkout-Step-One画面をURLで開き、購入者情報（Taro／Yamada／1000001）を入力して Continue を押して開く
+  - 理由：Checkout-Step-One画面 を経由せずに Checkout-Step-Two画面 を直接開けることは、意図された仕様か不具合かを判断できない挙動のため（仕様書「判断できない挙動」参照）。この挙動に依存すると、SauceDemo 側で修正された場合に、全テストの前提が崩れるため
+  - 受け入れるリスク：Checkout-Step-One画面 の不具合で Checkout-Step-Two画面 のテストもまとめて失敗する可能性がある。Checkout-Step-One画面 自体は TC-CO1 で確認しているため、失敗したときは Checkout-Step-One画面 のテスト結果から原因を切り分ける
+- 前提を作った後に、Checkout-Step-Two画面が表示されていることを確かめる（Checkout-Step-One画面 を開いた時点で、カートアイコンのバッジの件数が入れた件数と同じことも確かめる）
 
 金額の確認方法：
 - 実機で確認した金額（仕様書「実機で確認した値」）を、固定値の期待値として使う
 - 小計の桁あふれが起きない組み合わせだけを使う（仕様書「判断できない挙動」参照）
 
-テストIDの付け方：Step One を「TC-CO1」、Step Two を「TC-CO2」、Complete を「TC-CO3」とする
+テストIDの付け方：Checkout-Step-One画面 を「TC-CO1」、Checkout-Step-Two画面 を「TC-CO2」、Checkout-Complete画面を「TC-CO3」とする
 
 対応する仕様書：checkout_step_two_spec.md
 対応するテスト：TS版は `typescript/tests/ui/checkout/checkout-step-two-*.spec.ts`、Python版は `python/tests/ui/checkout/test_checkout_step_two_*.py`
@@ -34,7 +34,7 @@
 | V-04 | 表示 | 各行の商品名と価格の組み合わせが、Products画面の表示と一致すること | 表示 |
 | O-01 | 並び順 | カートに追加した順に表示されること | 表示 |
 | M-01 | 金額 | 小計・税・合計が、実機で確認した値どおりに表示されること | 金額の計算 |
-| T-01 | 画面遷移 | Finish を押すと、Complete画面へ遷移すること | 画面遷移 |
+| T-01 | 画面遷移 | Finish を押すと、Checkout-Complete画面へ遷移すること | 画面遷移 |
 | T-02 | 画面遷移 | Cancel を押すと、Products画面へ遷移すること | 画面遷移 |
 | T-03 | 画面遷移 | カートアイコンを押すと、Cart画面へ遷移すること | 画面遷移 |
 | T-04 | 画面遷移 | 商品名を押すと、商品詳細画面へ遷移すること | 画面遷移 |
@@ -49,7 +49,7 @@
 ■ テスト内容：画面が仕様どおりに表示されること
 ■ 前提条件：「Sauce Labs Backpack」→「Sauce Labs Bike Light」の順でカートに入っている
 ■ 操作手順：
-  1. Checkout Step Two画面の表示内容を確認する
+  1. Checkout-Step-Two画面の表示内容を確認する
 ■ 期待結果：
   - 画面タイトル「Checkout: Overview」が表示される
   - 一覧の見出し「QTY」「Description」が表示される
@@ -129,11 +129,11 @@
 ---
 
 ## TC-CO2-007
-■ テスト内容：Finish を押すと、Complete画面へ遷移すること
+■ テスト内容：Finish を押すと、Checkout-Complete画面へ遷移すること
 ■ 前提条件：「Sauce Labs Backpack」がカートに入っている
 ■ 操作手順：
   1. 「Finish」ボタンを押す
-■ 期待結果：Checkout Complete画面（/checkout-complete.html）へ遷移する
+■ 期待結果：Checkout-Complete画面（/checkout-complete.html）へ遷移する
 ■ 優先度：高
 
 ---
@@ -164,7 +164,7 @@
 ■ 操作手順：
   1. 「Sauce Labs Bike Light」の商品名を押す
 ■ 期待結果：商品詳細画面（/inventory-item.html?id=0）へ遷移する
-  （補足：Step Two からの遷移は Bike Light で実機確認済みのため、この商品を使う）
+  （補足：Checkout-Step-Two画面 からの遷移は Bike Light で実機確認済みのため、この商品を使う）
 ■ 優先度：低
 
 ---
@@ -175,9 +175,9 @@
 ■ 操作手順：
   1. 「Finish」ボタンを押す
   2. Products画面をURL（/inventory.html）で開く
-     （補足：Complete画面の操作は Complete画面の仕様で扱うため、ここでは使わない）
+     （補足：Checkout-Complete画面の操作は Checkout-Complete画面の仕様で扱うため、ここでは使わない）
 ■ 期待結果：
-  - 手順1の後、Complete画面が表示され、カートアイコンのバッジが表示されない
+  - 手順1の後、Checkout-Complete画面が表示され、カートアイコンのバッジが表示されない
   - 手順2の後、「Sauce Labs Backpack」と「Sauce Labs Bike Light」のボタンがどちらも「Add to cart」である
 ■ 優先度：高
 
@@ -245,12 +245,12 @@
 
 | 項目 | 理由 |
 |---|---|
-| 小計の桁あふれ、Step One を経由しない表示・購入、カートが空のときの表示・購入、空カートの小計の形式、購入完了後のブラウザの「戻る」、Step One の入力値が表示されないこと | 意図された仕様か不具合かを判断できないため（仕様書「判断できない挙動」参照） |
+| 小計の桁あふれ、Checkout-Step-One画面 を経由しない表示・購入、カートが空のときの表示・購入、空カートの小計の形式、購入完了後のブラウザの「戻る」、Checkout-Step-One画面 の入力値が表示されないこと | 意図された仕様か不具合かを判断できないため（仕様書「判断できない挙動」参照） |
 | 端数処理の方式（四捨五入か切り上げか） | 画面操作で作れる状態では区別できないため。確認する組み合わせの金額は、どちらの方式でも同じ値になる |
 | 仕様書「実機で確認した値」のうち、Fleece Jacket 1件、同じ価格の2件（Bolt T-Shirt ＋ Red T-Shirt） | 1件・2件・全6件の3通りで、税率8%と「合計＝小計＋税」の確認には十分で、他の組み合わせで結果の傾向が変わる可能性は低いため |
 | 特殊ユーザー（problem_user等） | 今後の拡張候補 |
 | ハンバーガーメニュー | Logout機能で扱う |
-| Complete・Products・商品詳細・Cart画面の中身 | それぞれの画面の仕様で扱う |
+| Checkout-Complete画面・Products画面・商品詳細画面・Cart画面の中身 | それぞれの画面の仕様で扱う |
 | 見た目の比較（Visual Regression） | 見た目の比較のテストで扱う（visual_testcases.md） |
 
 ## ■ 両版のテストとの対応

@@ -8,7 +8,7 @@ import {
 } from '../../../utils/uiAssertions/checkoutAssertions';
 import { products } from '../../../data/products';
 
-test.describe('Checkout Step One画面の表示', () => {
+test.describe('Checkout-Step-One画面の表示', () => {
 
   test('TC-CO1-001：画面が仕様どおりに表示されること', async ({ loggedPage }) => {
 

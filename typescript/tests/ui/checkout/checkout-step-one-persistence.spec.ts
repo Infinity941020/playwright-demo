@@ -10,7 +10,7 @@ import { checkoutData } from '../../../data/checkoutData';
 import { messages } from '../../../data/messages';
 import { products } from '../../../data/products';
 
-test.describe('Checkout Step One画面の入力値の保持', () => {
+test.describe('Checkout-Step-One画面の入力値の保持', () => {
 
   test('TC-CO1-007：エラー表示後、入力値が保持され、エラー表示を閉じても保持されること', async ({ loggedPage }) => {
 

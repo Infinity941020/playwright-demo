@@ -11,7 +11,7 @@ Playwright + TypeScript によるECサイト向けE2E自動テストポートフ
 
 ## プロジェクトの強み
 
-- Checkout APIで発生した仕様ドリフト（`id`と`checkoutId`の不一致）を発見・修正した実例など、実運用で起こりうる問題への対応経験
+- CheckoutのAPIで発生した仕様ドリフト（`id`と`checkoutId`の不一致）を発見・修正した実例など、実運用で起こりうる問題への対応経験
 - テストごとに 127.0.0.1 に立てるモックのサーバーで、テスト同士の状態が混ざらない APIテストの実装
 - 業務フロー単位で整理されたテスト構造による高い可読性と保守性
 - UI / API / Mock を分離した責務設計による安定したテスト実行
@@ -123,7 +123,7 @@ npx playwright test tests/ui --reporter=list
 npx playwright test tests/api --reporter=list
 ```
 
-### 特定ファイル実行（例：Checkout Complete画面の表示）
+### 特定ファイル実行（例：Checkout-Complete画面の表示）
 
 ```bash
 npx playwright test tests/ui/checkout/checkout-complete-display.spec.ts --reporter=list
@@ -227,7 +227,7 @@ CIの詳細設定（retry / worker制御 / キャッシュ戦略等）は
 年の初めに一度、小さな違いが積み重なっていないかを確かめます。
 
 1. 撮影用の実行を動かし、ジョブの要約の「コミット済みの画像との比較」を見ます
-2. Cart と Checkout Complete の塗りつぶしの端だけが変わったときは、
+2. Cart と Checkout-Complete の塗りつぶしの端だけが変わったときは、
    その画像に置き換えて、プルリクエストでコミットします。
    コミット済みとの比較を「同じ」に戻し、次の撮り直しで本当の変化だけが出るようにするためです。
    年が変わると、年の数字の幅で文の長さがわずかに変わって塗りつぶしの端がずれるため、

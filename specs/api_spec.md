@@ -43,7 +43,7 @@
 
 ---
 
-## ■ Login API
+## ■ LoginのAPI
 
 | 項目 | 内容 |
 |---|---|
@@ -57,7 +57,7 @@
 
 ---
 
-## ■ User API
+## ■ UserのAPI
 
 | 項目 | 内容 |
 |---|---|
@@ -80,7 +80,7 @@ id が 2 のときの data の値（shared/data/api_mock.json の user.existing_
 
 ---
 
-## ■ Cart API
+## ■ CartのAPI
 
 | 項目 | 内容 |
 |---|---|
@@ -99,7 +99,7 @@ id が 2 のときの data の値（shared/data/api_mock.json の user.existing_
 
 ---
 
-## ■ Checkout API
+## ■ CheckoutのAPI
 
 | 項目 | 内容 |
 |---|---|
@@ -116,7 +116,7 @@ id が 2 のときの data の値（shared/data/api_mock.json の user.existing_
 
 ---
 
-## ■ Logout API
+## ■ LogoutのAPI
 
 | 項目 | 内容 |
 |---|---|

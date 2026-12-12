@@ -7,7 +7,7 @@ import { expectCartItemNamesInOrder } from '../../../utils/uiAssertions/cartAsse
 import { expectOnCartPage } from '../../../utils/uiAssertions/inventoryAssertions';
 import { products } from '../../../data/products';
 
-test.describe('カート画面の並び順', () => {
+test.describe('Cart画面の並び順', () => {
 
   test('TC-CART-003：カートに追加した順に表示されること', async ({ loggedPage }) => {
 

@@ -11,7 +11,7 @@ const EXPECTED_USER = {
   avatar: 'https://reqres.in/img/faces/2-image.jpg',
 };
 
-test.describe('User API', () => {
+test.describe('UserのAPI', () => {
 
   test('TC-API-USER-001：存在するユーザーの情報が返ること', async ({ api }) => {
 

@@ -8,9 +8,9 @@ import {
 import { checkoutData } from '../../../data/checkoutData';
 import { products } from '../../../data/products';
 
-test.describe('Checkout Step One画面からの画面遷移', () => {
+test.describe('Checkout-Step-One画面からの画面遷移', () => {
 
-  test('TC-CO1-008：3項目を入力して Continue を押すと、Step Two画面へ遷移すること', async ({ loggedPage }) => {
+  test('TC-CO1-008：3項目を入力して Continue を押すと、Checkout-Step-Two画面へ遷移すること', async ({ loggedPage }) => {
 
     const checkoutFlow = new CheckoutFlow(loggedPage);
 

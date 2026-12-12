@@ -35,7 +35,7 @@
 | R-02 | 削除 | Remove を押すと、バッジの件数が1減ること | 操作 |
 | R-03 | 削除 | 最後の1件を Remove すると、商品の行とバッジがなくなり、見出しと Checkout ボタンは残ること | 操作 |
 | T-01 | 画面遷移 | Continue Shopping を押すと、Products画面へ遷移すること | 画面遷移 |
-| T-02 | 画面遷移 | Checkout を押すと、Checkout Step One画面へ遷移すること | 画面遷移 |
+| T-02 | 画面遷移 | Checkout を押すと、Checkout-Step-One画面へ遷移すること | 画面遷移 |
 | T-03 | 画面遷移 | 商品名を押すと、商品詳細画面へ遷移すること | 画面遷移 |
 | L-01 | 画面連動 | Cart画面で削除した商品は Products画面で「Add to cart」に戻り、削除していない商品は「Remove」のままであること | Products画面との連動 |
 | P-01 | 状態保持 | 再読み込み後も、カートの内容が保持されること | 状態の保持 |
@@ -124,11 +124,11 @@
 ---
 
 ## TC-CART-007
-■ テスト内容：Checkout を押すと、Checkout Step One画面へ遷移すること
+■ テスト内容：Checkout を押すと、Checkout-Step-One画面へ遷移すること
 ■ 前提条件：「Sauce Labs Backpack」がカートに入っている
 ■ 操作手順：
   1. 「Checkout」ボタンを押す
-■ 期待結果：Checkout Step One画面（/checkout-step-one.html）へ遷移する
+■ 期待結果：Checkout-Step-One画面（/checkout-step-one.html）へ遷移する
 ■ 優先度：高
 
 ---
@@ -160,7 +160,7 @@
 ## TC-CART-010
 ■ テスト内容：再読み込み後も、カートの内容が保持されること
 ■ 前提条件：Products画面で「Sauce Labs Backpack」→「Sauce Labs Bike Light」の順に Add to cart を押し、カートアイコンから Cart画面を開いている
-  （カート画面の表示と、商品の行が2件であることを確かめてから操作する）
+  （Cart画面の表示と、商品の行が2件であることを確かめてから操作する）
 ■ 操作手順：
   1. ページを再読み込みする
 ■ 期待結果：
@@ -208,7 +208,7 @@
 | 存在しない商品IDや同じ商品IDがカートに入った状態 | 画面操作では作れない状態のため対象外 |
 | 特殊ユーザー（problem_user等） | 今後の拡張候補 |
 | ハンバーガーメニュー | Logout機能で扱う |
-| Checkout画面・商品詳細画面の中身 | それぞれの画面の仕様で扱う（商品詳細は今後の拡張候補） |
+| Checkoutの各画面・商品詳細画面の中身 | それぞれの画面の仕様で扱う（商品詳細は今後の拡張候補） |
 | 見た目の比較（Visual Regression） | 見た目の比較のテストで扱う（visual_testcases.md） |
 | 2件続けて削除したときのバッジ件数 | 1件削除でバッジが1減ること（TC-CART-004）と同じ仕組みの繰り返しで、結果が変わる可能性が低いため（Login画面の「無効×無効」除外と同じ考え方） |
 

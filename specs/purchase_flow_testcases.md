@@ -10,7 +10,7 @@
 前提の状態の作り方：
 - ログイン済みで Products画面を開いた状態だけを、ログイン済みの画面を用意する部品で作る
 - カートの中身は、ブラウザの保存領域へ書き込まず、Products画面の Add to cart で入れる
-- Cart画面・Checkout Step One画面・Checkout Step Two画面・Checkout Complete画面は、URL で開かず、前の画面のボタンやアイコンを押して開く
+- Cart画面・Checkout-Step-One画面・Checkout-Step-Two画面・Checkout-Complete画面は、URL で開かず、前の画面のボタンやアイコンを押して開く
 
 対応するテスト：TS版は `typescript/tests/ui/flow/purchase-flow.spec.ts`、Python版は `python/tests/ui/flow/test_purchase_flow.py`
 （両版とも同じ1件。下の「両版のテストとの対応」を参照）
@@ -22,10 +22,10 @@
 
 | 観点ID | 分類 | 観点 | 仕様書の該当箇所 |
 |---|---|---|---|
-| F-01 | つなぎ目 | Products画面で追加した商品が、追加した順のまま、Cart画面と Checkout Step Two画面に引き継がれること | cart_spec.md（並び順）、checkout_step_two_spec.md |
-| F-02 | つなぎ目 | 画面の操作で入れたカートの中身から、Checkout Step Two画面の小計・税・合計が正しく計算されること | checkout_step_two_spec.md（金額の計算） |
-| F-03 | つなぎ目 | 購入者情報の入力と、ボタン・アイコンの操作だけで、Products画面から Checkout Complete画面まで移れること | 各画面の仕様書（画面遷移） |
-| F-04 | つなぎ目 | 購入を完了した直後の Checkout Complete画面で、カートアイコンのバッジが表示されないこと | checkout_complete_spec.md（表示） |
+| F-01 | つなぎ目 | Products画面で追加した商品が、追加した順のまま、Cart画面と Checkout-Step-Two画面に引き継がれること | cart_spec.md（並び順）、checkout_step_two_spec.md |
+| F-02 | つなぎ目 | 画面の操作で入れたカートの中身から、Checkout-Step-Two画面の小計・税・合計が正しく計算されること | checkout_step_two_spec.md（金額の計算） |
+| F-03 | つなぎ目 | 購入者情報の入力と、ボタン・アイコンの操作だけで、Products画面から Checkout-Complete画面まで移れること | 各画面の仕様書（画面遷移） |
+| F-04 | つなぎ目 | 購入を完了した直後の Checkout-Complete画面で、カートアイコンのバッジが表示されないこと | checkout_complete_spec.md（表示） |
 
 ---
 
@@ -42,9 +42,9 @@
      - Cart画面（/cart.html）が表示される
      - 商品の行が3件で、「Sauce Labs Bike Light」「Sauce Labs Backpack」「Sauce Labs Onesie」の順に並んでいる
   3. 「Checkout」ボタンを押す
-     - Checkout Step One画面（/checkout-step-one.html）が表示される
+     - Checkout-Step-One画面（/checkout-step-one.html）が表示される
   4. 購入者情報（First Name「Taro」、Last Name「Yamada」、Zip/Postal Code「1000001」）を入力して「Continue」ボタンを押す
-     - Checkout Step Two画面（/checkout-step-two.html）が表示される
+     - Checkout-Step-Two画面（/checkout-step-two.html）が表示される
      - 商品の行が3件で、「Sauce Labs Bike Light」「Sauce Labs Backpack」「Sauce Labs Onesie」の順に並んでいる
      - 「Item total: $47.97」が表示される
      - 「Tax: $3.84」が表示される
@@ -53,7 +53,7 @@
      Firefox・WebKit で同じ値になることは、TS版のテストの結果で確かめる。
      購入者情報は、両版共通のデータ〈shared/data/checkout.json〉の値）
   5. 「Finish」ボタンを押す
-     - Checkout Complete画面（/checkout-complete.html）が表示される
+     - Checkout-Complete画面（/checkout-complete.html）が表示される
      - カートアイコンのバッジが表示されない
 ■ 優先度：高
 
@@ -69,7 +69,7 @@
 
 - 前提の状態を、ブラウザの保存領域への書き込みや URL での直接表示で作らない。それらで作ると、確かめたいつなぎ目の操作をテストの外で済ませてしまうため
 - 失敗したときに、画面が移らなかったのか、移った先の中身が違うのかを区別できるように、画面が移るたびに、中身より先に、移った先の画面であることを確かめる
-- バッジが表示されないことは、Finish の後に Checkout Complete画面以外のバッジのない画面へ移っても成り立つため、先に Checkout Complete画面であることを確かめる
+- バッジが表示されないことは、Finish の後に Checkout-Complete画面以外のバッジのない画面へ移っても成り立つため、先に Checkout-Complete画面であることを確かめる
 - 期待する金額は、画面の計算と同じ誤りを期待値が持たないように、計算で作らず、画面で確かめた値（上の期待結果と同じ値）をテストに書く
 - 手順1のバッジの件数も、追加する商品を変えたときに、テストケースを直さないまま成功しないように、追加する商品の数から作らず、期待結果と同じ値（3）をテストに書く
 - 固定の時間の待ちは使わない
@@ -80,7 +80,7 @@
 |---|---|
 | 各画面の表示の細かい確認（画面の項目、各行の表示項目、ボタンの文言など） | 画面ごとのテストで確かめているため |
 | 入力の誤り、Cancel・Continue Shopping などの戻る操作、カートからの削除 | 画面ごとのテストで確かめているため。このテストは、購入が完了するまでの1本の道筋だけを確かめる |
-| 商品の数や組み合わせを変えた通しの購入 | 金額の組み合わせは Checkout Step Two のテスト（TC-CO2-004〜006）で確かめており、つなぎ目の確認には1通りで足りるため |
+| 商品の数や組み合わせを変えた通しの購入 | 金額の組み合わせは Checkout-Step-Two のテスト（TC-CO2-004〜006）で確かめており、つなぎ目の確認には1通りで足りるため |
 | 購入後に、ほかの画面へ移ってもカートが空のままであること | TC-CO3-004（Back Home）・TC-CO3-005（カートアイコン）で確かめているため |
 | ログインから Products画面への移り | ログインのテスト（TC-LOGIN-001）で確かめているため。このテストは、ログイン済みの画面を用意する部品で始める |
 | ほかのユーザー（problem_user など） | 不具合を意図して入れたユーザーでは、つなぎ目以外の不具合で失敗し、つなぎ目の不具合と区別できないため。今後の拡張候補 |

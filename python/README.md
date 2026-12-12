@@ -16,23 +16,23 @@ TS版との差異について行った意思決定も記録しており、その
 - Login：8件＋補助テスト1件（[仕様書](../specs/login_spec.md) ／ [テストケース](../specs/login_testcases.md)）
 - Products：14件（[仕様書](../specs/products_spec.md) ／ [テストケース](../specs/products_testcases.md)）
 - Cart：11件（[仕様書](../specs/cart_spec.md) ／ [テストケース](../specs/cart_testcases.md)）
-- Checkout Step One：13件（[仕様書](../specs/checkout_step_one_spec.md) ／ [テストケース](../specs/checkout_step_one_testcases.md)）
-- Checkout Step Two：14件（[仕様書](../specs/checkout_step_two_spec.md) ／ [テストケース](../specs/checkout_step_two_testcases.md)）
-- Checkout Complete：6件（[仕様書](../specs/checkout_complete_spec.md) ／ [テストケース](../specs/checkout_complete_testcases.md)）
+- Checkout-Step-One：13件（[仕様書](../specs/checkout_step_one_spec.md) ／ [テストケース](../specs/checkout_step_one_testcases.md)）
+- Checkout-Step-Two：14件（[仕様書](../specs/checkout_step_two_spec.md) ／ [テストケース](../specs/checkout_step_two_testcases.md)）
+- Checkout-Complete：6件（[仕様書](../specs/checkout_complete_spec.md) ／ [テストケース](../specs/checkout_complete_testcases.md)）
 - Logout：10件（[仕様書](../specs/logout_spec.md) ／ [テストケース](../specs/logout_testcases.md)）
 - 通しの購入（商品の追加から購入完了まで）：1件（[テストケース](../specs/purchase_flow_testcases.md)）
 
 ### APIテスト：18件（[仕様書](../specs/api_spec.md) ／ [テストケース](../specs/api_testcases.md)）
 
-- Login API：2件
-- User API：2件
-- Cart API：6件
-- Checkout API：5件
-- Logout API：3件
+- LoginのAPI：2件
+- UserのAPI：2件
+- CartのAPI：6件
+- CheckoutのAPI：5件
+- LogoutのAPI：3件
 
 ### 見た目の比較テスト：6件（[仕様書](../specs/visual_spec.md) ／ [テストケース](../specs/visual_testcases.md)）
 
-- Login・Products・Cart・Checkout Step One・Checkout Step Two・Checkout Complete：各1件
+- Login・Products・Cart・Checkout-Step-One・Checkout-Step-Two・Checkout-Complete：各1件
 
 ※普段の pytest では実行せず、`pytest tests/visual -m visual` と明示したときだけ実行します。
 
@@ -86,7 +86,7 @@ python/
 │   ├── shared_data.py       # shared/data/ の JSON の読み込み（1か所にまとめる）
 │   ├── users.py             # ログインユーザー情報
 │   ├── products.py          # 商品情報（商品名・価格・商品ID）とソート選択肢
-│   ├── checkout_data.py     # 購入者情報（Checkout画面の入力値）
+│   ├── checkout_data.py     # 購入者情報（Checkout-Step-One画面の入力値）
 │   ├── messages.py          # 画面に表示されるエラー文言
 │   └── api/                 # APIテストで使う値（api_users.py・api_carts.py・api_checkout.py）
 ├── fixtures/
@@ -148,7 +148,7 @@ python/
 - **テストデータの共通化**：ログインユーザー・商品・購入者情報・URL・エラー文言は、リポジトリ直下の shared/data/ の JSON に置き、TS版と共通で使います。data/ と utils/urls.py は JSON を読み込んで今までと同じ名前・同じ形で渡すだけなので、テスト側は変わりません。JSON の場所はファイルの場所から求めるため、実行する場所に左右されません（[論点24](decisions.md#論点24-テストデータの共通化)）
 - **Checkout の Page Object**：ファイルは TS版と1対1で対応する checkout_page.py とし、クラスは画面ごとに分けています（CheckoutStepOnePage／CheckoutStepTwoPage／CheckoutCompletePage）（[論点16](decisions.md#論点16-checkout画面の-page-object-の構成)）
 - **メニューの開閉の判定**：表示の有無ではなく aria-hidden 属性で判定します。URL で開いた直後は、閉じているメニューの項目も「表示されている」と判定されるためです（[論点17](decisions.md#論点17-メニューの開閉の判定方法)）
-- **商品一覧画面の表示確認**：InventoryPage.expect_on_page() の1か所にまとめ、URL の完全一致と data-test で確認します。ログイン成功の確認や logged_page fixture もここを使います（[論点18](decisions.md#論点18-商品一覧画面の表示確認の置き場所)）
+- **Products画面の表示確認**：InventoryPage.expect_on_page() の1か所にまとめ、URL の完全一致と data-test で確認します。ログイン成功の確認や logged_page fixture もここを使います（[論点18](decisions.md#論点18-商品一覧画面の表示確認の置き場所)）
 - **APIテストのモック**：テストごとに 127.0.0.1 の空いているポートでモックサーバーを立ち上げ、状態がテストをまたがないようにしています。返事は TS版のモックと同じにしています（[論点19](decisions.md#論点19-apiテストのモックの方式とファイルの置き場所)）
 - **見た目の比較**：Python 用の Playwright には、TS版で使っている toHaveScreenshot に当たる機能がないため、Pillow で比較の仕組みを自作しています。基準画像は、実行環境による描画の違いを避けるため、CI（Linux）で撮影したものだけを使い、TS版と共通の1組をリポジトリ直下の shared/visual/ に置いています（[論点21](decisions.md#論点21-visual-regression-の方式)）
 
@@ -171,9 +171,9 @@ TS版への横展開（TS版を Python版に揃える作業）で、TS版にも�
 | [論点12](decisions.md#論点12-products画面を独立した画面として扱う) Products画面を独立した画面として扱う | 仕様書・テストケースを独立させ、ソート・画面遷移・未ログイン時も検証 | 反映済み（横展開3） |
 | [論点13](decisions.md#論点13-goto-と-expect_on_xxx-の使い分け) goto() と expect_on_xxx() の使い分け | goto() は移動のみ、表示確認は expect_on_xxx() に統一 | 反映済み（横展開2-3・2-4） |
 | [論点15](decisions.md#論点15-cart画面テストの前提状態の作り方) Cart画面テストの前提状態の作り方 | TC-CART-003・010 と通しの購入のテスト以外は localStorage への直接書き込みで作る | 反映済み（横展開3） |
-| [論点16](decisions.md#論点16-checkout画面の-page-object-の構成) Checkout画面の Page Object の構成 | ファイルは TS版と1対1で対応する checkout_page.py とし、クラスは画面ごとに分ける | 反映済み（横展開2-4） |
+| [論点16](decisions.md#論点16-checkout画面の-page-object-の構成) Checkoutの各画面の Page Object の構成 | ファイルは TS版と1対1で対応する checkout_page.py とし、クラスは画面ごとに分ける | 反映済み（横展開2-4） |
 | [論点17](decisions.md#論点17-メニューの開閉の判定方法) メニューの開閉の判定方法 | 表示の有無ではなく aria-hidden 属性で判定する | 反映済み（横展開2-4） |
-| [論点18](decisions.md#論点18-商品一覧画面の表示確認の置き場所) 商品一覧画面の表示確認の置き場所 | InventoryPage.expect_on_page() の1か所にまとめ、URL は完全一致、要素は data-test で確認する | 反映済み（横展開2-3・2-4） |
+| [論点18](decisions.md#論点18-商品一覧画面の表示確認の置き場所) Products画面の表示確認の置き場所 | InventoryPage.expect_on_page() の1か所にまとめ、URL は完全一致、要素は data-test で確認する | 反映済み（横展開2-3・2-4） |
 | [論点19](decisions.md#論点19-apiテストのモックの方式とファイルの置き場所) APIテストのモックの方式とファイルの置き場所 | 両版とも、テストごとに 127.0.0.1 の空いているポートでモックサーバーを立ち上げる。API専用のファイルは専用のフォルダにまとめる | 反映済み（横展開4-1） |
 | [論点21](decisions.md#論点21-visual-regression-の方式) Visual Regression の方式 | 普段の pytest では実行せず明示したときだけ実行する、固定の待ちを使わない、前提状態は保存したログイン状態とカートの書き込みで作る（比較の仕組みは TS版が標準機能を使うため対象外） | 反映済み（横展開4-2。比較の仕組みは対象外） |
 
