@@ -1,11 +1,12 @@
 """APIのテストが通信する、モックのサーバー。
 
-- ほかのプログラムとポートがぶつからないように、127.0.0.1の空いているポートで立て、別のスレッドで動かす
+- ほかのプログラムとぶつからないように、127.0.0.1の空いているポートで立て、別のスレッドで動かす
 - テスト間で状態が引き継がれないように、テストごとにサーバーおよびハンドラーを新規作成する
 """
 
 import json
 import threading
+from collections.abc import Callable
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 from mocks.handler_types import Handler, MockRequest, MockResponse
@@ -15,6 +16,8 @@ from mocks.handlers.login_handlers import create_login_handlers
 from mocks.handlers.logout_handlers import create_logout_handlers
 from mocks.handlers.user_handlers import create_user_handlers
 from mocks.mock_data import MOCK_DATA
+
+_REQUEST_TIMEOUT_SECONDS = 5
 
 
 class MockServer:
@@ -75,14 +78,15 @@ class MockServer:
         resolve = self._resolve
 
         class _RequestHandler(BaseHTTPRequestHandler):
-            def do_GET(self) -> None:
-                self._handle()
+            # 本文が届かないリクエストで待ち続けて、サーバーを止められなくならないように、
+            # 1つのリクエストを読む時間に上限を付ける。上限を過ぎたら、そのリクエストをあきらめる
+            timeout = _REQUEST_TIMEOUT_SECONDS
 
-            def do_POST(self) -> None:
-                self._handle()
-
-            def do_DELETE(self) -> None:
-                self._handle()
+            # 登録されていないメソッドにも「404」を返すため、メソッドの種類によらず、すべてのリクエストを同じ処理に渡す
+            def __getattr__(self, name: str) -> Callable[[], None]:
+                if name.startswith("do_"):
+                    return self._handle
+                raise AttributeError(name)
 
             def _handle(self) -> None:
                 length = int(self.headers.get("Content-Length") or 0)
@@ -98,7 +102,9 @@ class MockServer:
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(payload)))
                 self.end_headers()
-                self.wfile.write(payload)
+                # HEADのリクエストへの返事には本文を付けない決まりのため、本文は書き出さない
+                if self.command != "HEAD":
+                    self.wfile.write(payload)
 
             def log_message(self, format: str, *args: object) -> None:
                 # テストの結果の表示が読みにくくならないように、アクセスログを出力しない
