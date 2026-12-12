@@ -20,6 +20,7 @@ export class InventoryPage {
   private readonly itemImageLinks: Locator;
   private readonly itemAddToCartButton: Locator;
   private readonly itemRemoveButton: Locator;
+  private readonly itemButton: Locator;
   private readonly sortSelect: Locator;
   private readonly activeSortOption: Locator;
 
@@ -41,6 +42,11 @@ export class InventoryPage {
     // 文言で、追加済みかどうかも区別できる
     this.itemAddToCartButton = page.getByRole('button', { name: 'Add to cart', exact: true });
     this.itemRemoveButton = page.getByRole('button', { name: 'Remove', exact: true });
+
+    // 文言の確認では、カードの中のbutton要素を、表示名を指定せずに探す。
+    // 商品名と画像のリンクにもrole属性の「button」が付くため、要素の種類で限定する。
+    // 2つ以上あると1つに決まらずに確認が失敗するため、Add to cartとRemoveの両方が表示される不具合も検出できる
+    this.itemButton = page.locator('button');
 
     this.sortSelect = page.locator('[data-test="product-sort-container"]');
     this.activeSortOption = page.locator('[data-test="active-option"]');
@@ -98,7 +104,7 @@ export class InventoryPage {
   // すべての商品に、画像・商品名・説明・価格・Add to cartボタンが表示されていることを確認する
   async expectAllProductElementsVisible() {
 
-    // 商品がまだ表示されていないと、何も確認せずに終わってしまうため、最初の商品の表示を待機する
+    // 描画前に確認を終えないように、最初の商品の表示を待機する
     await expect(this.inventoryItems.first()).toBeVisible();
 
     for (const item of await this.inventoryItems.all()) {
@@ -107,7 +113,8 @@ export class InventoryPage {
       await expect(item.locator(this.itemNames)).toBeVisible();
       await expect(item.locator(this.itemDescriptions)).toBeVisible();
       await expect(item.locator(this.itemPrices)).toBeVisible();
-      await expect(item.locator(this.itemAddToCartButton)).toBeVisible();
+      await expect(item.locator(this.itemButton)).toBeVisible();
+      await expect(item.locator(this.itemButton)).toHaveText('Add to cart');
     }
   }
 
@@ -130,11 +137,13 @@ export class InventoryPage {
   }
 
   async expectAddToCartButton(productName: string) {
-    await expect(this.item(productName).locator(this.itemAddToCartButton)).toBeVisible();
+    await expect(this.item(productName).locator(this.itemButton)).toBeVisible();
+    await expect(this.item(productName).locator(this.itemButton)).toHaveText('Add to cart');
   }
 
   async expectRemoveButton(productName: string) {
-    await expect(this.item(productName).locator(this.itemRemoveButton)).toBeVisible();
+    await expect(this.item(productName).locator(this.itemButton)).toBeVisible();
+    await expect(this.item(productName).locator(this.itemButton)).toHaveText('Remove');
   }
 
   // 商品詳細画面へ移ったことを確認する。画面の中身は確認しない

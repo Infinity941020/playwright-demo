@@ -65,7 +65,7 @@ export class CheckoutStepOnePage {
   }
 
   // Checkout-Step-One画面が表示されていることを確認する。
-  // 画面の描画を待つため、この画面にしかないContinueボタンが表示されていることも確認する
+  // 描画の完了を待機するため、この画面にしかないContinueボタンの表示も確認する
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.checkoutStepOne);
@@ -180,7 +180,7 @@ export class CheckoutStepTwoPage {
   }
 
   // Checkout-Step-Two画面が表示されていることを確認する。
-  // 画面の描画を待つため、この画面にしかないFinishボタンが表示されていることも確認する
+  // 描画の完了を待機するため、この画面にしかないFinishボタンの表示も確認する
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.checkoutStepTwo);
@@ -212,7 +212,7 @@ export class CheckoutStepTwoPage {
   // すべての行に、数量（1）・商品名・説明・価格が表示されていることを確認する
   async expectAllItemElementsVisible() {
 
-    // 行がまだ表示されていないと、何も確認せずに終わってしまうため、最初の行の表示を待機する
+    // 描画前に確認を終えないように、最初の行の表示を待機する
     await expect(this.items.first()).toBeVisible();
 
     for (const item of await this.items.all()) {
@@ -278,7 +278,7 @@ export class CheckoutCompletePage {
   }
 
   // Checkout-Complete画面が表示されていることを確認する。
-  // 画面の描画を待つため、この画面にしかないBack Homeボタンが表示されていることも確認する
+  // 描画の完了を待機するため、この画面にしかないBack Homeボタンの表示も確認する
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.complete);

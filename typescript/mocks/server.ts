@@ -9,7 +9,7 @@ import { createCheckoutHandlers } from './handlers/checkoutHandlers';
 import { createLogoutHandlers } from './handlers/logoutHandlers';
 
 // APIのテストが通信する、モックのサーバー。
-// - 並列に動くテストどうしでポートがぶつからないように、127.0.0.1の空いているポートで立てる
+// - 並列に動くテストどうしで競合しないように、127.0.0.1の空いているポートで立てる
 // - テスト間で状態が引き継がれないように、テストごとにサーバーおよびハンドラーを新規作成する
 export class MockServer {
 
@@ -92,7 +92,7 @@ export class MockServer {
     }
   }
 
-  // 接続が残っていると停止が終わらないため、残っている接続も閉じてから停止を待つ
+  // 接続が残っていると停止が完了しないため、すべて閉じてから待機する
   async stop(): Promise<void> {
 
     const server = this.server;

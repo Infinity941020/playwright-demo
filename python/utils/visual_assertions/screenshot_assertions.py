@@ -16,6 +16,7 @@ from pathlib import Path
 from PIL import Image
 from playwright.sync_api import Page
 
+from utils.timeouts import EXPECT_TIMEOUT_MS
 from utils.visual_assertions.image_comparison import compare_images
 
 _PYTHON_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -29,6 +30,9 @@ _VIEWPORT = {"width": 1280, "height": 720}
 # 年はブラウザの時計で決まり、年が変わると画像が変わるため、塗りつぶす。年だけの要素はないため、文の全体を隠す
 _FOOTER_COPY_SELECTOR = '[data-test="footer-copy"]'
 _MASK_COLOR = "#FF00FF"
+
+# 画像の読み込みが完了しない場合に、失敗として終了するように、上限をほかの確認と同じ待機時間にする
+_IMAGE_LOAD_TIMEOUT_MS = EXPECT_TIMEOUT_MS
 
 _update_snapshots = False
 
@@ -96,7 +100,10 @@ def _take_screenshot(page: Page) -> Image.Image:
         )
 
     page.evaluate("async () => { await document.fonts.ready; }")
-    page.wait_for_function("() => Array.from(document.images).every((image) => image.complete)")
+    page.wait_for_function(
+        "() => Array.from(document.images).every((image) => image.complete)",
+        timeout=_IMAGE_LOAD_TIMEOUT_MS,
+    )
 
     screenshot = page.screenshot(
         animations="disabled",

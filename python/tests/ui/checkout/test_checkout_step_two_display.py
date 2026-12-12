@@ -3,7 +3,7 @@
 from playwright.sync_api import Page
 
 from data.checkout_data import CHECKOUT_DATA
-from data.products import PRODUCTS
+from data.products import PRODUCTS, PRODUCTS_IN_DISPLAY_ORDER
 from flows.checkout_flow import CheckoutFlow
 from utils.ui_assertions.checkout_assertions import (
     expect_badge_count,
@@ -28,7 +28,7 @@ class TestCheckoutStepTwoDisplay:
     def test_all_products_displayed_as_spec(self, logged_page: Page) -> None:
         """TC-CO2-002: 全商品をカートに入れたとき、全商品が仕様どおりに表示されること。"""
         checkout_flow = CheckoutFlow(logged_page)
-        all_products = list(PRODUCTS.values())
+        all_products = PRODUCTS_IN_DISPLAY_ORDER
 
         checkout_flow.open_step_two_with(all_products, CHECKOUT_DATA)
 

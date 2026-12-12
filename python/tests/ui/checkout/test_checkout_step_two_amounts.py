@@ -7,7 +7,7 @@ import pytest
 from playwright.sync_api import Page
 
 from data.checkout_data import CHECKOUT_DATA
-from data.products import PRODUCTS
+from data.products import PRODUCTS, PRODUCTS_IN_DISPLAY_ORDER
 from flows.checkout_flow import CheckoutFlow
 from utils.ui_assertions.checkout_assertions import expect_step_two_amounts
 
@@ -26,7 +26,7 @@ class TestCheckoutStepTwoAmounts:
                 "Tax: $3.20",
                 "Total: $43.18",
             ),
-            (list(PRODUCTS.values()), "Item total: $129.94", "Tax: $10.40", "Total: $140.34"),
+            (PRODUCTS_IN_DISPLAY_ORDER, "Item total: $129.94", "Tax: $10.40", "Total: $140.34"),
         ],
         ids=["TC-CO2-004", "TC-CO2-005", "TC-CO2-006"],
     )

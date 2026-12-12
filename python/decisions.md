@@ -76,6 +76,12 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
 - 追記（2026-11-19）: 横展開3-0 で、setup をやめて worker ごとに作る形に変えた（論点27）。
   ログイン状態は playwright/.auth/standard_user-〈ブラウザ名〉-〈parallelIndex〉.json に保存し、作ってから8分を過ぎたら作り直す。
   loggedPage の形（storageState の設定を差し替え、Playwright が作る page を使う）は変えていない。
+- 追記（2026-12-12）：Python版のログイン状態の作成
+  （fixtures/login_fixture.py の standard_user_storage_state）を try … finally で囲み、
+  ログインや Products画面の確認に失敗しても、一時的な閲覧環境を閉じるようにした。
+  TS版（fixtures/loginFixture.ts）と同じ作りにした。
+  理由：失敗したときに、ログインに使った閲覧環境が閉じられずに残らないようにするため。
+  影響範囲：python/fixtures/login_fixture.py
 
 ## 論点2: ロケータのキャッシュ有無が不統一
 
@@ -95,6 +101,21 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   （当初は「あり（TS版は都度生成派が多数のため、統一する場合は InventoryPage / CartPage /
   CheckoutPage / HeaderComponent の書き換えが必要）」としていた）
 - 決定日: 2026-07-30（初回）／2026-10-07（更新）
+- 追記（2026-12-12）：Products画面と Cart画面の、ボタンの文言の確認を、
+  商品のカード（Cart画面は行）の中のボタンを、文言を指定せずに1つとして探し、
+  表示されていることと、文言が期待どおりであることを確認する形にした（両版）。
+  対象：
+  ・Products画面の Add to cart・Remove の確認
+    （expect_add_to_cart_button・expect_remove_button、expectAddToCartButton・expectRemoveButton）
+  ・Products画面のすべての商品の表示の確認（expect_all_product_elements_visible・expectAllProductElementsVisible）
+  ・Cart画面のすべての行の表示の確認（expect_all_item_elements_visible・expectAllItemElementsVisible）
+  ボタンを押す操作は、今までどおり文言で探す。
+  理由：カードの中にボタンが2つあると、1つに決まらずに確認が失敗するため、
+  Add to cart と Remove が両方表示される不具合も見つけられる。
+  ボタンの data-test属性には商品ごとに違う名前が入るため、data-test属性ではなく、button要素として探す。
+  商品名と画像のリンクにもボタンの役割が付くため、ボタンの役割では探さない。
+  影響範囲：python/pages/inventory_page.py、python/pages/cart_page.py、
+  typescript/pages/InventoryPage.ts、typescript/pages/CartPage.ts
 
 ## 論点3: コンストラクタスタイルの不統一（TS特有）
 
@@ -286,6 +307,21 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   両版の確かめ方には、細かい違いが残る。Python の == は True と 1、4.0 と 4 を同じとみなす。
   TS の整数の確かめ（Number.isInteger）は 4.0 を通す（JSON の 4.0 は、読み込んだ時点で 4 になるため）。Python版の整数の確かめは 4.0 を通さない。
   上の理由の「APIテストの全件で値まで確かめる」は、正しくは「期待結果にある項目を値で確かめる」である（両版とも、id・checkoutId は整数であることだけを見る）。
+- 追記（2026-12-12）：Python版の API の確認に、値を比べる部品
+  （utils/api_assertions/common_assertions.py の expect_same_value）を作り、
+  確認の部品の、返事の本文の値の == の比べを置き換えた。
+  真偽値と数は別の値として比べる（「True」と「1」は違う値）。「4.0」と「4」は同じ値とする。
+  辞書と一覧は、中身を同じ決まりで比べる。
+  上の 2026-11-26 の追記の「Python の == は True と 1、4.0 と 4 を同じとみなす」のうち、
+  True と 1 は、これで見分けるようになった。
+  理由：JSON では真偽値と数は別の型だが、Python の == では同じと判定されるため。
+  「4.0」と「4」は、TS版でも同じ値として扱われる（JSON の 4.0 は、読み込んだ時点で 4 になる）ため、
+  同じ値とし、TS版と同じ厳しさにした。
+  整数であることの確認（Cart の id・Checkout の checkoutId）は、両版で違いが残る（論点19 の 2026-12-12 の追記を参照）。
+  置き換えていないもの：状態コードの比べ（expect_status）と、Cart の一覧の行の数の比べ。
+  どちらも返事の本文の値ではなく、整数どうしの比べのため。
+  影響範囲：python/utils/api_assertions/（common_assertions.py・cart_assertions.py・checkout_assertions.py・
+  login_assertions.py・logout_assertions.py・user_assertions.py）
 
 ## 論点10: utils/urls.ts の参照が徹底されていない
 
@@ -712,6 +748,27 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   ・本文なしで送ることを、両版で自動で確かめる仕組み（今は呼び出しの部品の作りに任せていて、手元で一度確かめただけ）。CI・ツールを整える作業で検討する
 - 追記（2026-11-28）: 上の 2026-11-26 の追記の「Python版のテストと確認の部品の説明の言い方（「id が数値」など）を、TS版とそろえる」は、
   Python版の説明文の全面的な書き直し（#34）で片付いた（「id が整数」などの言い方にそろえた）。
+- 追記（2026-12-12）：Python版のモックのサーバーで、1回の読み書きの待機時間に上限（5秒）を設定した。
+  上限を超えたら、そのリクエストを中止して接続を切断する。Python の標準の部品にある、接続の時間切れの設定を使う。
+  上の 2026-11-25 の追記の「本文の長さより短い本文を受け取ると待ち続け、停止が終わらなくなるおそれ」は、
+  本文がまったく届かない場合は、これで片付いた（少しずつ届き続ける場合の合計の時間には、上限を付けていない）。
+  理由：本文が届かないリクエストがあっても、サーバーを停止できるようにするため。
+  影響範囲：python/mocks/server.py
+- 追記（2026-12-12）：上の 2026-11-25 と 2026-11-26 の追記で「後で直す」としていた2つを直した。
+  ・Python版のモックも、登録されていないメソッド（PUT など）に「404」を返すようにした（2026-11-25 の決定のとおり）
+  ・削除のテスト（TC-API-CART-006）の準備で、1行目を追加できたことを確認してから id を取り出すようにした（両版）
+  影響範囲：python/mocks/server.py、python/tests/api/test_cart_api.py、typescript/tests/api/cart-api.spec.ts
+- 追記（2026-12-12）：このときの直しで、両版の作りの違いとして残したものと、その理由。
+  ・モックのサーバーの説明の理由：TS版はテストを並列に動かすため「並列に動くテストどうしで」、
+    Python版は並列に動かさないため「ほかのプログラムと」とした
+  ・画像の待機上限の説明：TS版にだけ「テストのタイムアウトより先に」がある。Python版にはテストごとの制限時間がないため
+  ・Checkout-Complete画面の確認の名前：Flow のメソッドは両版とも「〜CompletePage」
+    （expectOnCompletePage・expect_on_complete_page）、テストから呼ぶ確認の部品は両版とも「〜CheckoutCompletePage」
+    （expectOnCheckoutCompletePage・expect_on_checkout_complete_page）
+  ・id などが整数であることの確認：TS版は「4.0」を整数として通し、Python版は通さない
+    （JavaScript では「4.0」と「4」が同じ数のため）。今回はそろえていない
+  ・決まった名前以外のメソッド（例：FOO）への返事：TS版は HTTP の部品が「400」で断り、Python版は「404」を返す。
+    テストでは使わないため、そろえていない
 
 ## 論点20: CI の構成
 
@@ -864,6 +921,12 @@ TS版に不統一・不備がある箇所についてPython版で「既存踏襲
   python/utils/timeouts.py（新規）、python/conftest.py。
   次のファイルは、説明文だけを変えた：python/utils/visual_assertions/image_comparison.py、
   .github/scripts/compare_visual_baselines.py
+- 追記（2026-12-12）：Python版の画像読み込みの待機上限を、確認の待機時間
+  （utils/timeouts.py の EXPECT_TIMEOUT_MS。5秒）にした。
+  上の 2026-12-07 の追記の「そろえるかは別に決める」は、TS版と同じ値にすることに決めた。
+  確認の待機時間を変えると、一緒に変わる。
+  理由：ほかの確認と同じ時間とし、画像の読み込みが終わらないときに、画像読み込みの失敗として止めるため。
+  影響範囲：python/utils/visual_assertions/screenshot_assertions.py
 
 ## 論点22: CI の OS を固定する
 

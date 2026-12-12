@@ -59,7 +59,7 @@ def expect_step_two_amounts(checkout_flow: CheckoutFlow, item_total: str, tax: s
 
 
 def expect_on_checkout_complete_page(checkout_flow: CheckoutFlow) -> None:
-    checkout_flow.expect_on_checkout_complete_page()
+    checkout_flow.expect_on_complete_page()
 
 
 def expect_checkout_complete_page_layout(checkout_flow: CheckoutFlow) -> None:

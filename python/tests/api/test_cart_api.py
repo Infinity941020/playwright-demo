@@ -67,7 +67,10 @@ class TestCartApi:
         """TC-API-CART-006: 削除すると、一覧からその行がなくなること。"""
         first_item, second_item = API_CARTS["delete_items"]
 
-        first_id = execute_add_cart_api(api_request_context, first_item).json()["id"]
+        first_add_response = execute_add_cart_api(api_request_context, first_item)
+        # 削除対象のidを取得できないまま進まないように、先に1行目の追加の成功を確認する
+        expect_add_cart_success(first_add_response, first_item["productId"], first_item["quantity"])
+        first_id = first_add_response.json()["id"]
         execute_add_cart_api(api_request_context, second_item)
         delete_response = execute_delete_cart_api(api_request_context, first_id)
         list_response = execute_get_cart_api(api_request_context)

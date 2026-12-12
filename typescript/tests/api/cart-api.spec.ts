@@ -73,7 +73,12 @@ test.describe('Cart API', () => {
 
     const [firstItem, secondItem] = apiCarts.deleteItems;
 
-    const firstId = (await (await api.cart.add(firstItem)).json()).id;
+    const firstAddResponse = await api.cart.add(firstItem);
+
+    // 削除対象のidを取得できないまま進まないように、先に1行目の追加の成功を確認する
+    await expectAddCartSuccess(firstAddResponse, firstItem.productId, firstItem.quantity);
+
+    const firstId = (await firstAddResponse.json()).id;
     await api.cart.add(secondItem);
 
     const deleteResponse = await api.cart.delete(firstId);

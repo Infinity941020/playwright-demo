@@ -42,6 +42,12 @@ class InventoryPage:
     def _remove_button(self, product_name: str) -> Locator:
         return self._item(product_name).get_by_role("button", name="Remove", exact=True)
 
+    # 文言の確認では、カードの中のbutton要素を、表示名を指定せずに探す。
+    # 商品名と画像のリンクにもrole属性の「button」が付くため、要素の種類で限定する。
+    # 2つ以上あると1つに決まらずに確認が失敗するため、Add to cartとRemoveの両方が表示される不具合も検出できる
+    def _item_button(self, product_name: str) -> Locator:
+        return self._item(product_name).locator("button")
+
     def goto(self) -> None:
         self.page.goto(URLS["inventory"])
 
@@ -77,14 +83,15 @@ class InventoryPage:
 
     def expect_all_product_elements_visible(self) -> None:
         """すべての商品に、画像・商品名・説明・価格・Add to cartボタンが表示されていることを確認する。"""
-        # 商品がまだ表示されていないと、何も確認せずに終わってしまうため、最初の商品の表示を待機する
+        # 描画前に確認を終えないように、最初の商品の表示を待機する
         expect(self.inventory_items.first).to_be_visible()
         for item in self.inventory_items.all():
             expect(item.locator('img[data-test$="-img"]')).to_be_visible()
             expect(item.locator('[data-test="inventory-item-name"]')).to_be_visible()
             expect(item.locator('[data-test="inventory-item-desc"]')).to_be_visible()
             expect(item.locator('[data-test="inventory-item-price"]')).to_be_visible()
-            expect(item.get_by_role("button", name="Add to cart", exact=True)).to_be_visible()
+            expect(item.locator("button")).to_be_visible()
+            expect(item.locator("button")).to_have_text("Add to cart")
 
     def expect_product_price(self, product_name: str, price: str) -> None:
         expect(self._item(product_name).locator('[data-test="inventory-item-price"]')).to_have_text(price)
@@ -101,10 +108,12 @@ class InventoryPage:
         expect(self.active_sort_option).to_have_text(option_label)
 
     def expect_add_to_cart_button(self, product_name: str) -> None:
-        expect(self._add_to_cart_button(product_name)).to_be_visible()
+        expect(self._item_button(product_name)).to_be_visible()
+        expect(self._item_button(product_name)).to_have_text("Add to cart")
 
     def expect_remove_button(self, product_name: str) -> None:
-        expect(self._remove_button(product_name)).to_be_visible()
+        expect(self._item_button(product_name)).to_be_visible()
+        expect(self._item_button(product_name)).to_have_text("Remove")
 
     def expect_on_product_detail_page(self, product_id: int) -> None:
         """商品詳細画面へ移ったことを確認する。画面の中身は確認しない。"""

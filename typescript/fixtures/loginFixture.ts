@@ -35,7 +35,7 @@ async function ensureFreshStorageState(browser: Browser, fileName: string) {
     }
   }
 
-  // テストで使う閲覧環境とは切り離した、ログインしていない一時的な閲覧環境でログインし、保存したら閉じる
+  // テスト用とは別の一時的な閲覧環境を新規作成してログインし、成否によらず最後に閉じる
   const context = await browser.newContext({ storageState: undefined });
 
   try {
@@ -44,7 +44,7 @@ async function ensureFreshStorageState(browser: Browser, fileName: string) {
 
     await new LoginFlow(page).login(users.standard.username, users.standard.password);
 
-    // ログインに失敗した状態を保存しないように、保存の前にProducts画面が表示されていることを確認する
+    // ログインに失敗した状態を保存しないように、事前にProducts画面が表示されていることを確認する
     await new InventoryFlow(page).expectOnInventoryPage();
 
     await context.storageState({ path: fileName });

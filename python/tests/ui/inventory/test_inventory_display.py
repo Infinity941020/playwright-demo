@@ -2,7 +2,7 @@
 
 from playwright.sync_api import Page
 
-from data.products import PRODUCTS
+from data.products import PRODUCTS_IN_DISPLAY_ORDER
 from flows.inventory_flow import InventoryFlow
 from utils.ui_assertions.inventory_assertions import expect_products_displayed
 
@@ -14,4 +14,4 @@ class TestInventoryDisplay:
         """TC-PROD-001: 商品一覧が仕様どおりに表示されること。"""
         inventory_flow = InventoryFlow(logged_page)
 
-        expect_products_displayed(inventory_flow, list(PRODUCTS.values()))
+        expect_products_displayed(inventory_flow, PRODUCTS_IN_DISPLAY_ORDER)

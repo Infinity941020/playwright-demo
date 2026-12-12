@@ -31,8 +31,9 @@ export const products: {
   redTShirt: shared.red_t_shirt,
 };
 
-// Products画面の初期表示の順に並べた商品の一覧。初期表示の順はName (A to Z)である。
-// 表示順確認時は、上の商品定義の並びではなく、この一覧を使用する。
+// Products画面の初期表示の順に並べた商品の一覧。並べ替えの初期値は「Name (A to Z)」である。
+// 商品を定義した順は、Products画面の初期表示と一致するとは限らないため、
+// 並び順の確認と、全件を使うテストでは、この一覧を使用する。
 export const productsInDisplayOrder: readonly Product[] = [
   products.backpack,
   products.bikeLight,
