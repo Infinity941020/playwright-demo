@@ -104,7 +104,7 @@ export class InventoryPage {
   // すべての商品に、画像・商品名・説明・価格・Add to cartボタンが表示されていることを確認する
   async expectAllProductElementsVisible() {
 
-    // 商品の描画前に確認を終えないように、最初の商品の表示を待機する
+    // 描画前に確認を終えないように、最初の商品の表示を待機する
     await expect(this.inventoryItems.first()).toBeVisible();
 
     for (const item of await this.inventoryItems.all()) {

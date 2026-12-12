@@ -116,7 +116,7 @@ export class CartPage {
   // すべての行に、数量（1）・商品名・説明・価格・Removeボタンが表示されていることを確認する
   async expectAllItemElementsVisible() {
 
-    // 行の描画前に確認を終えないように、最初の行の表示を待機する
+    // 描画前に確認を終えないように、最初の行の表示を待機する
     await expect(this.cartItems.first()).toBeVisible();
 
     for (const item of await this.cartItems.all()) {

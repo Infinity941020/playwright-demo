@@ -88,7 +88,7 @@ class CartPage:
 
     def expect_all_item_elements_visible(self) -> None:
         """すべての行に、数量（1）・商品名・説明・価格・Removeボタンが表示されていることを確認する。"""
-        # 行の描画前に確認を終えないように、最初の行の表示を待機する
+        # 描画前に確認を終えないように、最初の行の表示を待機する
         expect(self.cart_items.first).to_be_visible()
         for item in self.cart_items.all():
             expect(item.locator('[data-test="item-quantity"]')).to_have_text("1")

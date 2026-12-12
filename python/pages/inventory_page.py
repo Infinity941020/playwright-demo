@@ -83,7 +83,7 @@ class InventoryPage:
 
     def expect_all_product_elements_visible(self) -> None:
         """すべての商品に、画像・商品名・説明・価格・Add to cartボタンが表示されていることを確認する。"""
-        # 商品の描画前に確認を終えないように、最初の商品の表示を待機する
+        # 描画前に確認を終えないように、最初の商品の表示を待機する
         expect(self.inventory_items.first).to_be_visible()
         for item in self.inventory_items.all():
             expect(item.locator('img[data-test$="-img"]')).to_be_visible()

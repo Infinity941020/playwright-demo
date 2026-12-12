@@ -32,7 +32,8 @@ export const products: {
 };
 
 // Products画面の初期表示の順に並べた商品の一覧。並べ替えの初期値は「Name (A to Z)」である。
-// 商品定義の順序は画面と一致するとは限らないため、表示順の確認と、全商品を使うテストでは、この一覧を使用する。
+// 商品を定義した順は、Products画面の初期表示と一致するとは限らないため、
+// 並び順の確認と、全件を使うテストでは、この一覧を使用する。
 export const productsInDisplayOrder: readonly Product[] = [
   products.backpack,
   products.bikeLight,

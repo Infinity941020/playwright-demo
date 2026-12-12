@@ -92,7 +92,7 @@ export class MockServer {
     }
   }
 
-  // 残った接続があると停止が完了しないため、すべての接続を閉じてから待機する
+  // 接続が残っていると停止が完了しないため、すべて閉じてから待機する
   async stop(): Promise<void> {
 
     const server = this.server;
