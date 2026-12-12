@@ -9,8 +9,7 @@
 前提状態の作り方（両版とも同じ）：
 - Login画面は、保存したログイン状態を使わずに開き、表示を確認してから撮る
 - Login画面以外は、保存したログイン状態でProducts画面を開く部品から始める
-- Cart画面・Checkout-Step-One画面は、カートの中身を書き込んでから、URLで直接開く
-- カートの中身は、ブラウザの保存領域（localStorage の cart-contents）への直接書き込みで作る（[大事な判断の要約の5](../design/decisions.md#5-前提は保存領域やurlで作り通しのテストを1件置く)）
+- カートの中身は、ブラウザの保存領域（localStorage の cart-contents）への直接書き込みで作り、Cart画面・Checkout-Step-One画面は、その後にURLで開く（[大事な判断の要約の5](../design/decisions.md#5-前提は保存領域やurlで作り通しのテストを1件置く)）
 - Checkout-Step-Two画面・Checkout-Complete画面は、Checkout-Step-One画面から購入者情報（両版共通の shared/data/checkout.json の値）を入力して進む
   （既存の UI テストと同じ開き方。直接開くことは判断できない挙動のため）
 - カートに入れる商品は「Sauce Labs Backpack」の1件とする

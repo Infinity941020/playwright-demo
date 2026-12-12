@@ -150,7 +150,7 @@
   次の画面へ移る操作も含め、利用者の操作の単位で、Page Objectの呼び出しと結果の確認をまとめる。
   Fixtureは、ログインした状態とAPIのモックのサーバーを用意する。
 - 理由：画面が変わったときに直す所を、Page Objectに限るため。
-  テストを業務の流れの言葉で書き、テストケースと対応づけて読めるようにするため。
+  テストを利用者の操作の言葉で書き、テストケースと対応づけて読めるようにするため。
 - 関係するフォルダ：[typescript/flows/](../typescript/flows/)・[python/flows/](../python/flows/)、
   [typescript/pages/](../typescript/pages/)・[python/pages/](../python/pages/)、
   [typescript/utils/uiAssertions/](../typescript/utils/uiAssertions/)・[python/utils/ui_assertions/](../python/utils/ui_assertions/)、
