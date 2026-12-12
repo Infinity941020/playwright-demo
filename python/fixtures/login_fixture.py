@@ -25,17 +25,19 @@ def standard_user_storage_state(browser: Browser) -> Iterator[Path]:
 
     # テストで使う閲覧環境とは切り離した、ログインしていない一時的な閲覧環境でログインし、保存したら閉じる
     context = browser.new_context()
-    page = context.new_page()
+    try:
+        page = context.new_page()
 
-    login_page = LoginPage(page)
-    login_page.goto()
-    login_page.expect_on_login_page()
-    login_page.login(USERS["standard"]["username"], USERS["standard"]["password"])
-    # ログインに失敗した状態を保存しないように、保存の前にProducts画面が表示されていることを確認する
-    InventoryPage(page).expect_on_page()
+        login_page = LoginPage(page)
+        login_page.goto()
+        login_page.expect_on_login_page()
+        login_page.login(USERS["standard"]["username"], USERS["standard"]["password"])
+        # ログインに失敗した状態を保存しないように、保存の前にProducts画面が表示されていることを確認する
+        InventoryPage(page).expect_on_page()
 
-    context.storage_state(path=str(_STORAGE_STATE_PATH))
-    context.close()
+        context.storage_state(path=str(_STORAGE_STATE_PATH))
+    finally:
+        context.close()
 
     yield _STORAGE_STATE_PATH
 

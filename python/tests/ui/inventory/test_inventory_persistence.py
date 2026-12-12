@@ -2,7 +2,7 @@
 
 from playwright.sync_api import Page
 
-from data.products import PRODUCTS, SORT_OPTIONS
+from data.products import PRODUCTS, PRODUCTS_IN_DISPLAY_ORDER, SORT_OPTIONS
 from flows.inventory_flow import InventoryFlow
 from utils.ui_assertions.inventory_assertions import (
     expect_badge_count,
@@ -36,4 +36,4 @@ class TestInventoryPersistence:
         inventory_flow.reload_inventory()
 
         expect_selected_sort(inventory_flow, SORT_OPTIONS["name_asc"])
-        expect_product_names_in_order(inventory_flow, [product["name"] for product in PRODUCTS.values()])
+        expect_product_names_in_order(inventory_flow, [product["name"] for product in PRODUCTS_IN_DISPLAY_ORDER])

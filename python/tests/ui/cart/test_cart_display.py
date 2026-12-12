@@ -2,7 +2,7 @@
 
 from playwright.sync_api import Page
 
-from data.products import PRODUCTS
+from data.products import PRODUCTS_IN_DISPLAY_ORDER
 from flows.cart_flow import CartFlow
 from utils.ui_assertions.cart_assertions import (
     expect_badge_count,
@@ -28,7 +28,7 @@ class TestCartDisplay:
     def test_all_products_displayed_as_spec(self, logged_page: Page) -> None:
         """TC-CART-002: 全商品をカートに入れたとき、全商品が仕様どおりに表示されること。"""
         cart_flow = CartFlow(logged_page)
-        all_products = list(PRODUCTS.values())
+        all_products = PRODUCTS_IN_DISPLAY_ORDER
 
         cart_flow.open_cart_with(all_products)
 

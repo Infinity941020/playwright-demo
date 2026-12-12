@@ -5,7 +5,7 @@ from collections.abc import Callable
 import pytest
 from playwright.sync_api import Page
 
-from data.products import PRODUCTS, SORT_OPTIONS
+from data.products import PRODUCTS_IN_DISPLAY_ORDER, SORT_OPTIONS
 from flows.inventory_flow import InventoryFlow
 from utils.ui_assertions.inventory_assertions import (
     expect_product_names_in_order,
@@ -13,9 +13,8 @@ from utils.ui_assertions.inventory_assertions import (
     expect_selected_sort,
 )
 
-# 商品のデータは初期表示の順に並ぶため、その並びを、そのまま初期表示の期待値に使う
-_PRODUCT_NAMES = [product["name"] for product in PRODUCTS.values()]
-_PRICES = [product["price"] for product in PRODUCTS.values()]
+_PRODUCT_NAMES = [product["name"] for product in PRODUCTS_IN_DISPLAY_ORDER]
+_PRICES = [product["price"] for product in PRODUCTS_IN_DISPLAY_ORDER]
 
 
 def _price_value(price: str) -> float:

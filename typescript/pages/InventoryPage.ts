@@ -20,6 +20,7 @@ export class InventoryPage {
   private readonly itemImageLinks: Locator;
   private readonly itemAddToCartButton: Locator;
   private readonly itemRemoveButton: Locator;
+  private readonly itemButton: Locator;
   private readonly sortSelect: Locator;
   private readonly activeSortOption: Locator;
 
@@ -41,6 +42,11 @@ export class InventoryPage {
     // 文言で、追加済みかどうかも区別できる
     this.itemAddToCartButton = page.getByRole('button', { name: 'Add to cart', exact: true });
     this.itemRemoveButton = page.getByRole('button', { name: 'Remove', exact: true });
+
+    // 文言を確認するボタンは、文言を指定せずに、カードの中のbutton要素として探す。
+    // 商品名と画像のリンクにもボタンの役割が付くため、役割ではなく、要素の種類で探す。
+    // ボタンが2つあると1つに決まらずに確認が失敗するため、Add to cartとRemoveが両方表示される不具合も見つけられる
+    this.itemButton = page.locator('button');
 
     this.sortSelect = page.locator('[data-test="product-sort-container"]');
     this.activeSortOption = page.locator('[data-test="active-option"]');
@@ -107,7 +113,8 @@ export class InventoryPage {
       await expect(item.locator(this.itemNames)).toBeVisible();
       await expect(item.locator(this.itemDescriptions)).toBeVisible();
       await expect(item.locator(this.itemPrices)).toBeVisible();
-      await expect(item.locator(this.itemAddToCartButton)).toBeVisible();
+      await expect(item.locator(this.itemButton)).toBeVisible();
+      await expect(item.locator(this.itemButton)).toHaveText('Add to cart');
     }
   }
 
@@ -130,11 +137,13 @@ export class InventoryPage {
   }
 
   async expectAddToCartButton(productName: string) {
-    await expect(this.item(productName).locator(this.itemAddToCartButton)).toBeVisible();
+    await expect(this.item(productName).locator(this.itemButton)).toBeVisible();
+    await expect(this.item(productName).locator(this.itemButton)).toHaveText('Add to cart');
   }
 
   async expectRemoveButton(productName: string) {
-    await expect(this.item(productName).locator(this.itemRemoveButton)).toBeVisible();
+    await expect(this.item(productName).locator(this.itemButton)).toBeVisible();
+    await expect(this.item(productName).locator(this.itemButton)).toHaveText('Remove');
   }
 
   // 商品詳細画面へ移ったことを確認する。画面の中身は確認しない

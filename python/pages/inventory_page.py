@@ -42,6 +42,12 @@ class InventoryPage:
     def _remove_button(self, product_name: str) -> Locator:
         return self._item(product_name).get_by_role("button", name="Remove", exact=True)
 
+    # 文言を確認するボタンは、文言を指定せずに、カードの中のbutton要素として探す。
+    # 商品名と画像のリンクにもボタンの役割が付くため、役割ではなく、要素の種類で探す。
+    # ボタンが2つあると1つに決まらずに確認が失敗するため、Add to cartとRemoveが両方表示される不具合も見つけられる
+    def _item_button(self, product_name: str) -> Locator:
+        return self._item(product_name).locator("button")
+
     def goto(self) -> None:
         self.page.goto(URLS["inventory"])
 
@@ -84,7 +90,8 @@ class InventoryPage:
             expect(item.locator('[data-test="inventory-item-name"]')).to_be_visible()
             expect(item.locator('[data-test="inventory-item-desc"]')).to_be_visible()
             expect(item.locator('[data-test="inventory-item-price"]')).to_be_visible()
-            expect(item.get_by_role("button", name="Add to cart", exact=True)).to_be_visible()
+            expect(item.locator("button")).to_be_visible()
+            expect(item.locator("button")).to_have_text("Add to cart")
 
     def expect_product_price(self, product_name: str, price: str) -> None:
         expect(self._item(product_name).locator('[data-test="inventory-item-price"]')).to_have_text(price)
@@ -101,10 +108,12 @@ class InventoryPage:
         expect(self.active_sort_option).to_have_text(option_label)
 
     def expect_add_to_cart_button(self, product_name: str) -> None:
-        expect(self._add_to_cart_button(product_name)).to_be_visible()
+        expect(self._item_button(product_name)).to_be_visible()
+        expect(self._item_button(product_name)).to_have_text("Add to cart")
 
     def expect_remove_button(self, product_name: str) -> None:
-        expect(self._remove_button(product_name)).to_be_visible()
+        expect(self._item_button(product_name)).to_be_visible()
+        expect(self._item_button(product_name)).to_have_text("Remove")
 
     def expect_on_product_detail_page(self, product_id: int) -> None:
         """商品詳細画面へ移ったことを確認する。画面の中身は確認しない。"""

@@ -182,7 +182,7 @@ class CheckoutFlow:
         """Back Homeを押してProducts画面へ戻る。"""
         self._complete_page.click_back_home()
 
-    def expect_on_checkout_complete_page(self) -> None:
+    def expect_on_complete_page(self) -> None:
         self._complete_page.expect_on_page()
 
     def expect_complete_page_layout(self) -> None:

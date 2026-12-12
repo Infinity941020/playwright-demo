@@ -21,6 +21,7 @@ export class CartPage {
   private readonly itemDescriptions: Locator;
   private readonly itemPrices: Locator;
   private readonly itemRemoveButton: Locator;
+  private readonly itemButton: Locator;
 
   constructor(page: Page) {
 
@@ -43,6 +44,11 @@ export class CartPage {
 
     // ボタンのdata-test属性には商品ごとに違う名前が入るため、行の中でボタンの文言で探す
     this.itemRemoveButton = page.getByRole('button', { name: 'Remove', exact: true });
+
+    // 文言を確認するボタンは、文言を指定せずに、行の中のbutton要素として探す。
+    // 商品名のリンクにもボタンの役割が付くため、役割ではなく、要素の種類で探す。
+    // ボタンが2つあると1つに決まらずに確認が失敗するため、行にボタンが余分に表示される不具合も見つけられる
+    this.itemButton = page.locator('button');
   }
 
   // 商品名が完全に一致するカートの行
@@ -119,7 +125,8 @@ export class CartPage {
       await expect(item.locator(this.itemNames)).toBeVisible();
       await expect(item.locator(this.itemDescriptions)).toBeVisible();
       await expect(item.locator(this.itemPrices)).toBeVisible();
-      await expect(item.locator(this.itemRemoveButton)).toBeVisible();
+      await expect(item.locator(this.itemButton)).toBeVisible();
+      await expect(item.locator(this.itemButton)).toHaveText('Remove');
     }
   }
 
