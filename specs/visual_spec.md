@@ -16,7 +16,7 @@
 | 基準画像 | CI（GitHub Actions の Linux）の撮影用の実行で撮ったものだけを使う（下の「■ 基準画像の作り方・作り直し方」） |
 | 基準画像の置き場所 | リポジトリ直下の shared/visual/（両版で共通の1組。TS版は playwright.config.ts の snapshotPathTemplate、Python版は utils/visual_assertions/screenshot_assertions.py で指す） |
 
-比べる仕組みの違い：Python 用の Playwright には toHaveScreenshot がないため、Python版だけ比べる仕組みを自分で用意する（判断の記録 python/decisions.md の「Visual Regression の方式」）。
+比べる仕組みの違い：Python 用の Playwright には toHaveScreenshot がないため、Python版だけ比べる仕組みを自分で用意する（[大事な判断の要約の8](../design/decisions.md#8-見た目の比較の基準画像はciで撮った1組を両版で使う)）。
 
 ---
 

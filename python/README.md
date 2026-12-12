@@ -128,8 +128,7 @@ python/
 │   ├── api/                 # APIテスト（API ごとに1ファイル）
 │   └── visual/              # 見た目の比較テスト（画面ごとに1ファイル。基準画像はリポジトリ直下の shared/visual/）
 ├── README.md                # 本ファイル
-├── UPDATELOG.md             # Python版の作業履歴（2026-11-16 まで。以降はリポジトリ直下の UPDATELOG.md）
-└── decisions.md             # TS版との設計差異に関する意思決定の記録
+└── UPDATELOG.md             # Python版の作業履歴（2026-11-16 まで。以降はリポジトリ直下の UPDATELOG.md）
 ```
 
 仕様書・テストケース（画面ごと・API）は、リポジトリ直下の [specs/](../specs/) にあります（両版共通）。
@@ -139,43 +138,43 @@ python/
 
 ## 設計の考え方（概要）
 
-- **責務分離**：Spec → ui_assertions → Flow.expect_xxx() → Page Object.expect_xxx() の階層で検証を呼び出します。テストは ui_assertions を通して検証し、UIの詳細を直接扱いません（[論点4](decisions.md#論点4-page-object内に画面レベルの検証が同居)）
-- **ログイン状態の再利用**：standard_user の storage_state をセッションごとに1回だけ生成し、logged_page fixture で各テストに渡します。ログイン状態を引き継がない確認（未ログイン時のアクセス）は、通常の page を使います（[論点1](decisions.md#論点1-storagestate機構が未配線)）
-- **goto() と expect_on_page() の使い分け**：goto() は移動のみ、画面の表示確認は expect_on_xxx() で行います（[論点13](decisions.md#論点13-goto-と-expect_on_xxx-の使い分け)）
-- **ロケータの定義**：`__init__` でまとめて定義し、商品ごとに変わる部品は商品名を受け取るメソッドで扱います（[論点2](decisions.md#論点2-ロケータのキャッシュ有無が不統一)）
-- **カートの前提状態**：Cart・Checkout・Logout のテストは、カートに商品が入った状態を、ブラウザの保存領域（localStorage）への直接書き込みで作ります（画面での追加そのものを確かめる TC-CART-003・010 と、通しの購入のテストは、画面の操作で作ります）。書き込み処理は1か所（CartPage.set_cart_contents）にまとめています（[論点15](decisions.md#論点15-cart画面テストの前提状態の作り方)）
-- **URLの一元管理**：URL は原則として utils/urls.py から参照します（[論点10](decisions.md#論点10-utilsurlsts-の参照が徹底されていない)）
-- **テストデータの共通化**：ログインユーザー・商品・購入者情報・URL・エラー文言は、リポジトリ直下の shared/data/ の JSON に置き、TS版と共通で使います。data/ と utils/urls.py は JSON を読み込んで今までと同じ名前・同じ形で渡すだけなので、テスト側は変わりません。JSON の場所はファイルの場所から求めるため、実行する場所に左右されません（[論点24](decisions.md#論点24-テストデータの共通化)）
-- **Checkout の Page Object**：ファイルは TS版と1対1で対応する checkout_page.py とし、クラスは画面ごとに分けています（CheckoutStepOnePage／CheckoutStepTwoPage／CheckoutCompletePage）（[論点16](decisions.md#論点16-checkout画面の-page-object-の構成)）
-- **メニューの開閉の判定**：表示の有無ではなく aria-hidden 属性で判定します。URL で開いた直後は、閉じているメニューの項目も「表示されている」と判定されるためです（[論点17](decisions.md#論点17-メニューの開閉の判定方法)）
-- **Products画面の表示確認**：InventoryPage.expect_on_page() の1か所にまとめ、URL の完全一致と data-test で確認します。ログイン成功の確認や logged_page fixture もここを使います（[論点18](decisions.md#論点18-商品一覧画面の表示確認の置き場所)）
-- **APIテストのモック**：テストごとに 127.0.0.1 の空いているポートでモックサーバーを立ち上げ、状態がテストをまたがないようにしています。返事は TS版のモックと同じにしています（[論点19](decisions.md#論点19-apiテストのモックの方式とファイルの置き場所)）
-- **見た目の比較**：Python 用の Playwright には、TS版で使っている toHaveScreenshot に当たる機能がないため、Pillow で比較の仕組みを自作しています。基準画像は、実行環境による描画の違いを避けるため、CI（Linux）で撮影したものだけを使い、TS版と共通の1組をリポジトリ直下の shared/visual/ に置いています（[論点21](decisions.md#論点21-visual-regression-の方式)）
+- **責務分離**：Spec → ui_assertions → Flow.expect_xxx() → Page Object.expect_xxx() の階層で検証を呼び出します。テストは ui_assertions を通して検証し、UIの詳細を直接扱いません
+- **ログイン状態の再利用**：standard_user の storage_state をセッションごとに1回だけ生成し、logged_page fixture で各テストに渡します。ログイン状態を引き継がない確認（未ログイン時のアクセス）は、通常の page を使います（[判断の要約の3](../design/decisions.md#3-ログインした状態を保存して使い回す)）
+- **goto() と expect_on_page() の使い分け**：goto() は移動のみ、画面の表示確認は expect_on_xxx() で行います（[判断の要約の4](../design/decisions.md#4-確認をどこに置くか)）
+- **ロケータの定義**：`__init__` でまとめて定義し、商品ごとに変わる部品は商品名を受け取るメソッドで扱います
+- **カートの前提状態**：Cart・Checkout・Logout のテストは、カートに商品が入った状態を、ブラウザの保存領域（localStorage）への直接書き込みで作ります（画面での追加そのものを確かめる TC-CART-003・010 と、通しの購入のテストは、画面の操作で作ります）。書き込み処理は1か所（CartPage.set_cart_contents）にまとめています（[判断の要約の5](../design/decisions.md#5-前提は保存領域やurlで作り通しのテストを1件置く)）
+- **URLの一元管理**：URL は原則として utils/urls.py から参照します（[判断の要約の9](../design/decisions.md#9-テストデータなどをshareddataのjsonにまとめ両版から読む)）
+- **テストデータの共通化**：ログインユーザー・商品・購入者情報・URL・エラー文言は、リポジトリ直下の shared/data/ の JSON に置き、TS版と共通で使います。data/ と utils/urls.py は JSON を読み込んで今までと同じ名前・同じ形で渡すだけなので、テスト側は変わりません。JSON の場所はファイルの場所から求めるため、実行する場所に左右されません（[判断の要約の9](../design/decisions.md#9-テストデータなどをshareddataのjsonにまとめ両版から読む)）
+- **Checkout の Page Object**：ファイルは TS版と1対1で対応する checkout_page.py とし、クラスは画面ごとに分けています（CheckoutStepOnePage／CheckoutStepTwoPage／CheckoutCompletePage）
+- **メニューの開閉の判定**：表示の有無ではなく aria-hidden 属性で判定します。URL で開いた直後は、閉じているメニューの項目も「表示されている」と判定されるためです（[判断の要約の6](../design/decisions.md#6-メニューの開閉はaria-hidden属性で判定する)）
+- **Products画面の表示確認**：InventoryPage.expect_on_page() の1か所にまとめ、URL の完全一致と data-test で確認します。ログイン成功の確認や logged_page fixture もここを使います（[判断の要約の4](../design/decisions.md#4-確認をどこに置くか)）
+- **APIテストのモック**：テストごとに 127.0.0.1 の空いているポートでモックサーバーを立ち上げ、状態がテストをまたがないようにしています。返事は TS版のモックと同じにしています（[判断の要約の2](../design/decisions.md#2-apiのテストはテストごとにモックのサーバーを立てる)）
+- **見た目の比較**：Python 用の Playwright には、TS版で使っている toHaveScreenshot に当たる機能がないため、Pillow で比較の仕組みを自作しています。基準画像は、実行環境による描画の違いを避けるため、CI（Linux）で撮影したものだけを使い、TS版と共通の1組をリポジトリ直下の shared/visual/ に置いています（[判断の要約の8](../design/decisions.md#8-見た目の比較の基準画像はciで撮った1組を両版で使う)）
 
-設計判断の背景・詳細は [decisions.md](decisions.md) にまとめています。
+大事な判断は [大事な判断の要約](../design/decisions.md) にまとめています。
 
 ---
 
 ## TS版との主な違い
 
-decisions.md で「TS逆輸入候補」を「あり」「検討」とした論点です（今はすべて TS版に反映済み）。
+判断の記録で「TS逆輸入候補」を「あり」「検討」とした論点です（今はすべて TS版に反映済み）。
 TS版への横展開（TS版を Python版に揃える作業）で、TS版にも反映しました。
 
 | 論点 | Python版での扱い | TS逆輸入候補 |
 |---|---|---|
-| [論点1](decisions.md#論点1-storagestate機構が未配線) storageState機構が未配線 | storage_state を正式に配線し、ログイン状態を再利用 | 反映済み（横展開2-2） |
-| [論点2](decisions.md#論点2-ロケータのキャッシュ有無が不統一) ロケータのキャッシュ有無が不統一 | 全Page Objectで `__init__` にまとめて定義する方式に統一 | 反映済み（横展開2-3・2-4） |
-| [論点5-a](decisions.md#論点5-a-resetxxxmockが未呼び出しテスト独立性の問題) モックのリセットが未呼び出し | テストごとにモックサーバーを立ち上げ、状態がテストをまたがないようにした（論点19） | 反映済み（横展開4-1） |
-| [論点5-b](decisions.md#論点5-b-utilsloginhelperts-等のデッドコード) loginHelper.ts 等のデッドコード | loginHelper.ts 相当は移植しない | 反映済み（横展開2-5。API 関係は 4-1） |
-| [論点10](decisions.md#論点10-utilsurlsts-の参照が徹底されていない) URL参照が徹底されていない | 最初から utils/urls.py の参照を徹底 | 反映済み（横展開2-3・2-4） |
-| [論点12](decisions.md#論点12-products画面を独立した画面として扱う) Products画面を独立した画面として扱う | 仕様書・テストケースを独立させ、ソート・画面遷移・未ログイン時も検証 | 反映済み（横展開3） |
-| [論点13](decisions.md#論点13-goto-と-expect_on_xxx-の使い分け) goto() と expect_on_xxx() の使い分け | goto() は移動のみ、表示確認は expect_on_xxx() に統一 | 反映済み（横展開2-3・2-4） |
-| [論点15](decisions.md#論点15-cart画面テストの前提状態の作り方) Cart画面テストの前提状態の作り方 | TC-CART-003・010 と通しの購入のテスト以外は localStorage への直接書き込みで作る | 反映済み（横展開3） |
-| [論点16](decisions.md#論点16-checkout画面の-page-object-の構成) Checkoutの各画面の Page Object の構成 | ファイルは TS版と1対1で対応する checkout_page.py とし、クラスは画面ごとに分ける | 反映済み（横展開2-4） |
-| [論点17](decisions.md#論点17-メニューの開閉の判定方法) メニューの開閉の判定方法 | 表示の有無ではなく aria-hidden 属性で判定する | 反映済み（横展開2-4） |
-| [論点18](decisions.md#論点18-商品一覧画面の表示確認の置き場所) Products画面の表示確認の置き場所 | InventoryPage.expect_on_page() の1か所にまとめ、URL は完全一致、要素は data-test で確認する | 反映済み（横展開2-3・2-4） |
-| [論点19](decisions.md#論点19-apiテストのモックの方式とファイルの置き場所) APIテストのモックの方式とファイルの置き場所 | 両版とも、テストごとに 127.0.0.1 の空いているポートでモックサーバーを立ち上げる。API専用のファイルは専用のフォルダにまとめる | 反映済み（横展開4-1） |
-| [論点21](decisions.md#論点21-visual-regression-の方式) Visual Regression の方式 | 普段の pytest では実行せず明示したときだけ実行する、固定の待ちを使わない、前提状態は保存したログイン状態とカートの書き込みで作る（比較の仕組みは TS版が標準機能を使うため対象外） | 反映済み（横展開4-2。比較の仕組みは対象外） |
+| [判断の要約の3](../design/decisions.md#3-ログインした状態を保存して使い回す) storageState機構が未配線 | storage_state を正式に配線し、ログイン状態を再利用 | 反映済み（横展開2-2） |
+| ロケータのキャッシュ有無が不統一 | 全Page Objectで `__init__` にまとめて定義する方式に統一 | 反映済み（横展開2-3・2-4） |
+| [判断の要約の2](../design/decisions.md#2-apiのテストはテストごとにモックのサーバーを立てる) モックのリセットが未呼び出し | テストごとにモックサーバーを立ち上げ、状態がテストをまたがないようにした（論点19） | 反映済み（横展開4-1） |
+| loginHelper.ts 等のデッドコード | loginHelper.ts 相当は移植しない | 反映済み（横展開2-5。API 関係は 4-1） |
+| [判断の要約の9](../design/decisions.md#9-テストデータなどをshareddataのjsonにまとめ両版から読む) URL参照が徹底されていない | 最初から utils/urls.py の参照を徹底 | 反映済み（横展開2-3・2-4） |
+| Products画面を独立した画面として扱う | 仕様書・テストケースを独立させ、ソート・画面遷移・未ログイン時も検証 | 反映済み（横展開3） |
+| [判断の要約の4](../design/decisions.md#4-確認をどこに置くか) goto() と expect_on_xxx() の使い分け | goto() は移動のみ、表示確認は expect_on_xxx() に統一 | 反映済み（横展開2-3・2-4） |
+| [判断の要約の5](../design/decisions.md#5-前提は保存領域やurlで作り通しのテストを1件置く) Cart画面テストの前提状態の作り方 | TC-CART-003・010 と通しの購入のテスト以外は localStorage への直接書き込みで作る | 反映済み（横展開3） |
+| Checkoutの各画面の Page Object の構成 | ファイルは TS版と1対1で対応する checkout_page.py とし、クラスは画面ごとに分ける | 反映済み（横展開2-4） |
+| [判断の要約の6](../design/decisions.md#6-メニューの開閉はaria-hidden属性で判定する) メニューの開閉の判定方法 | 表示の有無ではなく aria-hidden 属性で判定する | 反映済み（横展開2-4） |
+| [判断の要約の4](../design/decisions.md#4-確認をどこに置くか) Products画面の表示確認の置き場所 | InventoryPage.expect_on_page() の1か所にまとめ、URL は完全一致、要素は data-test で確認する | 反映済み（横展開2-3・2-4） |
+| [判断の要約の2](../design/decisions.md#2-apiのテストはテストごとにモックのサーバーを立てる) APIテストのモックの方式とファイルの置き場所 | 両版とも、テストごとに 127.0.0.1 の空いているポートでモックサーバーを立ち上げる。API専用のファイルは専用のフォルダにまとめる | 反映済み（横展開4-1） |
+| [判断の要約の8](../design/decisions.md#8-見た目の比較の基準画像はciで撮った1組を両版で使う) Visual Regression の方式 | 普段の pytest では実行せず明示したときだけ実行する、固定の待ちを使わない、前提状態は保存したログイン状態とカートの書き込みで作る（比較の仕組みは TS版が標準機能を使うため対象外） | 反映済み（横展開4-2。比較の仕組みは対象外） |
 
 ---
 
@@ -286,7 +285,7 @@ main へのプルリクエストと push のたびに、GitHub Actions（[.githu
 - 基準画像の撮り方・撮り直しは、リポジトリ直下の [README.md](../README.md#基準画像の撮り直し) の
   「基準画像の撮り直し」を参照してください
 
-詳細は [論点20](decisions.md#論点20-ci-の構成)・[論点21](decisions.md#論点21-visual-regression-の方式) を参照してください。
+詳細は [判断の要約の8](../design/decisions.md#8-見た目の比較の基準画像はciで撮った1組を両版で使う) を参照してください。
 
 ---
 
@@ -294,7 +293,7 @@ main へのプルリクエストと push のたびに、GitHub Actions（[.githu
 
 | ファイル | 内容 |
 |---|---|
-| [decisions.md](decisions.md) | TS版との設計差異に関する意思決定の記録 |
+| [design/decisions.md](../design/decisions.md) | 大事な判断の要約 |
 | [UPDATELOG.md](../UPDATELOG.md) | 作業履歴・最新の状況（Python版の2026-11-16 までの履歴は [python/UPDATELOG.md](UPDATELOG.md)） |
 | [specs/](../specs/) | 画面ごと・APIの仕様書・テストケース（リポジトリ直下。両版共通） |
 | [shared/data/](../shared/data/) | テストデータ（ログインユーザー・商品・購入者情報・URL・エラー文言・APIテストのモックが返す値）の JSON（リポジトリ直下。両版共通） |

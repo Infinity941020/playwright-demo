@@ -5,7 +5,7 @@
 （TC-CO2-014 のみ未ログイン状態が前提）
 
 前提状態の作り方：
-- カートの中身は、ブラウザの保存領域（localStorage の cart-contents）への直接書き込みで作る（判断の記録 python/decisions.md の「Cart画面テストの前提状態の作り方」）
+- カートの中身は、ブラウザの保存領域（localStorage の cart-contents）への直接書き込みで作る（[大事な判断の要約の5](../design/decisions.md#5-前提は保存領域やurlで作り通しのテストを1件置く)）
 - Checkout-Step-Two画面は、Checkout-Step-One画面をURLで開き、購入者情報（Taro／Yamada／1000001）を入力して Continue を押して開く
   - 理由：Checkout-Step-One画面 を経由せずに Checkout-Step-Two画面 を直接開けることは、意図された仕様か不具合かを判断できない挙動のため（仕様書「判断できない挙動」参照）。この挙動に依存すると、SauceDemo 側で修正された場合に、全テストの前提が崩れるため
   - 受け入れるリスク：Checkout-Step-One画面 の不具合で Checkout-Step-Two画面 のテストもまとめて失敗する可能性がある。Checkout-Step-One画面 自体は TC-CO1 で確認しているため、失敗したときは Checkout-Step-One画面 のテスト結果から原因を切り分ける
