@@ -10,7 +10,7 @@
 - Login は、ログインしていない画面のまま、Login画面を開いて表示を確かめる部品で開く
 - Login 以外は、ログイン済みの状態を、保存したログイン状態を使うログイン済みの画面の部品で作る
 - カートの中身は、ブラウザの保存領域（localStorage の cart-contents）への直接書き込みで作る（[大事な判断の要約の5](../design/decisions.md#5-前提は保存領域やurlで作り通しのテストを1件置く)）
-- Checkout-Step-Two画面・Checkout-Complete画面は、Checkout-Step-One画面 から購入者情報（両版共通の shared/data/checkout.json の値）を入力して進む
+- Checkout-Step-Two画面・Checkout-Complete画面は、Checkout-Step-One画面から購入者情報（両版共通の shared/data/checkout.json の値）を入力して進む
   （既存の UI テストと同じ開き方。直接開くことは判断できない挙動のため）
 - カートに入れる商品は「Sauce Labs Backpack」の1件とする
 

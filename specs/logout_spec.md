@@ -20,7 +20,7 @@ ECサイト（SauceDemo）のログイン後の各画面の左上にあるメニ
   テストは `python/tests/ui/logout/test_logout_*.py`
 
 実行するブラウザ：TS版は Chromium・Firefox・WebKit、Python版は Chromium
-（テストケースの10件は、TS版で Chromium・Firefox・WebKit の3つで確かめている。そのほかの実機確認（テストケースにない画面〈Checkout-Step-One・Checkout-Step-Two画面・商品詳細〉でのメニューの項目と並び順・「判断できない挙動」など）は、Firefox・WebKit では確かめていない。ただし「判断できない挙動」のうち、画面を開いた直後にメニューを開くと項目が隠れたままになる挙動は例外で、Firefox・WebKit では起きたことをトレースで確かめ、Chromium でも同じ形の時間切れが起きている〈Chromium のトレースは見ていない〉）
+（テストケースの10件は、TS版で Chromium・Firefox・WebKit の3つで確かめている。そのほかの実機確認（テストケースにない画面〈Checkout-Step-One画面・Checkout-Step-Two画面・商品詳細画面〉でのメニューの項目と並び順・「判断できない挙動」など）は、Firefox・WebKit では確かめていない。ただし「判断できない挙動」のうち、画面を開いた直後にメニューを開くと項目が隠れたままになる挙動は例外で、Firefox・WebKit では起きたことをトレースで確かめ、Chromium でも同じ形の時間切れが起きている〈Chromium のトレースは見ていない〉）
 
 実機確認：2026-11-09（Playwright調査用スクリプトにて確認）、2026-11-22（メニューの競合。TS版のテストの実行とトレース、Playwright調査用スクリプトにて確認）
 
@@ -92,7 +92,7 @@ ECサイト（SauceDemo）のログイン後の各画面の左上にあるメニ
 |---|---|
 | Cart、Checkout-Step-One、Checkout-Complete の各画面でメニューを開いて All Items を押す | Products画面（/inventory.html）へ遷移し、メニューは閉じる。カートの中身は変わらない |
 
-※ 実機で確認したのは上記3画面から。Checkout-Step-Two・商品詳細画面からは未確認。
+※ 実機で確認したのは上記3画面から。Checkout-Step-Two画面・商品詳細画面からは未確認。
 
 ---
 

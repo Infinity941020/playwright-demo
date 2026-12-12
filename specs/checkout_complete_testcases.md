@@ -10,10 +10,10 @@
   Checkout-Step-Two画面で Finish を押して開く
   - 理由：購入せずに Checkout-Complete画面をURLで直接開けることは、意図された仕様か不具合かを判断できない挙動のため（仕様書「判断できない挙動」参照）。
     また、PDF出力ボタンは購入直後にしか表示されないため
-  - 受け入れるリスク：Checkout-Step-One画面・Checkout-Step-Two画面 の不具合で、Complete のテストもまとめて失敗する可能性がある。失敗したときは TC-CO1・TC-CO2 の結果から原因を切り分ける
-- 前提を作った後に、Checkout-Complete画面が表示されていることを確かめる（Checkout-Step-One画面 を開いた時点でカートアイコンのバッジの件数が入れた件数と同じこと、Checkout-Step-Two画面が表示されたことも確かめる）
+  - 受け入れるリスク：Checkout-Step-One画面・Checkout-Step-Two画面の不具合で、Checkout-Complete画面のテストもまとめて失敗する可能性がある。失敗したときは TC-CO1・TC-CO2 の結果から原因を切り分ける
+- 前提を作った後に、Checkout-Complete画面が表示されていることを確かめる（Checkout-Step-One画面を開いた時点でカートアイコンのバッジの件数が入れた件数と同じこと、Checkout-Step-Two画面が表示されたことも確かめる）
 
-テストIDの付け方：Checkout-Step-One画面 を「TC-CO1」、Checkout-Step-Two画面 を「TC-CO2」、Checkout-Complete画面を「TC-CO3」とする
+テストIDの付け方：Checkout-Step-One画面を「TC-CO1」、Checkout-Step-Two画面を「TC-CO2」、Checkout-Complete画面を「TC-CO3」とする
 
 対応する仕様書：checkout_complete_spec.md
 対応するテスト：TS版は `typescript/tests/ui/checkout/checkout-complete-*.spec.ts`、Python版は `python/tests/ui/checkout/test_checkout_complete_*.py`

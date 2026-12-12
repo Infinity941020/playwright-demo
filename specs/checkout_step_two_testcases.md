@@ -7,15 +7,15 @@
 前提状態の作り方：
 - カートの中身は、ブラウザの保存領域（localStorage の cart-contents）への直接書き込みで作る（[大事な判断の要約の5](../design/decisions.md#5-前提は保存領域やurlで作り通しのテストを1件置く)）
 - Checkout-Step-Two画面は、Checkout-Step-One画面をURLで開き、購入者情報（Taro／Yamada／1000001）を入力して Continue を押して開く
-  - 理由：Checkout-Step-One画面 を経由せずに Checkout-Step-Two画面 を直接開けることは、意図された仕様か不具合かを判断できない挙動のため（仕様書「判断できない挙動」参照）。この挙動に依存すると、SauceDemo 側で修正された場合に、全テストの前提が崩れるため
-  - 受け入れるリスク：Checkout-Step-One画面 の不具合で Checkout-Step-Two画面 のテストもまとめて失敗する可能性がある。Checkout-Step-One画面 自体は TC-CO1 で確認しているため、失敗したときは Checkout-Step-One画面 のテスト結果から原因を切り分ける
-- 前提を作った後に、Checkout-Step-Two画面が表示されていることを確かめる（Checkout-Step-One画面 を開いた時点で、カートアイコンのバッジの件数が入れた件数と同じことも確かめる）
+  - 理由：Checkout-Step-One画面を経由せずに Checkout-Step-Two画面を直接開けることは、意図された仕様か不具合かを判断できない挙動のため（仕様書「判断できない挙動」参照）。この挙動に依存すると、SauceDemo 側で修正された場合に、全テストの前提が崩れるため
+  - 受け入れるリスク：Checkout-Step-One画面の不具合で Checkout-Step-Two画面のテストもまとめて失敗する可能性がある。Checkout-Step-One画面自体は TC-CO1 で確認しているため、失敗したときは Checkout-Step-One画面のテスト結果から原因を切り分ける
+- 前提を作った後に、Checkout-Step-Two画面が表示されていることを確かめる（Checkout-Step-One画面を開いた時点で、カートアイコンのバッジの件数が入れた件数と同じことも確かめる）
 
 金額の確認方法：
 - 実機で確認した金額（仕様書「実機で確認した値」）を、固定値の期待値として使う
 - 小計の桁あふれが起きない組み合わせだけを使う（仕様書「判断できない挙動」参照）
 
-テストIDの付け方：Checkout-Step-One画面 を「TC-CO1」、Checkout-Step-Two画面 を「TC-CO2」、Checkout-Complete画面を「TC-CO3」とする
+テストIDの付け方：Checkout-Step-One画面を「TC-CO1」、Checkout-Step-Two画面を「TC-CO2」、Checkout-Complete画面を「TC-CO3」とする
 
 対応する仕様書：checkout_step_two_spec.md
 対応するテスト：TS版は `typescript/tests/ui/checkout/checkout-step-two-*.spec.ts`、Python版は `python/tests/ui/checkout/test_checkout_step_two_*.py`
@@ -164,7 +164,7 @@
 ■ 操作手順：
   1. 「Sauce Labs Bike Light」の商品名を押す
 ■ 期待結果：商品詳細画面（/inventory-item.html?id=0）へ遷移する
-  （補足：Checkout-Step-Two画面 からの遷移は Bike Light で実機確認済みのため、この商品を使う）
+  （補足：Checkout-Step-Two画面からの遷移は Bike Light で実機確認済みのため、この商品を使う）
 ■ 優先度：低
 
 ---
@@ -245,7 +245,7 @@
 
 | 項目 | 理由 |
 |---|---|
-| 小計の桁あふれ、Checkout-Step-One画面 を経由しない表示・購入、カートが空のときの表示・購入、空カートの小計の形式、購入完了後のブラウザの「戻る」、Checkout-Step-One画面 の入力値が表示されないこと | 意図された仕様か不具合かを判断できないため（仕様書「判断できない挙動」参照） |
+| 小計の桁あふれ、Checkout-Step-One画面を経由しない表示・購入、カートが空のときの表示・購入、空カートの小計の形式、購入完了後のブラウザの「戻る」、Checkout-Step-One画面の入力値が表示されないこと | 意図された仕様か不具合かを判断できないため（仕様書「判断できない挙動」参照） |
 | 端数処理の方式（四捨五入か切り上げか） | 画面操作で作れる状態では区別できないため。確認する組み合わせの金額は、どちらの方式でも同じ値になる |
 | 仕様書「実機で確認した値」のうち、Fleece Jacket 1件、同じ価格の2件（Bolt T-Shirt ＋ Red T-Shirt） | 1件・2件・全6件の3通りで、税率8%と「合計＝小計＋税」の確認には十分で、他の組み合わせで結果の傾向が変わる可能性は低いため |
 | 特殊ユーザー（problem_user等） | 今後の拡張候補 |
