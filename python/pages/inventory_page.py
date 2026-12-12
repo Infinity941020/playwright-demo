@@ -42,9 +42,9 @@ class InventoryPage:
     def _remove_button(self, product_name: str) -> Locator:
         return self._item(product_name).get_by_role("button", name="Remove", exact=True)
 
-    # 文言の確認では、カードの中のボタンを、表示名を指定せずにbutton要素として探す。
-    # 商品名と画像のリンクにもrole属性の「button」が付くため、button要素に限定する。
-    # ボタンが2つあると1つに決まらずに確認が失敗するため、Add to cartとRemoveの両方が表示される不具合も検出できる
+    # 文言の確認では、カードの中のbutton要素を、表示名を指定せずに探す。
+    # 商品名と画像のリンクにもrole属性の「button」が付くため、要素の種類で限定する。
+    # 2つ以上あると1つに決まらずに確認が失敗するため、Add to cartとRemoveの両方が表示される不具合も検出できる
     def _item_button(self, product_name: str) -> Locator:
         return self._item(product_name).locator("button")
 
@@ -83,7 +83,7 @@ class InventoryPage:
 
     def expect_all_product_elements_visible(self) -> None:
         """すべての商品に、画像・商品名・説明・価格・Add to cartボタンが表示されていることを確認する。"""
-        # 商品がまだ表示されていないと、何も確認せずに終わってしまうため、最初の商品の表示を待機する
+        # 商品の描画前に確認を終えないように、最初の商品の表示を待機する
         expect(self.inventory_items.first).to_be_visible()
         for item in self.inventory_items.all():
             expect(item.locator('img[data-test$="-img"]')).to_be_visible()

@@ -44,7 +44,7 @@ async function ensureFreshStorageState(browser: Browser, fileName: string) {
 
     await new LoginFlow(page).login(users.standard.username, users.standard.password);
 
-    // ログインに失敗した状態を保存しないように、保存の前にProducts画面が表示されていることを確認する
+    // ログインに失敗した状態を残さないように、保存の前にProducts画面が表示されていることを確認する
     await new InventoryFlow(page).expectOnInventoryPage();
 
     await context.storageState({ path: fileName });

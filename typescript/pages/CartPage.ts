@@ -45,9 +45,9 @@ export class CartPage {
     // ボタンのdata-test属性には商品ごとに違う名前が入るため、行の中でボタンの文言で探す
     this.itemRemoveButton = page.getByRole('button', { name: 'Remove', exact: true });
 
-    // 文言の確認では、行の中のボタンを、表示名を指定せずにbutton要素として探す。
-    // 商品名のリンクにもrole属性の「button」が付くため、button要素に限定する。
-    // ボタンが2つあると1つに決まらずに確認が失敗するため、行にボタンが余分に表示される不具合も検出できる
+    // 文言の確認では、行の中のbutton要素を、表示名を指定せずに探す。
+    // 商品名のリンクにもrole属性の「button」が付くため、要素の種類で限定する。
+    // 2つ以上あると1つに決まらずに確認が失敗するため、行にボタンが余分に表示される不具合も検出できる
     this.itemButton = page.locator('button');
   }
 
@@ -92,7 +92,7 @@ export class CartPage {
   }
 
   // Cart画面が表示されていることを確認する。
-  // 画面の描画を待つため、この画面にしかないContinue Shoppingボタンが表示されていることも確認する
+  // 描画の完了を待機するため、この画面にしかないContinue Shoppingボタンの表示も確認する
   async expectOnPage() {
 
     await expect(this.page).toHaveURL(urls.cart);
@@ -116,7 +116,7 @@ export class CartPage {
   // すべての行に、数量（1）・商品名・説明・価格・Removeボタンが表示されていることを確認する
   async expectAllItemElementsVisible() {
 
-    // 行がまだ表示されていないと、何も確認せずに終わってしまうため、最初の行の表示を待機する
+    // 行の描画前に確認を終えないように、最初の行の表示を待機する
     await expect(this.cartItems.first()).toBeVisible();
 
     for (const item of await this.cartItems.all()) {

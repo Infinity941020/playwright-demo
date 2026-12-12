@@ -82,7 +82,7 @@ class MockServer:
             # 上限を超えた場合は、そのリクエストを中止して接続を切断する
             timeout = _REQUEST_TIMEOUT_SECONDS
 
-            # 登録されていないメソッドにも「404」を返すため、メソッドの種類によらず、すべてのリクエストを同じ処理に渡す
+            # 登録されていないメソッドにも「404」を返すため、種類によらず、すべてのリクエストを同じ処理に渡す
             def __getattr__(self, name: str) -> Callable[[], None]:
                 if name.startswith("do_"):
                     return self._handle
@@ -102,7 +102,7 @@ class MockServer:
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(payload)))
                 self.end_headers()
-                # HEADのリクエストへの返事には本文を付けない決まりのため、本文は書き出さない
+                # HEADのリクエストへの返事には本文を付けない決まりのため、出力を省略する
                 if self.command != "HEAD":
                     self.wfile.write(payload)
 

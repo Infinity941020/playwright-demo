@@ -43,9 +43,9 @@ export class InventoryPage {
     this.itemAddToCartButton = page.getByRole('button', { name: 'Add to cart', exact: true });
     this.itemRemoveButton = page.getByRole('button', { name: 'Remove', exact: true });
 
-    // 文言の確認では、カードの中のボタンを、表示名を指定せずにbutton要素として探す。
-    // 商品名と画像のリンクにもrole属性の「button」が付くため、button要素に限定する。
-    // ボタンが2つあると1つに決まらずに確認が失敗するため、Add to cartとRemoveの両方が表示される不具合も検出できる
+    // 文言の確認では、カードの中のbutton要素を、表示名を指定せずに探す。
+    // 商品名と画像のリンクにもrole属性の「button」が付くため、要素の種類で限定する。
+    // 2つ以上あると1つに決まらずに確認が失敗するため、Add to cartとRemoveの両方が表示される不具合も検出できる
     this.itemButton = page.locator('button');
 
     this.sortSelect = page.locator('[data-test="product-sort-container"]');
@@ -104,7 +104,7 @@ export class InventoryPage {
   // すべての商品に、画像・商品名・説明・価格・Add to cartボタンが表示されていることを確認する
   async expectAllProductElementsVisible() {
 
-    // 商品がまだ表示されていないと、何も確認せずに終わってしまうため、最初の商品の表示を待機する
+    // 商品の描画前に確認を終えないように、最初の商品の表示を待機する
     await expect(this.inventoryItems.first()).toBeVisible();
 
     for (const item of await this.inventoryItems.all()) {

@@ -70,7 +70,7 @@ class CartPage:
     def expect_on_page(self) -> None:
         """Cart画面が表示されていることを確認する。
 
-        画面の描画を待つため、この画面にしかないContinue Shoppingボタンが表示されていることも確認する。
+        描画の完了を待機するため、この画面にしかないContinue Shoppingボタンの表示も確認する。
         """
         expect(self.page).to_have_url(URLS["cart"])
         expect(self.continue_shopping_button).to_be_visible()
@@ -88,16 +88,16 @@ class CartPage:
 
     def expect_all_item_elements_visible(self) -> None:
         """すべての行に、数量（1）・商品名・説明・価格・Removeボタンが表示されていることを確認する。"""
-        # 行がまだ表示されていないと、何も確認せずに終わってしまうため、最初の行の表示を待機する
+        # 行の描画前に確認を終えないように、最初の行の表示を待機する
         expect(self.cart_items.first).to_be_visible()
         for item in self.cart_items.all():
             expect(item.locator('[data-test="item-quantity"]')).to_have_text("1")
             expect(item.locator('[data-test="inventory-item-name"]')).to_be_visible()
             expect(item.locator('[data-test="inventory-item-desc"]')).to_be_visible()
             expect(item.locator('[data-test="inventory-item-price"]')).to_be_visible()
-            # 文言の確認では、行の中のボタンを、表示名を指定せずにbutton要素として探す。
-            # 商品名のリンクにもrole属性の「button」が付くため、button要素に限定する。
-            # ボタンが2つあると1つに決まらずに確認が失敗するため、行にボタンが余分に表示される不具合も検出できる
+            # 文言の確認では、行の中のbutton要素を、表示名を指定せずに探す。
+            # 商品名のリンクにもrole属性の「button」が付くため、要素の種類で限定する。
+            # 2つ以上あると1つに決まらずに確認が失敗するため、行にボタンが余分に表示される不具合も検出できる
             expect(item.locator("button")).to_be_visible()
             expect(item.locator("button")).to_have_text("Remove")
 

@@ -55,7 +55,7 @@ class CheckoutStepOnePage:
     def expect_on_page(self) -> None:
         """Checkout-Step-One画面が表示されていることを確認する。
 
-        画面の描画を待つため、この画面にしかないContinueボタンが表示されていることも確認する。
+        描画の完了を待機するため、この画面にしかないContinueボタンの表示も確認する。
         """
         expect(self.page).to_have_url(URLS["checkout_step_one"])
         expect(self.continue_button).to_be_visible()
@@ -132,7 +132,7 @@ class CheckoutStepTwoPage:
     def expect_on_page(self) -> None:
         """Checkout-Step-Two画面が表示されていることを確認する。
 
-        画面の描画を待つため、この画面にしかないFinishボタンが表示されていることも確認する。
+        描画の完了を待機するため、この画面にしかないFinishボタンの表示も確認する。
         """
         expect(self.page).to_have_url(URLS["checkout_step_two"])
         expect(self.finish_button).to_be_visible()
@@ -160,7 +160,7 @@ class CheckoutStepTwoPage:
 
     def expect_all_item_elements_visible(self) -> None:
         """すべての行に、数量（1）・商品名・説明・価格が表示されていることを確認する。"""
-        # 行がまだ表示されていないと、何も確認せずに終わってしまうため、最初の行の表示を待機する
+        # 行の描画前に確認を終えないように、最初の行の表示を待機する
         expect(self.items.first).to_be_visible()
         for item in self.items.all():
             expect(item.locator('[data-test="item-quantity"]')).to_have_text("1")
@@ -206,7 +206,7 @@ class CheckoutCompletePage:
     def expect_on_page(self) -> None:
         """Checkout-Complete画面が表示されていることを確認する。
 
-        画面の描画を待つため、この画面にしかないBack Homeボタンが表示されていることも確認する。
+        描画の完了を待機するため、この画面にしかないBack Homeボタンの表示も確認する。
         """
         expect(self.page).to_have_url(URLS["complete"])
         expect(self.back_home_button).to_be_visible()

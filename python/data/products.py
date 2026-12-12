@@ -8,8 +8,8 @@ _PRODUCTS_DATA = load_shared_data("products.json")
 # 例：inventory-item.html?id=4
 PRODUCTS = _PRODUCTS_DATA["products"]
 
-# Products画面の初期表示の順に並べた商品の一覧。初期表示の順はName (A to Z)である。
-# 商品定義の並びは表示順と一致するとは限らないため、表示順の確認と、全商品を使うテストでは、この一覧を使用する。
+# Products画面の初期表示の順に並べた商品の一覧。並べ替えの初期値は「Name (A to Z)」である。
+# 商品定義の順序は画面と一致するとは限らないため、表示順の確認と、全商品を使うテストでは、この一覧を使用する。
 PRODUCTS_IN_DISPLAY_ORDER = [
     PRODUCTS["backpack"],
     PRODUCTS["bike_light"],

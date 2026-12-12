@@ -60,7 +60,7 @@ class LoginPage:
     def expect_on_login_page(self) -> None:
         """Login画面が表示されていることを確認する。
 
-        画面の描画を待つため、入力欄とボタンが表示されていることも確認する。
+        描画の完了を待機するため、入力欄とボタンの表示も確認する。
         """
         expect(self.page).to_have_url(URLS["login"])
         expect(self.login_button).to_be_visible()
