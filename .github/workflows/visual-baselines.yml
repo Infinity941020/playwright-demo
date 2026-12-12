@@ -89,7 +89,7 @@ jobs:
 
       # 普段のテストと同じ環境で撮るように、Python 3.14はuvで準備する
       - name: Setup uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install dependencies
         working-directory: python

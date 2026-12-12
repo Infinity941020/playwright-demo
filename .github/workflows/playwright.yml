@@ -200,7 +200,7 @@ jobs:
 
       # 準備時間を短縮し、安定させるため、Python 3.14はuvで準備する
       - name: Setup uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install dependencies
         working-directory: python
@@ -245,7 +245,7 @@ jobs:
 
       # 準備時間を短縮し、安定させるため、Python 3.14はuvで準備する
       - name: Setup uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install dependencies
         working-directory: python
@@ -288,7 +288,7 @@ jobs:
 
       # 準備時間を短縮し、安定させるため、Python 3.14はuvで準備する
       - name: Setup uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install dependencies
         working-directory: python
@@ -328,7 +328,7 @@ jobs:
       # ブラウザを使わないため、コンテナのイメージは使わない。
       # 準備時間を短縮し、安定させるため、Python 3.14はuvで準備する
       - name: Setup uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Install dependencies
         id: install
