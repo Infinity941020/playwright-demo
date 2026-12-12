@@ -2,7 +2,7 @@
 
 ## ■ 画面概要
 ECサイト（SauceDemo）の購入手続きの1画面目。購入者の氏名と郵便番号を入力し、
-注文内容の確認画面（Checkout-Step-Two）へ進む。
+注文内容の確認画面（Checkout-Step-Two画面）へ進む。
 本画面は認証済みであることが前提であり、未認証状態ではアクセスできない。
 
 対象URL：https://www.saucedemo.com/checkout-step-one.html

@@ -28,7 +28,7 @@
 | 画素の密度（deviceScaleFactor） | 1（TS版は playwright.config.ts で指定、Python版は初期値） |
 | アニメーション | 止める（animations="disabled"） |
 | 入力欄のカーソル | 隠す（caret="hide"） |
-| 塗りつぶす部分 | 画面の下の帯の著作権の文（data-test="footer-copy"。「© 〈年〉 Sauce Labs. All Rights Reserved. …」）を、Playwright の mask で塗りつぶして撮る（色はピンク（#FF00FF）。両版とも同じ色を指定する）。年はブラウザの時計で決まり、年が変わると画像が変わるため。年だけの要素はないので、文の全体を隠す。この文が撮る範囲に入るのは Cart と Checkout-Complete だけで、ほかの画面では何も塗られない |
+| 塗りつぶす部分 | 画面の下の帯の著作権の文（data-test="footer-copy"。「© 〈年〉 Sauce Labs. All Rights Reserved. …」）を、Playwright の mask で塗りつぶして撮る（色はピンク（#FF00FF）。両版とも同じ色を指定する）。年はブラウザの時計で決まり、年が変わると画像が変わるため。年だけの要素はないので、文の全体を隠す。この文が撮る範囲に入るのは Cart画面とCheckout-Complete画面だけで、ほかの画面では何も塗られない |
 | 撮影前の待ち | ① 画面の表示確認（前提を作る部品の中で行う）② フォントの読み込み完了 ③ ページの中の画像の要素の読み込み完了（背景として描く絵は含まず、画面の外にある画像の要素は含む）。固定の時間の待ちは使わない（両版とも、比べる部品〈TS版は utils/visualAssertions/、Python版は utils/visual_assertions/〉の中で待つ）。画像の要素の読み込みを待つ上限は、TS版は5秒（テストの時間切れより先に、画像の待ちとして失敗させるため）、Python版は30秒（Playwright の初期値） |
 
 「何が終わるのを待つか」を明確にし、固定の時間の待ちは使わない。不安定になった場合は待ち方を見直す。
