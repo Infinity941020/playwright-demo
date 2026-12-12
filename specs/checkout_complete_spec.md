@@ -1,7 +1,7 @@
-# 画面仕様書：Checkout Complete画面（購入完了）
+# 画面仕様書：Checkout-Complete画面（購入完了）
 
 ## ■ 画面概要
-ECサイト（SauceDemo）の購入手続きの最後の画面。Checkout Step Two画面で Finish を押すと表示され、
+ECサイト（SauceDemo）の購入手続きの最後の画面。Checkout-Step-Two画面で Finish を押すと表示され、
 注文を受け付けたことを伝える。Products画面へ戻ることができる。
 本画面は認証済みであることが前提であり、未認証状態ではアクセスできない。
 
@@ -40,11 +40,11 @@ ECサイト（SauceDemo）の購入手続きの最後の画面。Checkout Step T
 
 ## ■ 表示
 
-- Step Two画面で Finish を押した直後は、上記の項目がすべて表示される
+- Checkout-Step-Two画面で Finish を押した直後は、上記の項目がすべて表示される
 - 購入によりカートは空になるため、カートアイコンのバッジは表示されない
 
 ### PDF出力ボタンの表示
-- Step Two画面で Finish を押した直後に表示される
+- Checkout-Step-Two画面で Finish を押した直後に表示される
 - 押すと、同じ画面のまま注文内容のPDFファイルがダウンロードされる（PDFの中身は未確認）
 - 再読み込みした場合などは表示されない（「■ 判断できない挙動」参照）
 
@@ -106,7 +106,7 @@ ECサイト（SauceDemo）の購入手続きの最後の画面。Checkout Step T
 | 項目 | 理由 |
 |---|---|
 | ハンバーガーメニュー | Logout 機能（logout_spec.md）で扱う |
-| Products・Cart画面の中身 | それぞれの画面の仕様で扱う |
+| Products画面・Cart画面の中身 | それぞれの画面の仕様で扱う |
 | PDFのダウンロードと、PDFの中身 | ダウンロードの確認にはテストの仕組みの追加が必要で、PDFの中身も未確認のため（今後の拡張候補） |
 | 特殊ユーザー（problem_user等） | 今後の拡張候補 |
 | 上記「判断できない挙動」4件 | 意図された仕様か不具合かを判断できないため |

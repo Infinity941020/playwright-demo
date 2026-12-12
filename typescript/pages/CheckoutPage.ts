@@ -2,7 +2,7 @@ import { Page, Locator, expect } from '@playwright/test';
 import { urls } from '../utils/urls';
 import { exactText } from '../utils/regExp';
 
-// Checkoutの3つの画面（Step-One・Step-Two・Complete）の操作と、画面の表示確認をまとめる。
+// Checkout-Step-One・Checkout-Step-Two・Checkout-Completeの3つの画面の操作と、表示確認をまとめる。
 // - 3つの画面を1つのファイルに置くが、画面ごとの操作と確認が混ざらないように、クラスは画面ごとに分ける
 // - 並び順や位置に頼らずに商品を決めるため、商品ごとの部分は、商品名で商品の行を探してから、その中で探す
 // - ログインしていないときに開くと、その画面ではなくLogin画面が表示されるため、

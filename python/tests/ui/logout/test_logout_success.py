@@ -33,7 +33,7 @@ def _open_complete_page(page: Page) -> None:
 class TestLogoutSuccess:
     """ログアウトを確認する。"""
 
-    # ログアウトを始める画面（Products・Cart・Complete）だけを切り替えて、同じ方法で確認する
+    # Products・Cart・Checkout-Completeの各画面で、ログアウトを始める場所だけを切り替えて、同じ方法で確認する
     @pytest.mark.parametrize(
         "open_start_page",
         [_stay_on_products_page, _open_cart_page, _open_complete_page],

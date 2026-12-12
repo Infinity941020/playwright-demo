@@ -1,7 +1,7 @@
 import { type Handler, type MockRequest, type MockResponse, isObject } from '../handlerTypes';
 import { mockData } from '../mockData';
 
-// ログインのAPI。正しいメールアドレスとパスワードのときだけトークンを返す
+// LoginのAPI。正しいメールアドレスとパスワードのときだけトークンを返す
 export function createLoginHandlers(): Handler[] {
 
   function login(request: MockRequest): MockResponse {

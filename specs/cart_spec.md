@@ -1,7 +1,7 @@
 # 画面仕様書：Cart画面（カート）
 
 ## ■ 画面概要
-ECサイト（SauceDemo）のカート画面。カートに入れた商品の一覧を確認し、
+ECサイト（SauceDemo）のCart画面。カートに入れた商品の一覧を確認し、
 商品の削除、買い物の継続（Products画面へ戻る）、購入手続き（Checkout）への遷移を行う。
 本画面は認証済みであることが前提であり、未認証状態ではアクセスできない。
 
@@ -84,11 +84,11 @@ TS版の Wiki「Cart仕様」には、本画面のカートの状態（商品リ
 | 操作 | 遷移先 |
 |---|---|
 | Continue Shopping を押下 | Products画面（/inventory.html） |
-| Checkout を押下 | Checkout Step One画面（/checkout-step-one.html） |
+| Checkout を押下 | Checkout-Step-One画面（/checkout-step-one.html） |
 | 商品名をクリック | 商品詳細画面（/inventory-item.html?id=商品ID） |
 
 ※ 商品IDは両版共通の shared/data/products.json の定義を参照（例：Sauce Labs Bike Light は id=0）
-※ 遷移先の画面（Products／Checkout／商品詳細）の中身は本仕様の対象外。本仕様では「遷移すること」までを扱う。
+※ 遷移先の画面（Products画面／Checkout-Step-One画面／商品詳細画面）の中身は本仕様の対象外。本仕様では「遷移すること」までを対象とする。
 ※ カートが空の状態でも Checkout ボタンは押下でき、/checkout-step-one.html に遷移する（実機確認済み。エラーや制止はない）。
   意図された仕様か不具合かを判断できないため、事実として記録するのみとし、テストの対象外とする（今後の拡張候補）。
 
@@ -135,7 +135,7 @@ TS版の Wiki「Cart仕様」には、本画面のカートの状態（商品リ
 | 項目 | 理由 |
 |---|---|
 | ハンバーガーメニュー | Logout機能で扱う |
-| Checkout画面・商品詳細画面の中身 | それぞれの画面の仕様で扱う（商品詳細は今後の拡張候補） |
+| Checkoutの各画面・商品詳細画面の中身 | それぞれの画面の仕様で扱う（商品詳細画面は今後の拡張候補） |
 | 特殊ユーザー（problem_user等） | 今後の拡張候補 |
 | カートが空の状態での Checkout | 意図された仕様か不具合かを判断できないため（今後の拡張候補） |
 | 存在しない商品IDや同じ商品IDがカートに入った状態 | 画面操作では作れない状態のため。ブラウザの保存領域（localStorage）を直接書き換えた場合に限り発生する（実機確認：一覧とバッジの件数がずれる、同じ商品が2行に分かれる） |

@@ -17,7 +17,7 @@ import {
 import { checkoutData } from '../../../data/checkoutData';
 import { products } from '../../../data/products';
 
-test.describe('Checkout Step Two画面の状態', () => {
+test.describe('Checkout-Step-Two画面の状態', () => {
 
   test('TC-CO2-011：Finish を押すと、カートが空になること', async ({ loggedPage }) => {
 

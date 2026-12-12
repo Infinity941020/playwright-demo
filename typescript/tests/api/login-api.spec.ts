@@ -3,7 +3,7 @@ import { test } from '../../fixtures/apiFixture';
 import { expectLoginBadRequest, expectLoginSuccess } from '../../utils/apiAssertions/loginAssertions';
 import { apiUsers } from '../../data/apiUsers';
 
-test.describe('Login API', () => {
+test.describe('LoginのAPI', () => {
 
   test('TC-API-LOGIN-001：正しい認証情報でログインすると、トークンが返ること', async ({ api }) => {
 

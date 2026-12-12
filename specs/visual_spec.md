@@ -9,14 +9,14 @@
 
 | 項目 | 内容 |
 |---|---|
-| 対象画面 | Login、Products、Cart、Checkout Step One、Checkout Step Two、Checkout Complete |
+| 対象画面 | Login、Products、Cart、Checkout-Step-One、Checkout-Step-Two、Checkout-Complete |
 | 撮影の範囲 | 表示中の範囲（1280×720）。スクロールしないと見えない部分は撮らない |
 | ブラウザ | Chromium |
 | 比較の方法 | TS版は Playwright 標準の toHaveScreenshot。Python版は、Python の画像ライブラリ Pillow で自作する（下の「■ 比較の方法」参照） |
 | 基準画像 | CI（GitHub Actions の Linux）の撮影用の実行で撮ったものだけを使う（下の「■ 基準画像の作り方・作り直し方」） |
 | 基準画像の置き場所 | リポジトリ直下の shared/visual/（両版で共通の1組。TS版は playwright.config.ts の snapshotPathTemplate、Python版は utils/visual_assertions/screenshot_assertions.py で指す） |
 
-比べる仕組みの違い：Python 用の Playwright には toHaveScreenshot がないため、Python版だけ比べる仕組みを自分で用意する（判断の記録 python/decisions.md の「Visual Regression の方式」）。
+比べる仕組みの違い：Python 用の Playwright には toHaveScreenshot がないため、Python版だけ比べる仕組みを自分で用意する（[大事な判断の要約の8](../design/decisions.md#8-見た目の比較の基準画像はciで撮った1組を両版で使う)）。
 
 ---
 
@@ -28,7 +28,7 @@
 | 画素の密度（deviceScaleFactor） | 1（TS版は playwright.config.ts で指定、Python版は初期値） |
 | アニメーション | 止める（animations="disabled"） |
 | 入力欄のカーソル | 隠す（caret="hide"） |
-| 塗りつぶす部分 | 画面の下の帯の著作権の文（data-test="footer-copy"。「© 〈年〉 Sauce Labs. All Rights Reserved. …」）を、Playwright の mask で塗りつぶして撮る（色はピンク（#FF00FF）。両版とも同じ色を指定する）。年はブラウザの時計で決まり、年が変わると画像が変わるため。年だけの要素はないので、文の全体を隠す。この文が撮る範囲に入るのは Cart と Checkout Complete だけで、ほかの画面では何も塗られない |
+| 塗りつぶす部分 | 画面の下の帯の著作権の文（data-test="footer-copy"。「© 〈年〉 Sauce Labs. All Rights Reserved. …」）を、Playwright の mask で塗りつぶして撮る（色はピンク（#FF00FF）。両版とも同じ色を指定する）。年はブラウザの時計で決まり、年が変わると画像が変わるため。年だけの要素はないので、文の全体を隠す。この文が撮る範囲に入るのは Cart画面とCheckout-Complete画面だけで、ほかの画面では何も塗られない |
 | 撮影前の待ち | ① 画面の表示確認（前提を作る部品の中で行う）② フォントの読み込み完了 ③ ページの中の画像の要素の読み込み完了（背景として描く絵は含まず、画面の外にある画像の要素は含む）。固定の時間の待ちは使わない（両版とも、比べる部品〈TS版は utils/visualAssertions/、Python版は utils/visual_assertions/〉の中で待つ）。画像の要素の読み込みを待つ上限は、TS版は5秒（テストの時間切れより先に、画像の待ちとして失敗させるため）、Python版は30秒（Playwright の初期値） |
 
 「何が終わるのを待つか」を明確にし、固定の時間の待ちは使わない。不安定になった場合は待ち方を見直す。
@@ -60,9 +60,9 @@ Playwright 標準の toHaveScreenshot で比べる（Playwright の既定の比�
 | Login | login-page.png | 1% |
 | Products | inventory-page.png | 2% |
 | Cart | cart-page.png | 1% |
-| Checkout Step One | checkout-step-one-page.png | 1% |
-| Checkout Step Two | checkout-step-two-page.png | 1% |
-| Checkout Complete | checkout-complete-page.png | 1% |
+| Checkout-Step-One | checkout-step-one-page.png | 1% |
+| Checkout-Step-Two | checkout-step-two-page.png | 1% |
+| Checkout-Complete | checkout-complete-page.png | 1% |
 
 ---
 
@@ -91,7 +91,7 @@ python/test-results/visual/ に保存する（CI では Artifact〈python-visual
 
 基準画像は、実行する環境（OS やフォント）によって描画が少しずつ違うため、CI で撮ったものだけを使う。
 両版は同じ1組を使うため、撮影用の実行で両版が撮った画像が、名前の組と、大きさと全画素まで同じことを確かめてから入れる。
-撮り直すとき・手順・年の初めの確かめ・両版の画像が合わなかったとき・手元で撮るときは、
+撮り直すとき・手順・年の初めの確認・両版の画像が合わなかったとき・手元で撮るときは、
 README.md の「基準画像の撮り直し」に書く
 （手順を1か所にまとめ、文書の間でずれないようにするため）。
 
@@ -156,7 +156,7 @@ TS版は、手元で基準画像がないと、撮った画像がその場所（
 |---|---|
 | 画面の下の帯の著作権の文（年を含む）の中身 | 年が変わるたびに画像が変わるのを避けるため、塗りつぶして撮る（「■ 撮影の条件」）。文の中身は比べない |
 | スクロールしないと見えない部分 | 両版とも、表示中の範囲だけを比べる |
-| 許容値より小さい部品の変化（小さなアイコンの変化など） | 違う画素の割合が許容値以下なら成功になるため、普段のテストでは捕まらない。年の初めに、小さな違いが積み重なっていないかを確かめる（README.md の「基準画像の撮り直し」の「年の初めの確かめ」） |
+| 許容値より小さい部品の変化（小さなアイコンの変化など） | 違う画素の割合が許容値以下なら成功になるため、普段のテストでは捕まらない。年の初めに、小さな違いが積み重なっていないかを確かめる（README.md の「基準画像の撮り直し」の「年の初めの確認」） |
 | Chromium 以外のブラウザ | 両版とも、Visual は Chromium のみ |
 | 特殊ユーザー（visual_user など） | 今後の拡張候補 |
 | 画面の中の個々の文言・値の確認 | 各画面の UI テストで確認済み。Visual は表示崩れの検知に絞る |

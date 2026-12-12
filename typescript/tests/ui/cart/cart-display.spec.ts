@@ -9,7 +9,7 @@ import {
 } from '../../../utils/uiAssertions/cartAssertions';
 import { productsInDisplayOrder } from '../../../data/products';
 
-test.describe('カート画面の表示', () => {
+test.describe('Cart画面の表示', () => {
 
   test('TC-CART-001：カートが空のとき、空の状態の表示になること', async ({ loggedPage }) => {
 

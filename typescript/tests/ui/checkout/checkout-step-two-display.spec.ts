@@ -10,7 +10,7 @@ import {
 import { checkoutData } from '../../../data/checkoutData';
 import { products, productsInDisplayOrder } from '../../../data/products';
 
-test.describe('Checkout Step Two画面の表示', () => {
+test.describe('Checkout-Step-Two画面の表示', () => {
 
   test('TC-CO2-001：画面が仕様どおりに表示されること', async ({ loggedPage }) => {
 

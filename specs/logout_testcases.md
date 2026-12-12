@@ -4,9 +4,9 @@
 
 前提状態の作り方：
 - ログイン済みの状態は、保存したログイン状態を読み込んで作り、Products画面を開いた状態から始める（ほかの画面のテストと同じ）
-- カートの中身が必要な場合は、ブラウザの保存領域（localStorage の cart-contents）への直接書き込みで作る（判断の記録 python/decisions.md の「Cart画面テストの前提状態の作り方」）
+- カートの中身が必要な場合は、ブラウザの保存領域（localStorage の cart-contents）への直接書き込みで作る（[大事な判断の要約の5](../design/decisions.md#5-前提は保存領域やurlで作り通しのテストを1件置く)）
 - Cart画面は、カートの中身を書き込んだ後に URL で開き、商品の行の数が入れた件数と同じことを確かめる（cart_testcases.md の「前提状態の作り方」と同じ）
-- Checkout Complete画面は、checkout_complete_testcases.md の「前提状態の作り方」と同じ方法で開く
+- Checkout-Complete画面は、checkout_complete_testcases.md の「前提状態の作り方」と同じ方法で開く
 - ログアウトしても、保存したログイン状態は変わらない（ログアウトで消えるのは、テストごとのブラウザの中のログイン状態だけ）。そのため、ほかのテストと同じ保存したログイン状態を使ってよい
 
 テストIDの付け方：「TC-LOGOUT」とする
@@ -91,9 +91,9 @@
 ---
 
 ## TC-LOGOUT-006
-■ テスト内容：Checkout Complete画面からログアウトすると、空の Login画面へ遷移すること
-■ 前提条件：「Sauce Labs Backpack」がカートに入った状態から購入を完了し、Checkout Complete画面を開いている
-  （Complete画面の開き方は checkout_complete_testcases.md の「前提状態の作り方」と同じ）
+■ テスト内容：Checkout-Complete画面からログアウトすると、空の Login画面へ遷移すること
+■ 前提条件：「Sauce Labs Backpack」がカートに入った状態から購入を完了し、Checkout-Complete画面を開いている
+  （Checkout-Complete画面の開き方は checkout_complete_testcases.md の「前提状態の作り方」と同じ）
 ■ 操作手順：
   1. 左上のメニューを開くボタンを押す
   2. 「Logout」を押す
@@ -166,7 +166,7 @@
 | TC-LOGOUT-003 | メニュー（Escで閉じる） | M-02 | 低 | TC-LOGOUT-002 とデータを切り替えて共通化 |
 | TC-LOGOUT-004 | Logout（Products画面から） | L-01 | 高 | TC-LOGOUT-005・006 とデータを切り替えて共通化 |
 | TC-LOGOUT-005 | Logout（Cart画面から） | L-01, L-02 | 中 | TC-LOGOUT-004・006 とデータを切り替えて共通化 |
-| TC-LOGOUT-006 | Logout（Complete画面から） | L-01, L-02 | 低 | TC-LOGOUT-004・005 とデータを切り替えて共通化 |
+| TC-LOGOUT-006 | Logout（Checkout-Complete画面から） | L-01, L-02 | 低 | TC-LOGOUT-004・005 とデータを切り替えて共通化 |
 | TC-LOGOUT-007 | ログアウト後の直接アクセス（Products） | L-03 | 高 | TC-LOGOUT-008 とデータを切り替えて共通化 |
 | TC-LOGOUT-008 | ログアウト後の直接アクセス（商品詳細） | L-03 | 低 | TC-LOGOUT-007 とデータを切り替えて共通化 |
 | TC-LOGOUT-009 | ログアウト後のブラウザの「戻る」 | L-04 | 高 | 個別実装 |
@@ -179,30 +179,30 @@
 - **Logout を押す前に、必ずメニューを開くこと**：URLで開いた直後に、メニューを開かずに Logout を押そうとすると失敗する（実機確認済み）
 - **メニューを開く前と後の確認**：メニューを開く前に、閉じたメニューの項目が見えなくなるのを待つ（画面を開いた直後の、メニューが閉じる動きの間に開くと、項目が隠れたままになるため。仕様書「判断できない挙動」参照）。
   開いたことは、aria-hidden と最初の項目の表示の両方で確かめる。
-  画面の中で移った直後（例：Finish で Complete画面へ移った直後）は、開く前の待ちでは閉じる動きのやり直しの前の瞬間を見分けられないため、
+  画面の中で移った直後（例：Finish で Checkout-Complete画面へ移った直後）は、開く前の待ちでは閉じる動きのやり直しの前の瞬間を見分けられないため、
   まれに競合が残る（2026-11-22 に Logout のテストを3ブラウザで5回ずつ〈150件〉流したとき、WebKit の TC-LOGOUT-006 で1回起きた）。
   起きたときは、メニューを開いた確認（最初の項目の表示）で、「メニューは開いた扱いだが項目が表示されない」という説明つきで失敗する
 - **ブラウザの「戻る」（TC-LOGOUT-009）**：ブラウザのキャッシュの仕組みに左右される可能性がある。テストが不安定になった場合は、扱いを見直す
 - **メニューが閉じていることの確認（TC-LOGOUT-002・003・010）**：先に、メニューが開いたこと（aria-hidden が "false"）を確かめておく。開かなかったときにも、閉じていると判定されて成功してしまうため
-- **ログアウトした後の確認（TC-LOGOUT-004〜009）**：ログアウトの操作の中で、ログイン画面へ戻ったことまで確かめる。
-  TC-LOGOUT-007〜009 では、ログアウトした直後もログイン画面のため、画面の確認より先に、戻された後に出るエラーの文言を確かめる
+- **ログアウトした後の確認（TC-LOGOUT-004〜009）**：ログアウトの操作の中で、Login画面へ戻ったことまで確かめる。
+  TC-LOGOUT-007〜009 では、ログアウトした直後もLogin画面のため、画面の確認より先に、戻された後に出るエラーの文言を確かめる
 
 ## ■ 対象外としたもの
 
 | 項目 | 理由 |
 |---|---|
-| Checkout Step One・Step Two・商品詳細画面からのログアウト | メニューはすべての画面で同じ部品で、項目・並び順も同じことを実機で確認済み。Products・Cart・Complete の3画面で、画面の種類（一覧・カート・購入手続き）を代表させる（Login画面の「無効×無効」除外と同じ考え方） |
-| ログアウト後の Cart・Checkout 各画面への直接アクセス | 未ログイン時の直接アクセスは、各画面のテスト（TC-CART-011、TC-CO1-013、TC-CO2-014、TC-CO3-006）で確認済み。ログアウト後の状態は Products と、文言の形が異なる商品詳細で代表させる |
+| Checkout-Step-One画面・Checkout-Step-Two画面・商品詳細画面からのログアウト | メニューはすべての画面で同じ部品で、項目・並び順も同じことを実機で確認済み。Products画面・Cart画面・Checkout-Complete画面の3つで、画面の種類（一覧・カート・購入手続き）を代表させる（Login画面の「無効×無効」除外と同じ考え方） |
+| ログアウト後の Cart・Checkout 各画面への直接アクセス | 未ログイン時の直接アクセスは、各画面のテスト（TC-CART-011、TC-CO1-013、TC-CO2-014、TC-CO3-006）で確認済み。ログアウト後の状態は、Products画面と、エラーの文言に入るパスが異なる商品詳細画面で代表させる |
 | Products画面以外からのログアウト後の「戻る」 | 実機で確認したのは Products画面からのみのため |
 | ログアウトしてもカートが消えない、メニューの外側のクリックで閉じない、Products画面で All Items を押してもメニューが開いたまま | 意図された仕様か不具合かを判断できないため（仕様書「判断できない挙動」参照） |
 | Reset App State、Dynamic Catalog、About | 今後の拡張候補（仕様書「本仕様の対象外」参照） |
-| Checkout Step Two・商品詳細画面からの All Items | 実機で未確認のため |
+| Checkout-Step-Two画面・商品詳細画面からの All Items | 実機で未確認のため |
 | 特殊ユーザー（problem_user等） | 今後の拡張候補 |
 
 ## ■ 両版のテストとの対応
 
 両版とも、テストケースの10件を実装している。
-ログアウトの API のテスト（TS版の `typescript/tests/api/logout-api.spec.ts`）は、画面のテストではないため、API のテスト（api_testcases.md）で扱う。
+LogoutのAPIのテスト（TS版の `typescript/tests/api/logout-api.spec.ts`）は、画面のテストではないため、API のテスト（api_testcases.md）で扱う。
 
 | テストID | TS版（typescript/tests/ui/logout/） | Python版（python/tests/ui/logout/） |
 |---|---|---|

@@ -11,7 +11,7 @@ import { apiCarts } from '../../data/apiCarts';
 // レスポンスで返ってくるエラー文言の誤りに気付けるように、期待値のエラー文言は直接記述する
 const INVALID_PAYLOAD_MESSAGE = 'invalid payload';
 
-test.describe('Cart API', () => {
+test.describe('CartのAPI', () => {
 
   test('TC-API-CART-001：カートに追加すると、送った内容で行が作られること', async ({ api }) => {
 

@@ -9,7 +9,7 @@ import {
 } from '../../../utils/uiAssertions/cartAssertions';
 import { products } from '../../../data/products';
 
-test.describe('カート画面の削除', () => {
+test.describe('Cart画面の削除', () => {
 
   test('TC-CART-004：Remove を押すと、その商品の行だけが消え、バッジが1減ること', async ({ loggedPage }) => {
 

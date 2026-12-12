@@ -15,7 +15,7 @@ import { products } from '../../../data/products';
 
 test.describe('ログアウト', () => {
 
-  // ログアウトを始める画面（Products・Cart・Complete）だけを切り替えて、同じ方法で確認する
+  // Products・Cart・Checkout-Completeの各画面で、ログアウトを始める場所だけを切り替えて、同じ方法で確認する
   const startPageCases = [
     {
       id: 'TC-LOGOUT-004',
@@ -31,7 +31,7 @@ test.describe('ログアウト', () => {
     },
     {
       id: 'TC-LOGOUT-006',
-      title: 'Checkout Complete画面からログアウトすると、空の Login画面へ遷移すること',
+      title: 'Checkout-Complete画面からログアウトすると、空の Login画面へ遷移すること',
       openStartPage: (page: Page) => new CheckoutFlow(page).openCompleteWith([products.backpack], checkoutData),
     },
   ];
