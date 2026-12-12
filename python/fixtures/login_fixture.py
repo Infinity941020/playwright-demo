@@ -32,7 +32,7 @@ def standard_user_storage_state(browser: Browser) -> Iterator[Path]:
         login_page.goto()
         login_page.expect_on_login_page()
         login_page.login(USERS["standard"]["username"], USERS["standard"]["password"])
-        # ログインに失敗した状態を残さないように、保存の前にProducts画面が表示されていることを確認する
+        # ログインに失敗した状態を保存しないように、事前にProducts画面が表示されていることを確認する
         InventoryPage(page).expect_on_page()
 
         context.storage_state(path=str(_STORAGE_STATE_PATH))
