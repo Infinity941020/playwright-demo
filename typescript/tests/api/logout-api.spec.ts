@@ -9,7 +9,7 @@ import {
 // Authorizationヘッダーに付ける値。モックは、ヘッダーの有無だけで判定する
 const TOKEN = 'Bearer mock-token';
 
-test.describe('Logout API', () => {
+test.describe('LogoutのAPI', () => {
 
   test('TC-API-LOGOUT-001：トークンがあり本文が空なら、ログアウトできること', async ({ api }) => {
 

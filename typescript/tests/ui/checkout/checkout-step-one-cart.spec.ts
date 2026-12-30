@@ -10,7 +10,7 @@ import {
 import { checkoutData } from '../../../data/checkoutData';
 import { products } from '../../../data/products';
 
-test.describe('Checkout Step One画面とカートの関係', () => {
+test.describe('Checkout-Step-One画面とカートの関係', () => {
 
   test('TC-CO1-012：Cancel で Cart画面へ戻っても、カートの内容とバッジが変わらないこと', async ({ loggedPage }) => {
 

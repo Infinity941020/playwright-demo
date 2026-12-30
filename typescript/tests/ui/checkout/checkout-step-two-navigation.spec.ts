@@ -10,13 +10,13 @@ import {
 import { checkoutData } from '../../../data/checkoutData';
 import { products } from '../../../data/products';
 
-test.describe('Checkout Step Two画面からの画面遷移', () => {
+test.describe('Checkout-Step-Two画面からの画面遷移', () => {
 
   // Finish・Cancel・カートアイコンの3通りで、押すものと移る先の画面だけを切り替えて、同じ方法で確認する
   const buttonCases = [
     {
       id: 'TC-CO2-007',
-      title: 'Finish を押すと、Complete画面へ遷移すること',
+      title: 'Finish を押すと、Checkout-Complete画面へ遷移すること',
       pressButton: (checkoutFlow: CheckoutFlow) => checkoutFlow.completePurchase(),
       expectDestination: expectOnCheckoutCompletePage,
     },

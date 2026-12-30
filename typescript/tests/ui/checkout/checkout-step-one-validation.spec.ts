@@ -12,7 +12,7 @@ import { checkoutData } from '../../../data/checkoutData';
 import { messages } from '../../../data/messages';
 import { products } from '../../../data/products';
 
-test.describe('Checkout Step One画面の入力チェック', () => {
+test.describe('Checkout-Step-One画面の入力チェック', () => {
 
   test('TC-CO1-002：3項目すべて未入力のとき、名のエラーだけが表示されること', async ({ loggedPage }) => {
 

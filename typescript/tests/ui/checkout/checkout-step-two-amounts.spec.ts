@@ -6,7 +6,7 @@ import { expectStepTwoAmounts } from '../../../utils/uiAssertions/checkoutAssert
 import { checkoutData } from '../../../data/checkoutData';
 import { products, productsInDisplayOrder } from '../../../data/products';
 
-test.describe('Checkout Step Two画面の金額', () => {
+test.describe('Checkout-Step-Two画面の金額', () => {
 
   // カートの中身（1件・2件・全6件）と、期待する金額だけを切り替えて、同じ方法で確認する
   const amountCases = [

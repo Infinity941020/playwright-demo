@@ -8,7 +8,7 @@ import {
 } from '../../../utils/uiAssertions/cartAssertions';
 import { products } from '../../../data/products';
 
-test.describe('カート画面からの画面遷移', () => {
+test.describe('Cart画面からの画面遷移', () => {
 
   // Continue ShoppingとCheckoutの2つのボタンで、押すボタンと移る先の画面だけを切り替えて、同じ方法で確認する
   const buttonCases = [
@@ -20,7 +20,7 @@ test.describe('カート画面からの画面遷移', () => {
     },
     {
       id: 'TC-CART-007',
-      title: 'Checkout を押すと、Checkout Step One画面へ遷移すること',
+      title: 'Checkout を押すと、Checkout-Step-One画面へ遷移すること',
       pressButton: (cartFlow: CartFlow) => cartFlow.checkout(),
       expectDestination: expectOnCheckoutStepOnePage,
     },

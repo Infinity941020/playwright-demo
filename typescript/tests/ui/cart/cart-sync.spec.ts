@@ -9,7 +9,7 @@ import {
 } from '../../../utils/uiAssertions/inventoryAssertions';
 import { products } from '../../../data/products';
 
-test.describe('カート画面とProducts画面の連動', () => {
+test.describe('Cart画面とProducts画面の連動', () => {
 
   test('TC-CART-009：Cart画面での削除が、Products画面の表示に反映されること', async ({ loggedPage }) => {
 

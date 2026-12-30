@@ -13,7 +13,7 @@ class TestLoggedPageFixture:
     """ログイン済みの画面を用意する部品の動作を確認する。"""
 
     def test_logged_page_starts_on_inventory_page(self, logged_page: Page) -> None:
-        """テストケースの件数に含めない: ログインの操作をしなくても、商品一覧画面が開いていること。"""
+        """テストケースの件数に含めない: ログインの操作をしなくても、Products画面が開いていること。"""
         inventory_flow = InventoryFlow(logged_page)
 
         expect_on_inventory_page(inventory_flow)

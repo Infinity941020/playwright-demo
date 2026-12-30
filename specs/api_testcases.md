@@ -40,7 +40,7 @@
 
 ---
 
-## Login API
+## LoginのAPI
 
 ### TC-API-LOGIN-001
 ■ テスト内容：正しい認証情報でログインすると、トークンが返ること
@@ -60,7 +60,7 @@
 
 ---
 
-## User API
+## UserのAPI
 
 ### TC-API-USER-001
 ■ テスト内容：存在するユーザーの情報が返ること
@@ -80,7 +80,7 @@
 
 ---
 
-## Cart API
+## CartのAPI
 
 ### TC-API-CART-001
 ■ テスト内容：カートに追加すると、送った内容で行が作られること
@@ -144,7 +144,7 @@
 
 ---
 
-## Checkout API
+## CheckoutのAPI
 
 ### TC-API-CHECKOUT-001
 ■ テスト内容：正しい内容で購入すると、送った内容が返ること
@@ -183,7 +183,7 @@
 
 ---
 
-## Logout API
+## LogoutのAPI
 
 ### TC-API-LOGOUT-001
 ■ テスト内容：トークンがあり本文が空なら、ログアウトできること

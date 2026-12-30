@@ -5,9 +5,9 @@ import { expectScreenshotMatches } from '../../utils/visualAssertions/screenshot
 import { checkoutData } from '../../data/checkoutData';
 import { products } from '../../data/products';
 
-test.describe('Checkout Complete画面の見た目', () => {
+test.describe('Checkout-Complete画面の見た目', () => {
 
-  test('TC-VIS-006：Checkout Complete画面の見た目が、基準画像と一致すること', async ({ loggedPage }) => {
+  test('TC-VIS-006：Checkout-Complete画面の見た目が、基準画像と一致すること', async ({ loggedPage }) => {
 
     await new CheckoutFlow(loggedPage).openCompleteWith([products.backpack], checkoutData);
 

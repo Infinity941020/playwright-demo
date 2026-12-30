@@ -12,7 +12,7 @@ import {
 import { expectOnCartPage } from '../../../utils/uiAssertions/inventoryAssertions';
 import { products } from '../../../data/products';
 
-test.describe('カート画面の状態保持', () => {
+test.describe('Cart画面の状態保持', () => {
 
   test('TC-CART-010：再読み込み後も、カートの内容が保持されること', async ({ loggedPage }) => {
 

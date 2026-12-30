@@ -1,7 +1,7 @@
 import { type Handler, type MockRequest, type MockResponse, hasValue, isObject } from '../handlerTypes';
 import { mockData } from '../mockData';
 
-// 購入のAPI。
+// CheckoutのAPI。
 // 呼び出し回数は、ハンドラーを作るたびに「0」から数え直す。
 // サーバーはテストごとに新しく立てるため、テスト間で回数が引き継がれない
 export function createCheckoutHandlers(): Handler[] {

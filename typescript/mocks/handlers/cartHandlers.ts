@@ -7,7 +7,7 @@ type CartItem = {
   quantity: unknown;
 };
 
-// カートのAPI（一覧・追加・削除）。
+// CartのAPI（一覧・追加・削除）。
 // カートの中身とidの連番は、ハンドラーを作るたびに新しく用意する。
 // サーバーはテストごとに新しく立てるため、テスト間で状態が引き継がれない
 export function createCartHandlers(): Handler[] {

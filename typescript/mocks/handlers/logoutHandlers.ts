@@ -11,7 +11,7 @@ function isNonEmptyBody(body: unknown): boolean {
   return isObject(body) && Object.keys(body).length > 0;
 }
 
-// ログアウトのAPI。トークンがあり、本文が空のときだけ成功する
+// LogoutのAPI。トークンがあり、本文が空のときだけ成功する
 export function createLogoutHandlers(): Handler[] {
 
   function logout(request: MockRequest): MockResponse {

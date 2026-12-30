@@ -6,7 +6,7 @@ import { apiCheckout } from '../../data/apiCheckout';
 // レスポンスで返ってくるエラー文言の誤りに気付けるように、期待値のエラー文言は直接記述する
 const INVALID_PAYLOAD_MESSAGE = 'invalid payload';
 
-test.describe('Checkout API', () => {
+test.describe('CheckoutのAPI', () => {
 
   test('TC-API-CHECKOUT-001：正しい内容で購入すると、送った内容が返ること', async ({ api }) => {
 

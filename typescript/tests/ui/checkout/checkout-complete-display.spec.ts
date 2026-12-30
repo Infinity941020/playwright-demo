@@ -8,7 +8,7 @@ import {
 import { checkoutData } from '../../../data/checkoutData';
 import { products } from '../../../data/products';
 
-test.describe('Checkout Complete画面の表示', () => {
+test.describe('Checkout-Complete画面の表示', () => {
 
   test('TC-CO3-001：購入直後に、画面が仕様どおりに表示されること', async ({ loggedPage }) => {
 

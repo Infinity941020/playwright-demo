@@ -7,7 +7,7 @@ import { expectOnInventoryPage } from '../../../utils/uiAssertions/inventoryAsse
 test.describe('ログイン済みの画面を用意する部品', () => {
 
   test(
-    'テストケース外（部品の動作確認）：ログインの操作をしなくても、商品一覧画面が開いていること',
+    'テストケース外（部品の動作確認）：ログインの操作をしなくても、Products画面が開いていること',
     async ({ loggedPage }) => {
 
       const inventoryFlow = new InventoryFlow(loggedPage);
